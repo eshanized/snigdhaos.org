@@ -1,0 +1,299 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Snigdha OS Eclipse / Órbita Libre 4.5 Palette */
+  --color-mint-300: #9ee8e0;
+  --color-mint-400: #72dad0;
+  --color-mint-500: #56a59e;
+  --color-mint-600: #3d847e;
+  --color-sky-300: #b2d7ff;
+  --color-sky-400: #92c7ff;
+  --color-lavender-400: #b6a4ff;
+  --color-peach-400: #ffad87;
+  --color-coral-400: #ff8a80;
+}
+
+:root {
+  /* Authoritative SnigdhaOSLight.colors */
+  --bg-canvas: #f3f5fa;
+  --bg-surface: #fafbfd;
+  --bg-elevated: #e8ecf5;
+  --bg-glass: rgba(247, 249, 252, 0.84);
+  --bg-subtle: rgba(20, 25, 38, 0.04);
+
+  --border-subtle: rgba(20, 25, 38, 0.09);
+  --border-strong: rgba(20, 25, 38, 0.16);
+  --border-brand: rgba(37, 99, 235, 0.36);
+
+  --ink-primary: #141926;
+  --ink-secondary: #59657e;
+  --ink-muted: #66738c;
+  --ink-brand: #2563eb;
+  --ink-link: #2563eb;
+  --ink-lavender: #6d4aff;
+
+  --accent: #2563eb;
+  --accent-btn: #2563eb;
+  --accent-btn-hover: #1d4ed8;
+  --accent-btn-ink: #ffffff;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --accent-hover: #6d4aff;
+
+  --status-ok: #047857;
+  --status-ok-bg: rgba(5, 150, 105, 0.11);
+  --status-warn: #b45309;
+  --status-warn-bg: rgba(217, 119, 6, 0.12);
+  --status-dev: #2563eb;
+  --status-dev-bg: rgba(37, 99, 235, 0.1);
+  --status-risk: #dc2626;
+  --status-risk-bg: rgba(220, 38, 38, 0.1);
+
+  --shadow-soft: 0 1px 2px rgba(20, 25, 38, 0.04), 0 8px 24px -12px rgba(20, 25, 38, 0.09);
+  --shadow-window: 0 2px 6px rgba(20, 25, 38, 0.06), 0 28px 60px -24px rgba(20, 25, 38, 0.18);
+  --grid-dot: rgba(20, 25, 38, 0.065);
+}
+
+.dark {
+  /* Authoritative SnigdhaOSDark.colors harmonized with Órbita Libre 4.5 */
+  --bg-canvas: #0d1119;
+  --bg-surface: #0f131a;
+  --bg-elevated: #161b26;
+  --bg-glass: rgba(22, 27, 38, 0.82);
+  --bg-subtle: rgba(237, 241, 249, 0.045);
+
+  --border-subtle: rgba(237, 241, 249, 0.09);
+  --border-strong: rgba(237, 241, 249, 0.16);
+  --border-brand: rgba(114, 218, 208, 0.42);
+
+  --ink-primary: #edf1f9;
+  --ink-secondary: #98a2b8;
+  --ink-muted: #788298;
+  --ink-brand: #72dad0;
+  --ink-link: #92c7ff;
+  --ink-lavender: #b6a4ff;
+
+  --accent: #72dad0;
+  --accent-btn: #72dad0;
+  --accent-btn-hover: #8be4db;
+  --accent-btn-ink: #0f131a;
+  --accent-soft: rgba(114, 218, 208, 0.13);
+  --accent-hover: #b6a4ff;
+
+  --status-ok: #72dad0;
+  --status-ok-bg: rgba(114, 218, 208, 0.13);
+  --status-warn: #ffad87;
+  --status-warn-bg: rgba(255, 173, 135, 0.13);
+  --status-dev: #92c7ff;
+  --status-dev-bg: rgba(146, 199, 255, 0.13);
+  --status-risk: #ff8a80;
+  --status-risk-bg: rgba(255, 138, 128, 0.13);
+
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.45), 0 12px 28px -14px rgba(0, 0, 0, 0.6);
+  --shadow-window: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 36px 80px -28px rgba(0, 0, 0, 0.78);
+  --grid-dot: rgba(114, 218, 208, 0.075);
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  overflow-x: clip;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Semantic surface helpers */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+}
+
+.surface-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.surface-glass {
+  background-color: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.subtle-dot-grid {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Page transition */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* Editorial prose styling for Nuxt Content markdown */
+.snigdha-prose {
+  color: var(--ink-secondary);
+  line-height: 1.72;
+  font-size: 1rem;
+  max-width: 68ch;
+}
+.snigdha-prose h1,
+.snigdha-prose h2,
+.snigdha-prose h3,
+.snigdha-prose h4 {
+  color: var(--ink-primary);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-top: 2.2em;
+  margin-bottom: 0.7em;
+}
+.snigdha-prose h2 { font-size: 1.45rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border-subtle); }
+.snigdha-prose h3 { font-size: 1.15rem; }
+.snigdha-prose h1 a,
+.snigdha-prose h2 a,
+.snigdha-prose h3 a,
+.snigdha-prose h4 a {
+  color: inherit;
+  text-decoration: none;
+}
+.snigdha-prose h1 a:hover,
+.snigdha-prose h2 a:hover,
+.snigdha-prose h3 a:hover,
+.snigdha-prose h4 a:hover {
+  color: var(--ink-brand);
+}
+.snigdha-prose p { margin-bottom: 1.15em; }
+.snigdha-prose a { color: var(--ink-link); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-brand); }
+.snigdha-prose a:hover { color: var(--ink-lavender); text-decoration-color: var(--ink-lavender); }
+.snigdha-prose ul, .snigdha-prose ol { margin: 0.8em 0 1.2em 1.25rem; }
+.snigdha-prose ul { list-style: disc; }
+.snigdha-prose ol { list-style: decimal; }
+.snigdha-prose li { margin-bottom: 0.4em; }
+.snigdha-prose strong { color: var(--ink-primary); font-weight: 600; }
+.snigdha-prose blockquote {
+  border-left: 2px solid var(--accent);
+  padding: 0.3rem 0 0.3rem 1.1rem;
+  margin: 1.4rem 0;
+  color: var(--ink-primary);
+  background: var(--bg-subtle);
+  border-radius: 0 8px 8px 0;
+}
+.snigdha-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.16em 0.4em;
+  border-radius: 6px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+}
+.snigdha-prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  overflow-x: auto;
+  margin: 1.25rem 0;
+}
+.snigdha-prose pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.snigdha-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.4rem 0;
+  font-size: 0.92rem;
+}
+.snigdha-prose th,
+.snigdha-prose td {
+  text-align: left;
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.snigdha-prose th {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+/* Container helper */
+.site-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .site-container {
+    padding-inline: 2rem;
+  }
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--accent-btn);
+  color: var(--accent-btn-ink);
+  font-weight: 600;
+  border-radius: 0 0 10px 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* Display numerals & tabular data */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

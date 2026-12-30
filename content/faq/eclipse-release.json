@@ -1,0 +1,6 @@
+{
+  "question": "Is there a stable Snigdha OS Eclipse ISO available to download right now?",
+  "answer": "No. Release-tag builds in SnigdhaOS/distributions/eclipse/iso intentionally fail closed until snigdhaos-keyring is signed and published in [snigdhaos-core]. Official links will be listed on /downloads only once released.",
+  "category": "Releases",
+  "order": 1
+}

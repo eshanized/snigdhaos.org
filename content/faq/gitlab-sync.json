@@ -1,0 +1,6 @@
+{
+  "question": "Where does the project explorer data on this website come from?",
+  "answer": "Project metadata is synced at build time from GitLab's public API for group ID 146917592 (SnigdhaOS) using scripts/sync-gitlab-data.ts. No private tokens are required, and visitors do not hit GitLab directly when browsing.",
+  "category": "Website",
+  "order": 3
+}

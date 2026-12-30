@@ -1,0 +1,6 @@
+{
+  "question": "How is Snigdha OS Decentralize different from Eclipse?",
+  "answer": "Eclipse is the general-purpose KDE Plasma 6 desktop edition. Decentralize is a specialized privacy and security live edition using Sway (Wayland), amnesic RAM-only sessions, NetGuard fail-closed Tor enforcement, and optional LUKS2 persistence.",
+  "category": "Editions",
+  "order": 2
+}

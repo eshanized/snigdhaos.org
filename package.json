@@ -1,0 +1,44 @@
+{
+  "name": "snigdhaos-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "sync:gitlab": "node --experimental-strip-types scripts/sync-gitlab-data.ts",
+    "typecheck": "nuxt typecheck",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "vitest run",
+    "check:links": "node --experimental-strip-types scripts/check-internal-links.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@nuxt/content": "^3.17.1",
+    "@nuxt/ui": "^4.13.3",
+    "@nuxtjs/robots": "^7.3.1",
+    "@nuxtjs/sitemap": "^9.4.1",
+    "better-sqlite3": "^13.2.0",
+    "lucide-vue-next": "^1.0.0",
+    "motion-v": "^2.15.0",
+    "nuxt": "^4.7.1",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
+    "eslint": "^10.17.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0",
+    "vue-tsc": "^3.4.5"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

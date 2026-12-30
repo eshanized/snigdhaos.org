@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Snigdha OS Contributors -->
+<!-- SPDX-License-Identifier: MIT -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Snigdha Files">
+  <defs>
+    <linearGradient id="snigdhaPlate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7AA9F7"/>
+      <stop offset="52%" stop-color="#6495ED"/>
+      <stop offset="100%" stop-color="#3B6FD4"/>
+    </linearGradient>
+    <linearGradient id="snigdhaSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+    <clipPath id="plateClip">
+      <rect x="10" y="10" width="108" height="108" rx="24"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#plateClip)">
+    <rect x="10" y="10" width="108" height="108" rx="24" fill="url(#snigdhaPlate)"/>
+    <rect x="10" y="10" width="108" height="54" fill="url(#snigdhaSheen)"/>
+    <rect x="10" y="114" width="108" height="4" fill="#0F172A" fill-opacity="0.16"/>
+  </g>
+  <rect x="10.75" y="10.75" width="106.5" height="106.5" rx="23.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.5"/>
+  <path d="M30 43a6 6 0 0 1 6-6h19l8 9h29a6 6 0 0 1 6 6v33a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6Z" fill="#FFFFFF" fill-opacity="0.95"/><rect x="30" y="54" width="68" height="4" fill="#3B6FD4" fill-opacity="0.25"/>
+</svg>
