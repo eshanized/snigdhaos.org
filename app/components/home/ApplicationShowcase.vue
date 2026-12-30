@@ -1,152 +1,168 @@
 <script setup lang="ts">
-import { ArrowRight, ArrowUpRight } from 'lucide-vue-next'
+import { Terminal } from 'lucide-vue-next'
 import { APPS_CATALOG } from '~/data/catalog'
 
-const featuredSlugs = ['atlas', 'devstudio', 'setup-assistant', 'updater', 'backup', 'rescue', 'hardware-tool', 'firewall', 'snigdha-files', 'firmware-center']
-const featuredApps = APPS_CATALOG.filter(a => featuredSlugs.includes(a.slug))
-const activeSlug = ref('atlas')
-const activeApp = computed(() => featuredApps.find(a => a.slug === activeSlug.value) || featuredApps[0]!)
+const atlas = APPS_CATALOG.find(a => a.slug === 'atlas')!
+const devstudio = APPS_CATALOG.find(a => a.slug === 'devstudio')!
+const otherApps = APPS_CATALOG.filter(a => a.slug !== 'atlas' && a.slug !== 'devstudio')
 </script>
 
 <template>
-  <section class="py-20 sm:py-24 border-b border-[var(--border-subtle)]">
+  <section class="py-20 sm:py-28 lg:py-32 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
     <div class="site-container">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <AnimationReveal>
-          <UiSectionHeader
-            kicker="First-party applications"
-            title="Focused native tools for real system work"
-            description="Engineered primarily in Rust with Qt 6 / QML or Tauri frontends, isolating privileged actions behind Polkit. All listed utilities are currently in active development."
-          />
-        </AnimationReveal>
-        <NuxtLink
-          to="/apps"
-          class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-brand)] hover:underline underline-offset-4 shrink-0"
-        >
-          <span>Full app catalogue</span>
-          <ArrowRight class="w-4 h-4" aria-hidden="true" />
-        </NuxtLink>
-      </div>
-
-      <AnimationReveal :delay="0.06">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div class="lg:col-span-5 space-y-1.5" role="tablist" aria-label="Featured Snigdha OS applications">
-            <button
-              v-for="app in featuredApps"
-              :key="app.slug"
-              type="button"
-              role="tab"
-              :aria-selected="activeSlug === app.slug"
-              class="w-full text-left px-4 py-3 rounded-xl border transition-colors flex items-center justify-between gap-3 cursor-pointer"
-              :class="
-                activeSlug === app.slug
-                  ? 'bg-[var(--bg-surface)] border-[var(--border-brand)] text-[var(--ink-primary)]'
-                  : 'border-transparent hover:bg-[var(--bg-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-              "
-              @click="activeSlug = app.slug"
-            >
-              <div class="flex items-center gap-3 min-w-0">
-                <img
-                  v-if="app.icon"
-                  :src="useAssetUrl(app.icon)"
-                  :alt="`${app.name} icon`"
-                  width="32"
-                  height="32"
-                  loading="lazy"
-                  class="w-8 h-8 rounded-lg shrink-0"
-                >
-                <div class="min-w-0">
-                  <p class="text-sm font-semibold truncate">{{ app.name }}</p>
-                  <p class="text-xs text-[var(--ink-muted)] mt-0.5 truncate">{{ app.category }}</p>
-                </div>
-              </div>
-              <span class="font-mono text-[11px] text-[var(--ink-muted)] shrink-0">
-                {{ app.stack[0] }}
-              </span>
-            </button>
+      <AnimationReveal>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+          <div class="max-w-xl">
+            <p class="text-[13px] font-medium text-[var(--ink-brand)] mb-3">First-party applications</p>
+            <h2 class="font-display text-[2.4rem] sm:text-5xl leading-[1.05] tracking-[-0.025em] text-[var(--ink-primary)]">
+              Native tools for the work underneath.
+            </h2>
           </div>
+          <NuxtLink to="/apps" class="text-sm font-medium text-[var(--ink-brand)] hover:underline underline-offset-4 shrink-0">
+            Browse all {{ APPS_CATALOG.length }} applications
+          </NuxtLink>
+        </div>
+      </AnimationReveal>
 
-          <div class="lg:col-span-7">
-            <div class="h-full rounded-2xl surface-card overflow-hidden flex flex-col justify-between" role="tabpanel">
-              <div v-if="activeApp.screenshot" class="border-b border-[var(--border-subtle)] bg-[#0a0f18]">
-                <img
-                  :src="useAssetUrl(activeApp.screenshot.src)"
-                  :alt="activeApp.screenshot.alt"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full aspect-[16/10] object-cover object-top"
-                >
-              </div>
+      <!-- Feature 1: Atlas (image left, copy right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center pb-20 border-b border-[var(--border-subtle)]">
+        <AnimationReveal class="lg:col-span-7">
+          <NuxtLink :to="`/apps/${atlas.slug}`" class="block group">
+            <div class="aspect-[16/10] rounded-xl sm:rounded-2xl overflow-hidden surface-frame bg-[#080a0f]">
+              <img
+                v-if="atlas.screenshot"
+                :src="useAssetUrl(atlas.screenshot.src)"
+                :alt="atlas.screenshot.alt"
+                width="1280"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+              >
+            </div>
+          </NuxtLink>
+        </AnimationReveal>
 
-              <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    <span class="text-xs font-medium text-[var(--ink-brand)]">{{ activeApp.category }}</span>
-                    <UiStatusBadge :status="activeApp.status" compact />
-                  </div>
-
-                  <div class="flex items-center gap-3.5">
-                    <img
-                      v-if="activeApp.icon"
-                      :src="useAssetUrl(activeApp.icon)"
-                      :alt="`${activeApp.name} icon`"
-                      width="44"
-                      height="44"
-                      class="w-11 h-11 rounded-xl shrink-0"
-                    >
-                    <h3 class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
-                      {{ activeApp.name }}
-                    </h3>
-                  </div>
-                  <p class="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[var(--ink-secondary)] max-w-[58ch]">
-                    {{ activeApp.summary }}
-                  </p>
-
-                  <div class="mt-5 flex flex-wrap gap-2">
-                    <span
-                      v-for="tech in activeApp.stack"
-                      :key="tech"
-                      class="font-mono text-xs px-2.5 py-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--ink-secondary)]"
-                    >
-                      {{ tech }}
-                    </span>
-                  </div>
-
-                  <ul class="mt-5 space-y-2">
-                    <li
-                      v-for="point in activeApp.highlights"
-                      :key="point"
-                      class="flex items-start gap-2.5 text-sm text-[var(--ink-secondary)]"
-                    >
-                      <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] mt-2 shrink-0" aria-hidden="true" />
-                      <span>{{ point }}</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <div class="mt-6 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-4">
-                  <NuxtLink
-                    :to="`/apps/${activeApp.slug}`"
-                    class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-brand)] hover:underline underline-offset-4"
-                  >
-                    <span>App details</span>
-                    <ArrowRight class="w-4 h-4" aria-hidden="true" />
-                  </NuxtLink>
-                  <a
-                    :href="activeApp.repoUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors"
-                  >
-                    <span>{{ activeApp.repoPath.replace('SnigdhaOS/', '') }}</span>
-                    <ArrowUpRight class="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
+        <AnimationReveal class="lg:col-span-5 space-y-5" :delay="0.06">
+          <div class="flex items-center gap-3.5">
+            <img
+              v-if="atlas.icon"
+              :src="useAssetUrl(atlas.icon)"
+              :alt="`${atlas.name} icon`"
+              width="40"
+              height="40"
+              loading="lazy"
+              class="w-10 h-10 rounded-lg"
+            >
+            <div>
+              <h3 class="text-2xl font-medium tracking-[-0.02em] text-[var(--ink-primary)]">{{ atlas.name }}</h3>
+              <p class="text-xs text-[var(--ink-muted)] mt-0.5">{{ atlas.category }}</p>
             </div>
           </div>
+
+          <p class="text-base leading-[1.68] text-[var(--ink-secondary)]">
+            {{ atlas.summary }}
+          </p>
+
+          <p class="font-mono text-xs text-[var(--ink-muted)]">
+            {{ atlas.stack.join(' · ') }}
+          </p>
+
+          <NuxtLink
+            :to="`/apps/${atlas.slug}`"
+            class="inline-block text-sm font-medium text-[var(--ink-brand)] hover:underline underline-offset-4 pt-1"
+          >
+            Inspect Atlas
+          </NuxtLink>
+        </AnimationReveal>
+      </div>
+
+      <!-- Feature 2: DevStudio (copy left, image right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center py-20 border-b border-[var(--border-subtle)]">
+        <AnimationReveal class="lg:col-span-5 space-y-5 order-2 lg:order-1">
+          <div class="flex items-center gap-3.5">
+            <img
+              v-if="devstudio.icon"
+              :src="useAssetUrl(devstudio.icon)"
+              :alt="`${devstudio.name} icon`"
+              width="40"
+              height="40"
+              loading="lazy"
+              class="w-10 h-10 rounded-lg"
+            >
+            <div>
+              <h3 class="text-2xl font-medium tracking-[-0.02em] text-[var(--ink-primary)]">{{ devstudio.name }}</h3>
+              <p class="text-xs text-[var(--ink-muted)] mt-0.5">{{ devstudio.category }}</p>
+            </div>
+          </div>
+
+          <p class="text-base leading-[1.68] text-[var(--ink-secondary)]">
+            {{ devstudio.summary }}
+          </p>
+
+          <p class="font-mono text-xs text-[var(--ink-muted)]">
+            {{ devstudio.stack.join(' · ') }}
+          </p>
+
+          <NuxtLink
+            :to="`/apps/${devstudio.slug}`"
+            class="inline-block text-sm font-medium text-[var(--ink-brand)] hover:underline underline-offset-4 pt-1"
+          >
+            Inspect DevStudio
+          </NuxtLink>
+        </AnimationReveal>
+
+        <AnimationReveal class="lg:col-span-7 order-1 lg:order-2" :delay="0.06">
+          <NuxtLink :to="`/apps/${devstudio.slug}`" class="block group">
+            <div class="aspect-[16/10] rounded-xl sm:rounded-2xl overflow-hidden surface-frame bg-[#080a0f]">
+              <img
+                v-if="devstudio.screenshot"
+                :src="useAssetUrl(devstudio.screenshot.src)"
+                :alt="devstudio.screenshot.alt"
+                width="1280"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+              >
+            </div>
+          </NuxtLink>
+        </AnimationReveal>
+      </div>
+
+      <!-- Remaining first-party tools: restrained hairline index, no card grid -->
+      <AnimationReveal class="pt-14">
+        <p class="text-xs font-medium text-[var(--ink-muted)] mb-5">More first-party utilities in active development</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 border-t border-[var(--border-subtle)]">
+          <NuxtLink
+            v-for="app in otherApps"
+            :key="app.slug"
+            :to="`/apps/${app.slug}`"
+            class="group py-4 flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)] px-2 -mx-2 transition-colors"
+          >
+            <div class="flex items-center gap-3.5 min-w-0">
+              <img
+                v-if="app.icon"
+                :src="useAssetUrl(app.icon)"
+                :alt="`${app.name} icon`"
+                width="28"
+                height="28"
+                loading="lazy"
+                class="w-7 h-7 rounded-md shrink-0"
+              >
+              <span
+                v-else
+                class="w-7 h-7 rounded-md shrink-0 bg-[var(--bg-elevated)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--ink-muted)]"
+                aria-hidden="true"
+              >
+                <Terminal class="w-3.5 h-3.5" />
+              </span>
+              <span class="text-sm font-medium text-[var(--ink-primary)] group-hover:text-[var(--ink-brand)] transition-colors truncate">
+                {{ app.name }}
+              </span>
+            </div>
+            <span class="text-xs text-[var(--ink-muted)] shrink-0 hidden sm:inline">{{ app.category }}</span>
+          </NuxtLink>
         </div>
       </AnimationReveal>
     </div>

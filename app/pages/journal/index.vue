@@ -68,7 +68,7 @@ const filteredPosts = computed(() => {
             <span aria-hidden="true">·</span>
             <span>{{ post.readingTime }} min read</span>
           </div>
-          <h2 class="text-2xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)] group-hover:text-[var(--ink-brand)] transition-colors">
+          <h2 class="font-display text-3xl tracking-[-0.02em] text-[var(--ink-primary)] group-hover:text-[var(--ink-brand)] transition-colors">
             <NuxtLink :to="post.path">
               {{ post.title }}
             </NuxtLink>

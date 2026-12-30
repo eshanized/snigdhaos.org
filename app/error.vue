@@ -21,8 +21,8 @@ function handleClear() {
         <p class="font-mono text-sm text-[var(--ink-brand)] mb-4">
           HTTP {{ error?.statusCode || 500 }}
         </p>
-        <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight mb-4">
-          {{ is404 ? 'Page not found' : 'Something went wrong' }}
+        <h1 class="font-display text-5xl sm:text-6xl tracking-[-0.025em] mb-4">
+          {{ is404 ? 'Page not found.' : 'Something went wrong.' }}
         </h1>
         <p class="text-[var(--ink-secondary)] leading-relaxed mb-8">
           {{

@@ -922,12 +922,12 @@ export const DOC_GROUPS = [
 
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'Discover', to: '/discover' },
   { label: 'Editions', to: '/editions' },
   { label: 'Desktop', to: '/desktop' },
-  { label: 'Apps', to: '/apps' },
+  { label: 'Applications', to: '/apps' },
   { label: 'Projects', to: '/projects' },
-  { label: 'Docs', to: '/docs' },
+  { label: 'Downloads', to: '/downloads' },
+  { label: 'Documentation', to: '/docs' },
   { label: 'Community', to: '/community' },
 ]
 

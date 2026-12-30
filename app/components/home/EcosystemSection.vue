@@ -1,199 +1,103 @@
 <script setup lang="ts">
-import { ArrowRight, ArrowUpRight } from 'lucide-vue-next'
-import { DEVELOPER_ECOSYSTEM, ENGINEERING_PILLARS } from '~/data/catalog'
-import { formatShortDate } from '~/utils/gitlab'
+import { ENGINEERING_PILLARS } from '~/data/catalog'
 
-const { recentlyActive, releases, syncedAt } = useGitLabData()
+const { releases, syncedAt } = useGitLabData()
+const latestRelease = computed(() => releases.value[0] || null)
+
+const layers = [
+  { label: 'Arch Linux', detail: 'Rolling upstream packages & tooling' },
+  { label: 'System core', detail: 'Dracut, OpenPGP keyring, DistroLab QA' },
+  { label: 'Native tooling', detail: 'Rust backends isolated behind Polkit' },
+  { label: 'Desktop layer', detail: 'KDE Plasma 6 or Sway on Wayland' },
+]
 </script>
 
 <template>
-  <div>
-    <!-- Developer Experience -->
-    <section class="py-20 sm:py-24 border-b border-[var(--border-subtle)]">
-      <div class="site-container">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <AnimationReveal class="lg:col-span-5">
-            <UiSectionHeader
-              kicker="Developer experience"
-              title="Ready for serious work without getting in everyone else’s way"
-              description="Shell environments, editor profiles, shared Rust crates, and automated VM testing live in clean, opt-in repositories — keeping the base desktop approachable."
-            />
-            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <figure class="rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[#0a0f18]">
-                <img
-                  :src="useAssetUrl('/screenshots/eclipse/fastfetch.webp')"
-                  alt="Konsole running fastfetch inside Snigdha OS Eclipse"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full aspect-[16/10] object-cover object-top"
-                >
-                <figcaption class="px-3 py-2 text-[11px] text-[var(--ink-muted)] bg-[var(--bg-surface)]">
-                  Konsole · fastfetch (Linux 7.3.11)
-                </figcaption>
-              </figure>
-              <figure class="rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[#0a0f18]">
-                <img
-                  :src="useAssetUrl('/screenshots/eclipse/btop.webp')"
-                  alt="Kitty terminal running btop++ inside Snigdha OS Eclipse"
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full aspect-[16/10] object-cover object-top"
-                >
-                <figcaption class="px-3 py-2 text-[11px] text-[var(--ink-muted)] bg-[var(--bg-surface)]">
-                  Kitty · btop++ telemetry
-                </figcaption>
-              </figure>
-            </div>
-          </AnimationReveal>
+  <section class="relative py-24 sm:py-32 border-b border-white/10 bg-[#070b14] text-[#eff2f8] overflow-hidden">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <img
+        :src="useAssetUrl('/artwork/brandmark-blueprint.webp')"
+        alt=""
+        loading="lazy"
+        class="w-full h-full object-cover object-center opacity-[0.22]"
+      >
+      <div class="absolute inset-0 bg-gradient-to-b from-[#070b14]/92 via-[#070b14]/78 to-[#070b14]/94" />
+    </div>
 
-          <AnimationReveal class="lg:col-span-7" :delay="0.08">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
-              <a
-                v-for="item in DEVELOPER_ECOSYSTEM.slice(0, 6)"
-                :key="item.path"
-                :href="item.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="group pb-5 border-b border-[var(--border-subtle)] hover:border-[var(--border-brand)] transition-colors block"
-              >
-                <div class="flex items-center justify-between gap-2 mb-1.5">
-                  <h3 class="text-sm font-semibold text-[var(--ink-primary)] group-hover:text-[var(--ink-brand)] transition-colors">
-                    {{ item.name }}
-                  </h3>
-                  <ArrowUpRight class="w-3.5 h-3.5 text-[var(--ink-muted)] group-hover:text-[var(--ink-brand)] shrink-0" aria-hidden="true" />
-                </div>
-                <p class="font-mono text-[11px] text-[var(--ink-muted)] mb-2">{{ item.stack }}</p>
-                <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">{{ item.summary }}</p>
-              </a>
-            </div>
-          </AnimationReveal>
+    <div class="site-container relative">
+      <AnimationReveal>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16">
+          <div class="lg:col-span-7">
+            <p class="text-[13px] font-medium text-[#8db3f6] mb-3">Engineering philosophy</p>
+            <h2 class="font-display text-[2.4rem] sm:text-5xl lg:text-[3.4rem] leading-[1.05] tracking-[-0.025em] text-[#eff2f8]">
+              Architecture built to be audited.
+            </h2>
+          </div>
+          <p class="lg:col-span-5 text-base leading-[1.68] text-[#a6b0c3] max-w-[46ch] lg:justify-self-end">
+            Normative standards (SES), signed package profiles, and automated QEMU/KVM checks connect the base distribution directly to the desktop surface.
+          </p>
         </div>
-      </div>
-    </section>
+      </AnimationReveal>
 
-    <!-- Engineering & Reliability -->
-    <section class="py-20 sm:py-24 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-      <div class="site-container">
-        <AnimationReveal>
-          <UiSectionHeader
-            kicker="Engineering and reliability"
-            title="Governed by explicit standards, verified before release"
-            description="Behind the desktop sits a structured repository ecosystem built around normative standards (SES), deterministic package resolution, OpenPGP signing, and automated QEMU/KVM testing."
-          />
-        </AnimationReveal>
-
-        <div class="mt-12 divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
-          <a
-            v-for="pillar in ENGINEERING_PILLARS"
-            :key="pillar.repoPath"
-            :href="pillar.url"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline hover:bg-[var(--bg-subtle)] px-2 -mx-2 rounded-lg transition-colors"
+      <!-- Restrained architectural stack diagram -->
+      <AnimationReveal :delay="0.06">
+        <div class="mb-16 border border-white/12 rounded-xl bg-[#070b14]/70 backdrop-blur-sm p-6 sm:p-8">
+          <svg
+            viewBox="0 0 1000 56"
+            class="hidden md:block w-full h-14 mb-4 text-[#6495ed]"
+            aria-hidden="true"
           >
-            <h3 class="md:col-span-4 text-base font-semibold text-[var(--ink-primary)] group-hover:text-[var(--ink-brand)] transition-colors">
-              {{ pillar.title }}
-            </h3>
-            <p class="md:col-span-5 text-sm text-[var(--ink-secondary)] leading-relaxed">
-              {{ pillar.summary }}
-            </p>
-            <span class="md:col-span-3 md:text-right font-mono text-xs text-[var(--ink-muted)] inline-flex md:justify-end items-center gap-1">
-              <span class="truncate">{{ pillar.repoPath.replace('SnigdhaOS/', '') }}</span>
-              <ArrowUpRight class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            </span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Latest Activity (from real GitLab sync) -->
-    <section class="py-20 sm:py-24 border-b border-[var(--border-subtle)]">
-      <div class="site-container">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <AnimationReveal>
-            <UiSectionHeader
-              kicker="Latest activity"
-              title="Synced directly from GitLab"
-              :description="`Snapshot captured ${formatShortDate(syncedAt)} from the public SnigdhaOS organization. No fabricated counters or activity.`"
-            />
-          </AnimationReveal>
-          <NuxtLink
-            to="/projects"
-            class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-brand)] hover:underline underline-offset-4 shrink-0"
-          >
-            <span>Browse all projects</span>
-            <ArrowRight class="w-4 h-4" aria-hidden="true" />
-          </NuxtLink>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <AnimationReveal class="lg:col-span-5">
-            <div class="h-full rounded-2xl surface-card p-6 sm:p-7 flex flex-col justify-between space-y-5">
-              <div>
-                <p class="text-xs font-medium text-[var(--ink-muted)] mb-4">Verified release spotlight</p>
-                <div v-if="releases.length > 0" class="space-y-4">
-                  <div v-for="rel in releases" :key="`${rel.projectPath}-${rel.tagName}`" class="space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="font-mono text-sm font-semibold text-[var(--ink-brand)]">{{ rel.tagName }}</span>
-                      <UiStatusBadge status="stable" compact />
-                    </div>
-                    <h3 class="text-lg font-semibold text-[var(--ink-primary)]">{{ rel.name }}</h3>
-                    <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">{{ rel.description }}</p>
-                    <p class="font-mono text-xs text-[var(--ink-muted)]">
-                      Published {{ formatShortDate(rel.releasedAt) }} · {{ rel.projectPath.replace('SnigdhaOS/', '') }}
-                    </p>
-                  </div>
-                </div>
-                <p class="mt-6 pt-5 border-t border-[var(--border-subtle)] text-xs leading-relaxed text-[var(--ink-muted)]">
-                  Snigdha OS Eclipse has no published ISO release yet. Decentralize references release candidate <span class="font-mono text-[var(--ink-primary)]">2026.11.29-rc2</span> in its repository documentation.
-                </p>
-              </div>
-              <NuxtLink
-                to="/downloads"
-                class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-brand)] hover:underline underline-offset-4"
-              >
-                <span>Open releases overview</span>
-                <ArrowRight class="w-4 h-4" aria-hidden="true" />
-              </NuxtLink>
+            <line x1="125" y1="28" x2="875" y2="28" stroke="currentColor" stroke-opacity="0.32" stroke-width="1" />
+            <circle cx="125" cy="28" r="5" fill="#6495ed" />
+            <circle cx="375" cy="28" r="5" fill="#070b14" stroke="#6495ed" stroke-width="1.5" />
+            <circle cx="625" cy="28" r="5" fill="#070b14" stroke="#6495ed" stroke-width="1.5" />
+            <circle cx="875" cy="28" r="5" fill="#eff2f8" stroke="#6495ed" stroke-width="1.5" />
+            <polygon points="248,24 256,28 248,32" fill="#6495ed" fill-opacity="0.65" />
+            <polygon points="498,24 506,28 498,32" fill="#6495ed" fill-opacity="0.65" />
+            <polygon points="748,24 756,28 748,32" fill="#6495ed" fill-opacity="0.65" />
+          </svg>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 text-left md:text-center">
+            <div v-for="layer in layers" :key="layer.label" class="border-l md:border-l-0 border-[#6495ed]/40 pl-4 md:pl-0">
+              <p class="text-sm font-medium text-[#eff2f8]">{{ layer.label }}</p>
+              <p class="text-xs text-[#92a0b8] mt-1 leading-relaxed">{{ layer.detail }}</p>
             </div>
-          </AnimationReveal>
-
-          <AnimationReveal class="lg:col-span-7" :delay="0.08">
-            <div class="rounded-2xl surface-card overflow-hidden">
-              <div class="px-6 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between">
-                <p class="text-xs font-medium text-[var(--ink-muted)]">Recently updated repositories</p>
-                <span class="font-mono text-[11px] text-[var(--ink-muted)]">ordered by last_activity_at</span>
-              </div>
-              <ul class="divide-y divide-[var(--border-subtle)]">
-                <li v-for="repo in recentlyActive" :key="repo.id">
-                  <a
-                    :href="repo.webUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="flex items-start justify-between gap-4 px-6 py-3.5 hover:bg-[var(--bg-subtle)] transition-colors group"
-                  >
-                    <div class="min-w-0">
-                      <p class="text-sm font-medium text-[var(--ink-primary)] group-hover:text-[var(--ink-brand)] transition-colors truncate">
-                        {{ repo.pathWithNamespace.replace('SnigdhaOS/', '') }}
-                      </p>
-                      <p class="text-xs text-[var(--ink-muted)] truncate mt-0.5">
-                        {{ repo.description || repo.category }}
-                      </p>
-                    </div>
-                    <span class="font-mono text-[11px] text-[var(--ink-muted)] whitespace-nowrap pt-0.5">
-                      {{ formatShortDate(repo.lastActivityAt) }}
-                    </span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </AnimationReveal>
+          </div>
         </div>
+      </AnimationReveal>
+
+      <!-- Engineering foundations as clean hairline rows -->
+      <div class="divide-y divide-white/10 border-t border-b border-white/10">
+        <a
+          v-for="pillar in ENGINEERING_PILLARS"
+          :key="pillar.repoPath"
+          :href="pillar.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group py-5 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline hover:bg-white/[0.03] px-2 -mx-2 transition-colors"
+        >
+          <h3 class="md:col-span-4 text-[15px] font-medium text-[#eff2f8] group-hover:text-[#8db3f6] transition-colors">
+            {{ pillar.title }}
+          </h3>
+          <p class="md:col-span-5 text-sm text-[#9ca8bd] leading-relaxed">
+            {{ pillar.summary }}
+          </p>
+          <span class="md:col-span-3 md:text-right font-mono text-xs text-[#79869d] truncate">
+            {{ pillar.repoPath.replace('SnigdhaOS/', '') }}
+          </span>
+        </a>
       </div>
-    </section>
-  </div>
+
+      <div class="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#8894aa]">
+        <p v-if="latestRelease">
+          Latest verified release: <span class="font-mono text-[#eff2f8]">{{ latestRelease.name }} ({{ latestRelease.tagName }})</span> · synced {{ syncedAt.slice(0, 10) }}
+        </p>
+        <p v-else>
+          Synced from public GitLab metadata on {{ syncedAt.slice(0, 10) }}.
+        </p>
+        <NuxtLink to="/projects" class="text-sm font-medium text-[#8db3f6] hover:underline underline-offset-4">
+          Open project explorer
+        </NuxtLink>
+      </div>
+    </div>
+  </section>
 </template>

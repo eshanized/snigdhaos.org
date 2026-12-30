@@ -103,27 +103,23 @@ const layers = [
           />
         </AnimationReveal>
 
-        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="mt-10 divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
           <a
             v-for="pillar in ENGINEERING_PILLARS"
             :key="pillar.repoPath"
             :href="pillar.url"
             target="_blank"
             rel="noopener noreferrer"
-            class="group rounded-2xl surface-card p-6 hover:border-[var(--border-brand)] transition-colors flex flex-col justify-between"
+            class="group py-5 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline hover:bg-[var(--bg-subtle)] px-2 -mx-2 transition-colors"
           >
-            <div>
-              <div class="flex items-start justify-between gap-2 mb-3">
-                <h3 class="text-base font-semibold text-[var(--ink-primary)] group-hover:text-[var(--ink-brand)] transition-colors">
-                  {{ pillar.title }}
-                </h3>
-                <ArrowUpRight class="w-4 h-4 text-[var(--ink-muted)] group-hover:text-[var(--ink-brand)] shrink-0" />
-              </div>
-              <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">{{ pillar.summary }}</p>
-            </div>
-            <p class="mt-5 pt-4 border-t border-[var(--border-subtle)] font-mono text-xs text-[var(--ink-muted)] truncate">
-              {{ pillar.repoPath.replace('SnigdhaOS/', '') }}
-            </p>
+            <h3 class="md:col-span-4 text-base font-medium text-[var(--ink-primary)] group-hover:text-[var(--ink-brand)] transition-colors">
+              {{ pillar.title }}
+            </h3>
+            <p class="md:col-span-5 text-sm leading-relaxed text-[var(--ink-secondary)]">{{ pillar.summary }}</p>
+            <span class="md:col-span-3 md:text-right font-mono text-xs text-[var(--ink-muted)] inline-flex md:justify-end items-center gap-1 truncate">
+              <span>{{ pillar.repoPath.replace('SnigdhaOS/', '') }}</span>
+              <ArrowUpRight class="w-3.5 h-3.5 shrink-0" />
+            </span>
           </a>
         </div>
 

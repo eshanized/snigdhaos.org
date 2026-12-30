@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ArrowUpRight } from 'lucide-vue-next'
 import { OFFICIAL_CONTACTS } from '~/data/catalog'
 
 useSiteSeo({
@@ -18,17 +17,17 @@ const { group, projects } = useGitLabData()
 
 <template>
   <div class="py-14 sm:py-20">
-    <div class="site-container max-w-4xl">
+    <div class="site-container max-w-3xl">
       <UiBreadcrumbs :items="[{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]" />
 
       <UiSectionHeader
         as="h1"
         kicker="About"
-        title="Independent Linux engineering, built in the open"
+        title="Independent Linux engineering, built in the open."
         description="Snigdha OS is an independent, security-oriented, and performance-tuned Linux distribution project based on Arch Linux."
       />
 
-      <div class="snigdha-prose mt-10 space-y-5">
+      <div class="snigdha-prose mt-12 space-y-5">
         <p>
           The canonical engineering organization lives on GitLab at
           <a :href="OFFICIAL_CONTACTS.gitlabOrg" target="_blank" rel="noopener noreferrer">gitlab.com/SnigdhaOS</a>
@@ -54,21 +53,12 @@ const { group, projects } = useGitLabData()
         </ul>
       </div>
 
-      <div class="mt-12 pt-8 border-t border-[var(--border-subtle)] flex flex-wrap gap-3">
-        <a
-          :href="OFFICIAL_CONTACTS.gitlabOrg"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 h-10 px-5 rounded-lg bg-[var(--accent-btn)] hover:bg-[var(--accent-btn-hover)] text-[var(--accent-btn-ink)] text-sm font-medium transition-colors"
-        >
-          <span>Explore GitLab organization</span>
-          <ArrowUpRight class="w-4 h-4" />
+      <div class="mt-12 pt-8 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-x-5 gap-y-3">
+        <a :href="OFFICIAL_CONTACTS.gitlabOrg" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Explore GitLab organization
         </a>
-        <NuxtLink
-          to="/contact"
-          class="inline-flex items-center gap-2 h-10 px-5 rounded-lg border border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] text-sm font-medium text-[var(--ink-primary)] transition-colors"
-        >
-          <span>Contact channels</span>
+        <NuxtLink to="/contact" class="btn-quiet">
+          Contact channels
         </NuxtLink>
       </div>
     </div>

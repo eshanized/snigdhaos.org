@@ -29,19 +29,19 @@ const relatedProjects = computed(() =>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-[var(--border-subtle)] items-start">
         <div class="lg:col-span-7 space-y-5">
           <UiStatusBadge :status="edition.status" :label="edition.versionLabel" />
-          <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[var(--ink-primary)]">
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-[4.25rem] tracking-[-0.028em] leading-[1.02] text-[var(--ink-primary)]">
             {{ edition.name }}
           </h1>
           <p class="text-lg font-medium text-[var(--ink-brand)]">{{ edition.tagline }}</p>
           <p class="text-base leading-relaxed text-[var(--ink-secondary)] max-w-[60ch]">
             {{ edition.summary }}
           </p>
-          <div class="flex flex-wrap gap-3 pt-2">
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-3 pt-2">
             <a
               :href="edition.repoUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 h-10 px-5 rounded-lg bg-[var(--accent-btn)] hover:bg-[var(--accent-btn-hover)] text-[var(--accent-btn-ink)] text-sm font-medium transition-colors"
+              class="btn-primary"
             >
               <span>Source repository</span>
               <ArrowUpRight class="w-4 h-4" />
@@ -50,26 +50,26 @@ const relatedProjects = computed(() =>
               :href="edition.docsUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 h-10 px-5 rounded-lg border border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] text-sm font-medium text-[var(--ink-primary)] transition-colors"
+              class="btn-quiet"
             >
               <span>Documentation</span>
-              <ArrowUpRight class="w-4 h-4" />
+              <ArrowUpRight class="w-3.5 h-3.5" />
             </a>
             <a
               v-if="edition.portalUrl"
               :href="edition.portalUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 h-10 px-5 rounded-lg border border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] text-sm font-medium text-[var(--ink-primary)] transition-colors"
+              class="btn-quiet"
             >
               <span>Edition web portal repo</span>
-              <ArrowUpRight class="w-4 h-4" />
+              <ArrowUpRight class="w-3.5 h-3.5" />
             </a>
           </div>
         </div>
 
-        <aside class="lg:col-span-5 rounded-2xl surface-card p-6 sm:p-7">
-          <h2 class="text-sm font-semibold text-[var(--ink-primary)] mb-4">Verified technical specification</h2>
+        <aside class="lg:col-span-5 pt-2 lg:pl-6 lg:border-l border-[var(--border-subtle)]">
+          <h2 class="text-xs font-medium text-[var(--ink-muted)] mb-4">Verified technical specification</h2>
           <dl class="divide-y divide-[var(--border-subtle)] text-sm">
             <div class="py-3 flex justify-between gap-4">
               <dt class="text-[var(--ink-muted)]">Architecture</dt>
@@ -111,9 +111,63 @@ const relatedProjects = computed(() =>
         </div>
       </div>
 
+      <!-- Real Decentralize screenshots when viewing Decentralize -->
+      <section v-if="edition.slug === 'decentralize'" class="py-10 border-b border-[var(--border-subtle)]">
+        <h2 class="font-display text-3xl text-[var(--ink-primary)] mb-2">
+          Real captures from Decentralize
+        </h2>
+        <p class="text-sm text-[var(--ink-secondary)] mb-6">
+          Direct captures of the Snigdha Security Center running inside the Decentralize live environment.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <figure>
+            <div class="rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[#080a0f]">
+              <img
+                :src="useAssetUrl('/screenshots/decentralize/network.webp')"
+                alt="Snigdha Security Center showing NetGuard Tor and nftables firewall policy"
+                width="1280"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                class="w-full aspect-[16/10] object-cover object-left-top"
+              >
+            </div>
+            <figcaption class="pt-3 text-xs text-[var(--ink-secondary)]">NetGuard Tor &amp; nftables firewall posture</figcaption>
+          </figure>
+          <figure>
+            <div class="rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[#080a0f]">
+              <img
+                :src="useAssetUrl('/screenshots/decentralize/dashboard.webp')"
+                alt="Snigdha Security Center overview reporting active security invariant status"
+                width="1280"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                class="w-full aspect-[16/10] object-cover object-left-top"
+              >
+            </div>
+            <figcaption class="pt-3 text-xs text-[var(--ink-secondary)]">Security Center invariant overview</figcaption>
+          </figure>
+          <figure>
+            <div class="rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[#080a0f]">
+              <img
+                :src="useAssetUrl('/screenshots/decentralize/amnesia.webp')"
+                alt="Snigdha Security Center Amnesia Session posture panel"
+                width="1280"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                class="w-full aspect-[16/10] object-cover object-left-top"
+              >
+            </div>
+            <figcaption class="pt-3 text-xs text-[var(--ink-secondary)]">Amnesia session verification panel</figcaption>
+          </figure>
+        </div>
+      </section>
+
       <!-- Real Eclipse screenshots when viewing Eclipse -->
       <section v-if="edition.slug === 'eclipse'" class="py-10 border-b border-[var(--border-subtle)]">
-        <h2 class="text-2xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)] mb-2">
+        <h2 class="font-display text-3xl text-[var(--ink-primary)] mb-2">
           Real captures from Eclipse 2026.12.30
         </h2>
         <p class="text-sm text-[var(--ink-secondary)] mb-6">

@@ -20,20 +20,21 @@ withDefaults(
   <div :class="align === 'center' ? 'text-center mx-auto max-w-2xl' : 'max-w-2xl'">
     <p
       v-if="kicker"
-      class="text-sm font-medium text-[var(--ink-brand)] mb-3"
+      class="text-[13px] font-medium text-[var(--ink-brand)] mb-3"
     >
       {{ kicker }}
     </p>
     <component
       :is="as"
-      class="font-semibold tracking-[-0.028em] text-[var(--ink-primary)] leading-[1.12]"
-      :class="as === 'h1' ? 'text-4xl sm:text-5xl lg:text-[3.4rem]' : 'text-3xl sm:text-4xl'"
+      class="font-display text-[var(--ink-primary)] tracking-[-0.025em] leading-[1.06]"
+      :class="as === 'h1' ? 'text-[2.85rem] sm:text-6xl lg:text-[4.25rem]' : 'text-[2.35rem] sm:text-5xl'"
     >
       {{ title }}
     </component>
     <p
       v-if="description"
-      class="mt-4 text-base sm:text-[1.0625rem] leading-relaxed text-[var(--ink-secondary)]"
+      class="mt-5 text-base sm:text-[1.0625rem] leading-[1.68] text-[var(--ink-secondary)] max-w-[60ch]"
+      :class="align === 'center' ? 'mx-auto' : ''"
     >
       {{ description }}
     </p>

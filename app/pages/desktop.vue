@@ -118,7 +118,7 @@ const wallpaperRepos = [
       <section class="py-12 border-t border-[var(--border-subtle)]">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <h2 class="text-2xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">Real Eclipse 2026.12.30 captures</h2>
+            <h2 class="font-display text-3xl text-[var(--ink-primary)]">Real Eclipse 2026.12.30 captures</h2>
             <p class="text-sm text-[var(--ink-secondary)] mt-1">Click any screenshot to inspect full-size. Use arrow keys or Escape to navigate.</p>
           </div>
           <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter desktop gallery">

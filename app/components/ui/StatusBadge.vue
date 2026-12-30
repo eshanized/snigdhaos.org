@@ -15,27 +15,27 @@ const props = withDefaults(
 
 const meta = computed(() => MATURITY_META[props.status])
 
-const toneClasses = computed(() => {
+const toneColor = computed(() => {
   switch (meta.value.tone) {
     case 'ok':
-      return 'bg-[var(--status-ok-bg)] text-[var(--status-ok)] border-[var(--status-ok)]/25'
+      return 'var(--status-ok)'
     case 'warn':
-      return 'bg-[var(--status-warn-bg)] text-[var(--status-warn)] border-[var(--status-warn)]/25'
+      return 'var(--status-warn)'
     case 'risk':
-      return 'bg-[var(--status-risk-bg)] text-[var(--status-risk)] border-[var(--status-risk)]/25'
+      return 'var(--status-risk)'
     default:
-      return 'bg-[var(--status-dev-bg)] text-[var(--status-dev)] border-[var(--status-dev)]/25'
+      return 'var(--status-dev)'
   }
 })
 </script>
 
 <template>
   <span
-    class="inline-flex items-center gap-1.5 rounded-full border font-medium whitespace-nowrap"
-    :class="[toneClasses, compact ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1 text-xs']"
+    class="inline-flex items-center gap-2 font-medium whitespace-nowrap text-[var(--ink-secondary)]"
+    :class="compact ? 'text-xs' : 'text-[13px]'"
     :title="meta.description"
   >
-    <span class="w-1.5 h-1.5 rounded-full bg-current shrink-0" aria-hidden="true" />
+    <span class="w-1.5 h-1.5 rounded-full shrink-0" :style="{ backgroundColor: toneColor }" aria-hidden="true" />
     <span>{{ label || (compact ? meta.shortLabel : meta.label) }}</span>
   </span>
 </template>

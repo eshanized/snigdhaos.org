@@ -94,7 +94,7 @@ const current = computed(() => SLIDES.find(s => s.id === activeId.value) || SLID
 
     <div v-if="interactive" class="flex flex-wrap items-center justify-between gap-2 px-0.5">
       <div
-        class="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+        class="flex flex-wrap items-center gap-5 border-b border-[var(--border-subtle)]"
         role="tablist"
         aria-label="Real Eclipse desktop captures"
       >
@@ -104,15 +104,20 @@ const current = computed(() => SLIDES.find(s => s.id === activeId.value) || SLID
           type="button"
           role="tab"
           :aria-selected="activeId === slide.id"
-          class="px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer"
+          class="relative pb-2 text-[13px] transition-colors cursor-pointer whitespace-nowrap"
           :class="
             activeId === slide.id
-              ? 'bg-[var(--accent-soft)] text-[var(--ink-brand)]'
-              : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+              ? 'text-[var(--ink-primary)] font-medium'
+              : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
           "
           @click="activeId = slide.id"
         >
-          {{ slide.label }}
+          <span>{{ slide.label }}</span>
+          <span
+            v-if="activeId === slide.id"
+            class="absolute left-0 right-0 bottom-0 h-px bg-[var(--accent)]"
+            aria-hidden="true"
+          />
         </button>
       </div>
     </div>

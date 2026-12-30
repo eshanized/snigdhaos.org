@@ -70,7 +70,7 @@ useHead({
             height="56"
             class="w-14 h-14 rounded-2xl shrink-0"
           >
-          <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[var(--ink-primary)]">
+          <h1 class="font-display text-5xl sm:text-6xl tracking-[-0.025em] text-[var(--ink-primary)]">
             {{ app.name }}
           </h1>
         </div>

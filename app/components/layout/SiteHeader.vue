@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { Motion } from 'motion-v'
-import { Download, Menu } from 'lucide-vue-next'
+import { Menu } from 'lucide-vue-next'
 import { NAV_LINKS } from '~/data/catalog'
 
 const route = useRoute()
@@ -39,52 +38,44 @@ watch(
     :class="
       scrolled
         ? 'bg-[var(--bg-glass)] border-b border-[var(--border-subtle)] backdrop-blur-xl'
-        : 'bg-[var(--bg-canvas)]/80 border-b border-transparent backdrop-blur-md'
+        : 'bg-transparent border-b border-transparent'
     "
   >
-    <div class="site-container flex items-center justify-between h-16 gap-4">
+    <div class="site-container flex items-center justify-between h-16 gap-6">
       <NuxtLink
         to="/"
-        class="inline-flex items-center gap-2.5 group shrink-0"
+        class="inline-flex items-center gap-2.5 shrink-0"
         aria-label="Snigdha OS Home"
       >
-        <UiBrandMark :size="28" :show-plate="false" />
-        <span class="font-semibold tracking-[-0.02em] text-[15px] text-[var(--ink-primary)]">
+        <UiBrandMark :size="24" />
+        <span class="font-medium tracking-[-0.02em] text-[15px] text-[var(--ink-primary)]">
           Snigdha OS
         </span>
       </NuxtLink>
 
-      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1">
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-4 xl:gap-6">
         <NuxtLink
           v-for="link in NAV_LINKS"
           :key="link.to"
           :to="link.to"
-          class="relative px-3 py-1.5 text-[13.5px] font-medium rounded-lg transition-colors"
+          class="relative py-1 text-[13.5px] transition-colors whitespace-nowrap"
           :class="
             isActive(link.to)
-              ? 'text-[var(--ink-primary)]'
+              ? 'text-[var(--ink-primary)] font-medium'
               : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
           "
         >
           <span>{{ link.label }}</span>
-          <Motion
+          <span
             v-if="isActive(link.to)"
-            layout-id="active-nav-indicator"
-            :transition="{ type: 'spring', stiffness: 420, damping: 36 }"
-            class="absolute left-3 right-3 -bottom-[1px] h-[2px] rounded-full bg-[var(--accent)]"
+            class="absolute left-0 right-0 -bottom-[2px] h-px bg-[var(--accent)]"
+            aria-hidden="true"
           />
         </NuxtLink>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
         <UiThemeToggle />
-        <NuxtLink
-          to="/downloads"
-          class="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[var(--accent-btn)] hover:bg-[var(--accent-btn-hover)] text-[var(--accent-btn-ink)] text-[13.5px] font-medium transition-colors"
-        >
-          <Download class="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Releases</span>
-        </NuxtLink>
         <button
           type="button"
           class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] text-[var(--ink-primary)] transition-colors cursor-pointer"

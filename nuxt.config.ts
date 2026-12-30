@@ -30,6 +30,7 @@ export default defineNuxtConfig({
   ],
 
   css: [
+    '@fontsource/instrument-serif/400.css',
     '@fontsource-variable/instrument-sans',
     '@fontsource-variable/jetbrains-mono',
     '~/assets/css/main.css',

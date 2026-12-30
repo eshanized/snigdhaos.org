@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowUpRight, Mail, ShieldCheck, Globe } from 'lucide-vue-next'
+import { ArrowUpRight } from 'lucide-vue-next'
 import { OFFICIAL_CONTACTS } from '~/data/catalog'
 
 useSiteSeo({
@@ -12,6 +12,30 @@ useSiteSeo({
     { name: 'Contact', path: '/contact' },
   ],
 })
+
+const channels = [
+  {
+    title: 'Maintainer email',
+    description: `Direct inquiries for ${OFFICIAL_CONTACTS.maintainer} regarding project coordination or private notices.`,
+    href: `mailto:${OFFICIAL_CONTACTS.email}`,
+    label: OFFICIAL_CONTACTS.email,
+    external: false,
+  },
+  {
+    title: 'GitLab organization',
+    description: 'Public issues, merge requests, architecture discussions, and repository documentation.',
+    href: OFFICIAL_CONTACTS.gitlabOrg,
+    label: 'gitlab.com/SnigdhaOS',
+    external: true,
+  },
+  {
+    title: 'Security reports',
+    description: 'Review repository SECURITY.md guidelines before reporting vulnerabilities privately.',
+    href: 'https://gitlab.com/SnigdhaOS/distributions/eclipse/iso/-/blob/master/SECURITY.md',
+    label: 'SECURITY.md',
+    external: true,
+  },
+]
 </script>
 
 <template>
@@ -22,67 +46,27 @@ useSiteSeo({
       <UiSectionHeader
         as="h1"
         kicker="Contact"
-        title="Official project channels"
+        title="Official project channels."
         description="Only verified channels documented in Snigdha OS repositories are listed below."
       />
 
-      <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="mt-14 divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
         <a
-          :href="`mailto:${OFFICIAL_CONTACTS.email}`"
-          class="rounded-2xl surface-card p-6 hover:border-[var(--border-brand)] transition-colors flex flex-col justify-between"
+          v-for="ch in channels"
+          :key="ch.title"
+          :href="ch.href"
+          :target="ch.external ? '_blank' : undefined"
+          :rel="ch.external ? 'noopener noreferrer' : undefined"
+          class="group py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline hover:bg-[var(--bg-subtle)] px-2 -mx-2 transition-colors"
         >
-          <div>
-            <span class="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--ink-brand)] flex items-center justify-center mb-4">
-              <Mail class="w-5 h-5" aria-hidden="true" />
-            </span>
-            <h2 class="text-base font-semibold text-[var(--ink-primary)] mb-1">Maintainer email</h2>
-            <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">
-              Direct inquiries for {{ OFFICIAL_CONTACTS.maintainer }} regarding project coordination or private notices.
-            </p>
-          </div>
-          <p class="mt-5 font-mono text-xs text-[var(--ink-brand)] break-all">{{ OFFICIAL_CONTACTS.email }}</p>
-        </a>
-
-        <a
-          :href="OFFICIAL_CONTACTS.gitlabOrg"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-2xl surface-card p-6 hover:border-[var(--border-brand)] transition-colors flex flex-col justify-between"
-        >
-          <div>
-            <span class="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--ink-brand)] flex items-center justify-center mb-4">
-              <Globe class="w-5 h-5" aria-hidden="true" />
-            </span>
-            <h2 class="text-base font-semibold text-[var(--ink-primary)] mb-1">GitLab organization</h2>
-            <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">
-              Public issues, merge requests, architecture discussions, and repository documentation.
-            </p>
-          </div>
-          <p class="mt-5 font-mono text-xs text-[var(--ink-brand)] inline-flex items-center gap-1">
-            <span>gitlab.com/SnigdhaOS</span>
-            <ArrowUpRight class="w-3.5 h-3.5" />
-          </p>
-        </a>
-
-        <a
-          href="https://gitlab.com/SnigdhaOS/distributions/eclipse/iso/-/blob/master/SECURITY.md"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-2xl surface-card p-6 hover:border-[var(--border-brand)] transition-colors flex flex-col justify-between"
-        >
-          <div>
-            <span class="w-10 h-10 rounded-xl bg-[var(--status-warn-bg)] text-[var(--status-warn)] flex items-center justify-center mb-4">
-              <ShieldCheck class="w-5 h-5" aria-hidden="true" />
-            </span>
-            <h2 class="text-base font-semibold text-[var(--ink-primary)] mb-1">Security reports</h2>
-            <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">
-              Review repository SECURITY.md guidelines before reporting vulnerabilities privately.
-            </p>
-          </div>
-          <p class="mt-5 font-mono text-xs text-[var(--ink-brand)] inline-flex items-center gap-1">
-            <span>SECURITY.md</span>
-            <ArrowUpRight class="w-3.5 h-3.5" />
-          </p>
+          <h2 class="md:col-span-3 text-base font-medium text-[var(--ink-primary)] group-hover:text-[var(--ink-brand)] transition-colors">
+            {{ ch.title }}
+          </h2>
+          <p class="md:col-span-6 text-sm text-[var(--ink-secondary)] leading-relaxed">{{ ch.description }}</p>
+          <span class="md:col-span-3 md:text-right font-mono text-xs text-[var(--ink-brand)] inline-flex md:justify-end items-center gap-1 break-all">
+            <span>{{ ch.label }}</span>
+            <ArrowUpRight v-if="ch.external" class="w-3.5 h-3.5 shrink-0" />
+          </span>
         </a>
       </div>
     </div>
