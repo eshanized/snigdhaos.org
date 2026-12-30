@@ -12,7 +12,7 @@ function isActive(path: string): boolean {
 }
 
 function handleScroll() {
-  scrolled.value = window.scrollY > 12
+  scrolled.value = window.scrollY > 8
 }
 
 onMounted(() => {
@@ -34,41 +34,41 @@ watch(
 
 <template>
   <header
-    class="sticky top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-200"
+    class="sticky top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-200"
     :class="
       scrolled
-        ? 'bg-[var(--bg-glass)] border-b border-[var(--border-subtle)] backdrop-blur-xl'
-        : 'bg-transparent border-b border-transparent'
+        ? 'bg-[var(--bg-header)] border-[var(--border-subtle)] backdrop-blur-xl'
+        : 'bg-[var(--bg-canvas)]/90 border-[var(--border-subtle)]/60 backdrop-blur-md'
     "
   >
-    <div class="site-container flex items-center justify-between h-16 gap-6">
+    <div class="site-container flex items-center justify-between h-14 gap-6">
       <NuxtLink
         to="/"
         class="inline-flex items-center gap-2.5 shrink-0"
         aria-label="Snigdha OS Home"
       >
-        <UiBrandMark :size="24" />
-        <span class="font-medium tracking-[-0.02em] text-[15px] text-[var(--ink-primary)]">
+        <UiBrandMark :size="22" />
+        <span class="font-display text-[17px] tracking-[0.02em] text-[var(--ink-primary)]">
           Snigdha OS
         </span>
       </NuxtLink>
 
-      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-4 xl:gap-6">
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1">
         <NuxtLink
           v-for="link in NAV_LINKS"
           :key="link.to"
           :to="link.to"
-          class="relative py-1 text-[13.5px] transition-colors whitespace-nowrap"
+          class="relative px-3 py-1.5 rounded-[4px] text-[13px] transition-colors whitespace-nowrap"
           :class="
             isActive(link.to)
-              ? 'text-[var(--ink-primary)] font-medium'
-              : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+              ? 'text-[var(--ink-primary)] font-medium bg-[var(--focus-soft)]'
+              : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]'
           "
         >
           <span>{{ link.label }}</span>
           <span
             v-if="isActive(link.to)"
-            class="absolute left-0 right-0 -bottom-[2px] h-px bg-[var(--accent)]"
+            class="absolute left-3 right-3 -bottom-[13px] h-[2px] bg-[var(--focus)]"
             aria-hidden="true"
           />
         </NuxtLink>
@@ -78,7 +78,7 @@ watch(
         <UiThemeToggle />
         <button
           type="button"
-          class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] text-[var(--ink-primary)] transition-colors cursor-pointer"
+          class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-[4px] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] text-[var(--ink-primary)] transition-colors cursor-pointer"
           aria-label="Open navigation menu"
           :aria-expanded="mobileOpen"
           aria-controls="mobile-nav-drawer"

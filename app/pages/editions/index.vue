@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { ArrowUpRight } from 'lucide-vue-next'
 import { EDITIONS } from '~/data/catalog'
 
 useSiteSeo({
-  title: 'Editions',
+  title: 'Editions & Targets',
   description:
-    'Compare Snigdha OS Eclipse (general-purpose KDE Plasma 6 Arch Linux desktop) and Snigdha OS Decentralize (privacy-first, amnesic Sway security edition).',
+    'Compare Snigdha OS Eclipse (KDE Plasma 6 Wayland desktop), Decentralize (amnesic Tor-enforced live OS), and Snigdha OS WSL (Arch WSL 2 developer rootfs).',
   path: '/editions',
   breadcrumbs: [
     { name: 'Home', path: '/' },
@@ -16,35 +17,35 @@ const eclipse = EDITIONS.find(e => e.slug === 'eclipse')!
 const decentralize = EDITIONS.find(e => e.slug === 'decentralize')!
 
 const comparisonRows = [
-  { label: 'Primary purpose', eclipse: 'Everyday desktop & development', decentralize: 'Privacy, amnesia & security testing' },
-  { label: 'Desktop environment', eclipse: 'KDE Plasma 6 (Wayland)', decentralize: 'Sway (Wayland)' },
-  { label: 'Boot & verification', eclipse: 'UEFI-only GRUB', decentralize: 'UEFI Secure Boot + systemd-boot (UKI) + dm-verity' },
-  { label: 'Initramfs', eclipse: 'mkinitcpio (live) / Dracut (installed)', decentralize: 'Dracut + systemd-stub' },
-  { label: 'Installation model', eclipse: 'Calamares 3.4.3 (Btrfs, ext4, LUKS2)', decentralize: 'Live RAM-only medium + optional LUKS2 persistence' },
-  { label: 'Networking policy', eclipse: 'Standard desktop networking', decentralize: 'NetGuard fail-closed Tor enforcement (nftables)' },
-  { label: 'Current status', eclipse: 'In development (no ISO released yet)', decentralize: '2026.11.29-rc2 Release Candidate' },
+  { label: 'Primary purpose', eclipse: 'Everyday desktop & development', decentralize: 'Privacy, amnesia & security testing', wsl: 'Developer shell & toolchain on Windows' },
+  { label: 'Desktop / UI', eclipse: 'KDE Plasma 6.8.4 (Wayland)', decentralize: 'Sway (Wayland)', wsl: 'Zsh-first CLI + WSLg ready' },
+  { label: 'Boot & verification', eclipse: 'UEFI-only GRUB', decentralize: 'UEFI GRUB / BIOS syslinux (UKI hooks not default-wired)', wsl: 'Microsoft WSL 2 + native OOBE' },
+  { label: 'Initramfs / image', eclipse: 'mkinitcpio (live) / Dracut (target)', decentralize: 'Archiso erofs/lzma + linux-hardened', wsl: 'Clean pacstrap rootfs (.wsl)' },
+  { label: 'Storage model', eclipse: 'Calamares 3.4.3 (Btrfs, ext4, LUKS2)', decentralize: 'RAM-only live + optional LUKS2 persistence', wsl: 'WSL 2 virtual disk (UID 1000)' },
+  { label: 'Networking policy', eclipse: 'Standard desktop networking', decentralize: 'NetGuard fail-closed Tor (nftables)', wsl: 'Windows host interop' },
+  { label: 'Current status', eclipse: 'Active dev / gated (Calamares UQ-03 signed 2026-12-30; live ISO capture experimental)', decentralize: 'v2026.11.29-rc2 (stable blocked pending audit)', wsl: 'Production builder (bundle pending)' },
 ]
 </script>
 
 <template>
   <div>
-    <section class="pt-14 pb-16 sm:pt-20 sm:pb-20 border-b border-[var(--border-subtle)]">
+    <section class="pt-12 pb-14 sm:pt-16 sm:pb-16 border-b border-[var(--border-subtle)]">
       <div class="site-container">
         <UiBreadcrumbs :items="[{ name: 'Home', path: '/' }, { name: 'Editions', path: '/editions' }]" />
         <UiSectionHeader
           as="h1"
-          kicker="Editions"
-          title="Two editions, distinct mandates."
-          description="Eclipse and Decentralize share the Arch Linux baseline and Snigdha OS engineering standards, but they are scoped for fundamentally different workflows and threat models."
+          kicker="runtime targets"
+          title="Three Arch Linux targets, distinct mandates."
+          description="Eclipse, Decentralize, and Snigdha OS WSL share Snigdha OS engineering standards while staying strictly separated by threat model and runtime boundary."
         />
       </div>
     </section>
 
     <!-- Eclipse band -->
-    <section class="py-16 sm:py-24 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-      <div class="site-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+    <section class="py-14 sm:py-20 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+      <div class="site-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-7">
-          <div class="aspect-[16/10] rounded-xl overflow-hidden surface-frame bg-[#080a0f]">
+          <div class="aspect-[16/10] rounded-[8px] overflow-hidden kdec-frame bg-[#080b10]">
             <img
               :src="useAssetUrl('/screenshots/eclipse/desktop-dark.webp')"
               alt="Snigdha OS Eclipse Dark Obsidian KDE Plasma 6.8.4 desktop"
@@ -54,53 +55,53 @@ const comparisonRows = [
             >
           </div>
         </div>
-        <div class="lg:col-span-5 space-y-5">
+        <div class="lg:col-span-5 space-y-4">
           <UiStatusBadge :status="eclipse.status" />
-          <h2 class="font-display text-4xl sm:text-5xl tracking-[-0.025em] leading-[1.05] text-[var(--ink-primary)]">
+          <h2 class="font-display text-3xl sm:text-4xl tracking-[-0.025em] leading-[1.06] text-[var(--ink-primary)]">
             {{ eclipse.name }}
           </h2>
-          <p class="text-[15px] font-medium text-[var(--ink-brand)]">{{ eclipse.tagline }}</p>
-          <p class="text-sm sm:text-base leading-relaxed text-[var(--ink-secondary)]">{{ eclipse.summary }}</p>
-          <p class="text-xs leading-relaxed text-[var(--ink-muted)] pt-2 border-t border-[var(--border-subtle)]">{{ eclipse.statusNote }}</p>
+          <p class="text-[14.5px] font-medium text-[var(--ink-focus)]">{{ eclipse.tagline }}</p>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-[var(--ink-secondary)]">{{ eclipse.summary }}</p>
+          <p class="text-xs leading-relaxed text-[var(--ink-muted)] pt-3 border-t border-[var(--border-subtle)]">{{ eclipse.statusNote }}</p>
           <div class="pt-2">
-            <NuxtLink to="/editions/eclipse" class="btn-primary">Explore Eclipse</NuxtLink>
+            <NuxtLink to="/editions/eclipse" class="btn-primary">Inspect Eclipse</NuxtLink>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Decentralize band -->
-    <section class="relative py-16 sm:py-24 border-b border-white/10 bg-[#06080c] text-[#eff2f8] overflow-hidden">
+    <section class="relative py-14 sm:py-20 border-b border-white/10 bg-[#0d1119] text-[#edf1f9] overflow-hidden">
       <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-        <img :src="useAssetUrl('/artwork/brandmark-topographic.webp')" alt="" loading="lazy" class="w-full h-full object-cover opacity-[0.18]">
-        <div class="absolute inset-0 bg-gradient-to-r from-[#06080c]/95 via-[#06080c]/84 to-[#06080c]/75" />
+        <img :src="useAssetUrl('/artwork/brandmark-topographic.webp')" alt="" loading="lazy" class="w-full h-full object-cover opacity-[0.16]">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0d1119]/96 via-[#0d1119]/86 to-[#0d1119]/75" />
       </div>
-      <div class="site-container relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        <div class="lg:col-span-5 space-y-5 order-2 lg:order-1">
-          <p class="inline-flex items-center gap-2 text-[13px] font-medium text-[#d6a566]">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#d6a566]" aria-hidden="true" />
-            <span>{{ decentralize.versionLabel }} · Experimental live edition</span>
+      <div class="site-container relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-5 space-y-4 order-2 lg:order-1">
+          <p class="inline-flex items-center gap-2 text-[12.5px] font-mono text-[#e0b06e]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#e0b06e]" aria-hidden="true" />
+            <span>{{ decentralize.versionLabel }} · stable blocked</span>
           </p>
-          <h2 class="font-display text-4xl sm:text-5xl tracking-[-0.025em] leading-[1.05] text-[#eff2f8]">
+          <h2 class="font-display text-3xl sm:text-4xl tracking-[-0.025em] leading-[1.06] text-[#edf1f9]">
             {{ decentralize.name }}
           </h2>
-          <p class="text-[15px] font-medium text-[#9bbbf4]">{{ decentralize.tagline }}</p>
-          <p class="text-sm sm:text-base leading-relaxed text-[#a6b0c3]">{{ decentralize.summary }}</p>
-          <p class="text-xs leading-relaxed text-[#7c869b] pt-2 border-t border-white/10">{{ decentralize.statusNote }}</p>
+          <p class="text-[14.5px] font-medium text-[#72dad0]">{{ decentralize.tagline }}</p>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-[#a4b2c8]">{{ decentralize.summary }}</p>
+          <p class="text-xs leading-relaxed text-[#8896ae] pt-3 border-t border-white/10">{{ decentralize.statusNote }}</p>
           <div class="pt-2">
             <NuxtLink
               to="/editions/decentralize"
-              class="inline-flex items-center justify-center h-11 px-5 rounded-lg border border-white/25 text-sm font-medium text-[#eff2f8] hover:bg-white/10 transition-colors"
+              class="inline-flex items-center justify-center h-10 px-5 rounded-[6px] border border-white/25 text-sm font-medium text-[#edf1f9] hover:border-[#72dad0] hover:bg-white/5 transition-colors"
             >
               Read Decentralize brief
             </NuxtLink>
           </div>
         </div>
         <div class="lg:col-span-7 order-1 lg:order-2">
-          <div class="aspect-[16/10] rounded-xl overflow-hidden border border-white/15 bg-[#080a0f]">
+          <div class="aspect-[16/10] rounded-[8px] overflow-hidden border border-white/15 bg-[#080b10]">
             <img
-              :src="useAssetUrl('/screenshots/decentralize/network.webp')"
-              alt="Snigdha Security Center inside Decentralize showing NetGuard Tor and nftables firewall policy"
+              :src="useAssetUrl('/screenshots/decentralize/dashboard.webp')"
+              alt="Snigdha Security Center inside Decentralize surfacing active invariant checks"
               width="1280"
               height="800"
               loading="lazy"
@@ -111,24 +112,66 @@ const comparisonRows = [
       </div>
     </section>
 
+    <!-- WSL band -->
+    <section class="py-14 sm:py-20 border-b border-[var(--border-subtle)] bg-[var(--bg-band)]">
+      <div class="site-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-7">
+          <div class="border border-[var(--border-strong)] rounded-[8px] bg-[#0d1119] text-[#edf1f9] overflow-hidden">
+            <div class="px-4 py-2 border-b border-white/10 bg-[#161b26] font-mono text-[11px] text-[#72dad0]">
+              snigdhaos-wsl-x86_64.wsl — OOBE &amp; invariants
+            </div>
+            <pre class="p-5 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto text-[#edf1f9]/90"><code>$ snigdhaos-wsl doctor
+[ok] release identity : Snigdha OS WSL (x86_64)
+[ok] user provisioning: UID 1000 + wheel sudo (password required)
+[ok] profile authority: packages/profiles (wsl edition)
+[ok] repo trust       : [snigdhaos-core] fail-closed OpenPGP
+[ok] desktop mode     : Zsh default · optional nested-Xephyr i3</code></pre>
+          </div>
+        </div>
+        <div class="lg:col-span-5 space-y-4">
+          <UiStatusBadge status="in-development" label="Production builder" />
+          <h2 class="font-display text-3xl sm:text-4xl tracking-[-0.025em] leading-[1.06] text-[var(--ink-primary)]">
+            Snigdha OS WSL
+          </h2>
+          <p class="text-[14.5px] font-medium text-[var(--ink-highlight)]">Developer-first Arch Linux rootfs for WSL 2.</p>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+            Clean <code class="font-mono text-xs text-[var(--ink-primary)]">pacstrap</code> build featuring native Microsoft WSL OOBE, Zsh-first developer tooling, Windows Terminal Eshanized Dark branding, and WSLg readiness.
+          </p>
+          <div class="pt-2">
+            <a
+              href="https://gitlab.com/SnigdhaOS/build-scripts/wsl-rootfs"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline"
+            >
+              <span>Inspect wsl-rootfs</span>
+              <ArrowUpRight class="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Comparison table -->
-    <section class="py-16 sm:py-24">
+    <section class="py-14 sm:py-20">
       <div class="site-container">
-        <h2 class="font-display text-3xl sm:text-4xl tracking-[-0.02em] text-[var(--ink-primary)] mb-8">Side-by-side specification</h2>
-        <div class="overflow-x-auto">
-          <table class="w-full min-w-[640px] text-sm border-t border-[var(--border-subtle)]">
+        <h2 class="font-display text-2xl sm:text-3xl tracking-[-0.02em] text-[var(--ink-primary)] mb-6">Side-by-side specification</h2>
+        <div class="overflow-x-auto border border-[var(--border-strong)] rounded-[8px] bg-[var(--bg-surface)]">
+          <table class="w-full min-w-[780px] text-sm">
             <thead>
-              <tr class="border-b border-[var(--border-strong)]">
-                <th class="text-left py-4 pr-6 font-medium text-[var(--ink-muted)] w-1/4">Dimension</th>
-                <th class="text-left py-4 pr-6 font-medium text-[var(--ink-primary)] w-[37.5%]">Eclipse</th>
-                <th class="text-left py-4 font-medium text-[var(--ink-primary)] w-[37.5%]">Decentralize</th>
+              <tr class="border-b border-[var(--border-strong)] bg-[var(--bg-elevated)] font-mono text-xs text-[var(--ink-muted)]">
+                <th class="text-left py-3.5 px-5 font-medium w-[18%]">dimension</th>
+                <th class="text-left py-3.5 px-5 font-medium text-[var(--ink-primary)] w-[28%]">Eclipse</th>
+                <th class="text-left py-3.5 px-5 font-medium text-[var(--ink-primary)] w-[28%]">Decentralize</th>
+                <th class="text-left py-3.5 px-5 font-medium text-[var(--ink-primary)] w-[26%]">WSL</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[var(--border-subtle)]">
               <tr v-for="row in comparisonRows" :key="row.label">
-                <td class="py-4 pr-6 text-[var(--ink-muted)]">{{ row.label }}</td>
-                <td class="py-4 pr-6 text-[var(--ink-primary)]">{{ row.eclipse }}</td>
-                <td class="py-4 text-[var(--ink-primary)]">{{ row.decentralize }}</td>
+                <td class="py-3.5 px-5 text-[var(--ink-muted)] font-medium">{{ row.label }}</td>
+                <td class="py-3.5 px-5 text-[var(--ink-primary)]">{{ row.eclipse }}</td>
+                <td class="py-3.5 px-5 text-[var(--ink-primary)]">{{ row.decentralize }}</td>
+                <td class="py-3.5 px-5 text-[var(--ink-primary)]">{{ row.wsl }}</td>
               </tr>
             </tbody>
           </table>

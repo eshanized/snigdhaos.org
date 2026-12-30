@@ -3,65 +3,73 @@ import { OFFICIAL_CONTACTS } from '~/data/catalog'
 
 const columns = [
   {
-    heading: 'Operating system',
+    heading: 'Targets',
     links: [
-      { label: 'Editions', to: '/editions' },
+      { label: 'Editions overview', to: '/editions' },
       { label: 'Snigdha OS Eclipse', to: '/editions/eclipse' },
       { label: 'Snigdha OS Decentralize', to: '/editions/decentralize' },
       { label: 'Desktop experience', to: '/desktop' },
     ],
   },
   {
-    heading: 'Ecosystem',
+    heading: 'Tooling',
     links: [
       { label: 'Applications', to: '/apps' },
-      { label: 'Project explorer', to: '/projects' },
-      { label: 'Downloads', to: '/downloads' },
+      { label: 'Projects explorer', to: '/projects' },
+      { label: 'Downloads & proof', to: '/downloads' },
       { label: 'Documentation', to: '/docs' },
     ],
   },
   {
-    heading: 'Project',
+    heading: 'Organization',
     links: [
+      { label: 'Discover', to: '/discover' },
       { label: 'Journal', to: '/journal' },
       { label: 'Community', to: '/community' },
-      { label: 'About', to: '/about' },
-      { label: 'Contact', to: '/contact' },
+      { label: 'About & contact', to: '/about' },
     ],
   },
 ]
 </script>
 
 <template>
-  <footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-    <div class="site-container py-16">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
-        <div class="md:col-span-5 space-y-4">
+  <footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-band)]">
+    <div class="site-container py-14 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+        <div class="md:col-span-5 space-y-3.5">
           <NuxtLink to="/" class="inline-flex items-center gap-2.5">
-            <UiBrandMark :size="22" />
-            <span class="font-medium tracking-[-0.02em] text-[15px] text-[var(--ink-primary)]">
+            <UiBrandMark :size="20" />
+            <span class="font-display text-[17px] tracking-[0.02em] text-[var(--ink-primary)]">
               Snigdha OS
             </span>
           </NuxtLink>
-          <p class="text-sm leading-relaxed text-[var(--ink-secondary)] max-w-xs">
-            An independently engineered Arch Linux operating system uniting a considered KDE Plasma 6 desktop with focused native tools.
+          <p class="text-sm leading-relaxed text-[var(--ink-secondary)] max-w-sm">
+            Arch Linux engineered to prove its own state — uniting a KDecoration3 Plasma 6 desktop, an amnesic security edition, a WSL developer rootfs, and Rust system tools.
           </p>
-          <a
-            :href="OFFICIAL_CONTACTS.gitlabOrg"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-block text-sm text-[var(--ink-brand)] hover:underline underline-offset-4"
-          >
-            gitlab.com/SnigdhaOS
-          </a>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 font-mono text-xs">
+            <a
+              :href="OFFICIAL_CONTACTS.gitlabOrg"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--ink-brand)] hover:underline underline-offset-4"
+            >
+              gitlab.com/SnigdhaOS
+            </a>
+            <a
+              :href="`mailto:${OFFICIAL_CONTACTS.email}`"
+              class="text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors"
+            >
+              {{ OFFICIAL_CONTACTS.email }}
+            </a>
+          </div>
         </div>
 
         <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
           <div v-for="col in columns" :key="col.heading">
-            <h3 class="text-xs font-medium text-[var(--ink-muted)] mb-4">
+            <h3 class="text-xs font-medium text-[var(--ink-muted)] mb-3.5">
               {{ col.heading }}
             </h3>
-            <ul class="space-y-2.5">
+            <ul class="space-y-2">
               <li v-for="link in col.links" :key="link.to">
                 <NuxtLink
                   :to="link.to"
@@ -75,14 +83,9 @@ const columns = [
         </div>
       </div>
 
-      <div class="mt-16 pt-6 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[var(--ink-muted)]">
-        <p>© {{ new Date().getFullYear() }} Snigdha OS</p>
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
-          <span>No third-party tracking</span>
-          <a :href="`mailto:${OFFICIAL_CONTACTS.email}`" class="hover:text-[var(--ink-primary)] transition-colors">
-            {{ OFFICIAL_CONTACTS.email }}
-          </a>
-        </div>
+      <div class="mt-12 pt-5 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
+        <p>© {{ new Date().getFullYear() }} Snigdha OS · Static build, zero client-side tracking</p>
+        <p class="font-mono">Self-hosted fonts · GitLab Pages · Build-time snapshot</p>
       </div>
     </div>
   </footer>

@@ -30,9 +30,10 @@ export default defineNuxtConfig({
   ],
 
   css: [
-    '@fontsource/instrument-serif/400.css',
-    '@fontsource-variable/instrument-sans',
-    '@fontsource-variable/jetbrains-mono',
+    '@fontsource/anton/400.css',
+    '@fontsource/ibm-plex-mono/400.css',
+    '@fontsource/ibm-plex-mono/500.css',
+    '@fontsource/ibm-plex-mono/600.css',
     '~/assets/css/main.css',
   ],
 
@@ -51,7 +52,7 @@ export default defineNuxtConfig({
   site: {
     url: siteOrigin,
     name: 'Snigdha OS',
-    description: 'An independently engineered Arch Linux operating system with a refined KDE Plasma 6 desktop, focused system tools, and an open-source ecosystem.',
+    description: 'Arch Linux engineered to prove its own state. Eclipse Plasma 6 desktop, Decentralize amnesic live OS, WSL developer rootfs, and verified Rust/Qt tooling.',
     defaultLocale: 'en',
   },
 

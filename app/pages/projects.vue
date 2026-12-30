@@ -114,10 +114,10 @@ function resetFilters() {
             v-for="cat in categories"
             :key="cat"
             type="button"
-            class="px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer"
+            class="px-3 py-1.5 rounded-[4px] text-xs font-medium border transition-colors cursor-pointer"
             :class="
               selectedCategory === cat
-                ? 'bg-[var(--accent-btn)] text-[var(--accent-btn-ink)] border-[var(--accent)]'
+                ? 'bg-[var(--accent-btn)] text-[var(--accent-btn-ink)] border-[var(--accent-btn)]'
                 : 'bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)]'
             "
             @click="selectedCategory = cat"
@@ -146,14 +146,14 @@ function resetFilters() {
         <ProjectsProjectCard v-for="project in filteredProjects" :key="project.id" :project="project" />
       </div>
 
-      <div v-else class="mt-10 rounded-2xl surface-card p-12 text-center">
+      <div v-else class="mt-10 rounded-[6px] surface-card p-12 text-center">
         <p class="text-base font-semibold text-[var(--ink-primary)]">No repositories match these filters</p>
         <p class="text-sm text-[var(--ink-secondary)] mt-2">
           Try broadening your search query or selecting a different category or technology.
         </p>
         <button
           type="button"
-          class="mt-5 inline-flex items-center h-9 px-4 rounded-lg bg-[var(--accent-btn)] text-[var(--accent-btn-ink)] text-sm font-medium cursor-pointer hover:bg-[var(--accent-hover)] transition-colors"
+          class="mt-5 inline-flex items-center h-9 px-4 rounded-[4px] bg-[var(--accent-btn)] text-[var(--accent-btn-ink)] text-sm font-medium cursor-pointer hover:bg-[var(--accent-btn-hover)] transition-colors"
           @click="resetFilters"
         >
           Clear filters

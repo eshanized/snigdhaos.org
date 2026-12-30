@@ -126,7 +126,7 @@ const wallpaperRepos = [
               v-for="cat in galleryCategories"
               :key="cat"
               type="button"
-              class="px-3 py-1 rounded-full text-xs font-medium border transition-colors cursor-pointer"
+              class="px-3 py-1 rounded-[4px] text-xs font-medium border transition-colors cursor-pointer"
               :class="
                 selectedCategory === cat
                   ? 'bg-[var(--accent-btn)] text-[var(--accent-btn-ink)] border-[var(--accent-btn)]'
@@ -144,7 +144,7 @@ const wallpaperRepos = [
             v-for="(item, idx) in filteredGallery"
             :key="item.id"
             type="button"
-            class="group text-left rounded-2xl surface-card overflow-hidden hover:border-[var(--border-brand)] transition-colors flex flex-col cursor-pointer"
+            class="group text-left rounded-[6px] surface-card overflow-hidden hover:border-[var(--focus)] transition-colors flex flex-col cursor-pointer"
             @click="openLightbox(idx)"
           >
             <div class="aspect-[16/10] w-full bg-[#0a0f18] overflow-hidden border-b border-[var(--border-subtle)]">
@@ -172,13 +172,7 @@ const wallpaperRepos = [
         <!-- Lightbox Dialog -->
         <Teleport to="body">
           <AnimatePresence>
-            <div
-              v-if="activeItem"
-              class="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-8"
-              role="dialog"
-              aria-modal="true"
-              :aria-label="activeItem.title"
-            >
+      <div v-if="activeItem" class="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" :aria-label="activeItem.title">
               <Motion
                 :initial="{ opacity: 0 }"
                 :animate="{ opacity: 1 }"

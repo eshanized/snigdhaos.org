@@ -83,7 +83,7 @@ export const EDITIONS: EditionSpec[] = [
     installer: 'Calamares 3.4.3 (Btrfs, ext4, LUKS2)',
     status: 'in-development',
     statusNote:
-      'No official stable ISO is published yet. The 2026.12.30 live build reports experimental maturity with unresolved release gates (UQ-01, UQ-03, UQ-04) and privileged installation disabled; release-tag builds fail closed until snigdhaos-keyring is published in [snigdhaos-core].',
+      'No official stable ISO is published yet. installer/calamares/README.md records the Eclipse Calamares profile as production (UQ-03 solo-maintainer bootstrap attestation signed 2026-12-30), while the eclipse-2026.12.30-clean live capture notification still displays experimental (UQ-01, UQ-03, UQ-04). Release-tag builds fail closed until snigdhaos-keyring is published in [snigdhaos-core].',
     repoPath: 'SnigdhaOS/distributions/eclipse/iso',
     repoUrl: 'https://gitlab.com/SnigdhaOS/distributions/eclipse/iso',
     docsUrl: 'https://gitlab.com/SnigdhaOS/docs/developer/standards',
@@ -163,8 +163,8 @@ export const EDITIONS: EditionSpec[] = [
       'An independent Arch Linux-based live operating system engineered for volatile RAM-only computing (amnesia), nftables-enforced Tor networking (NetGuard), encrypted LUKS2 persistence, and unprivileged application confinement.',
     desktop: 'Sway (Wayland)',
     architecture: 'x86_64',
-    bootloader: 'UEFI Secure Boot + systemd-boot (UKI)',
-    initramfs: 'Dracut + systemd-stub + dm-verity Merkle tree',
+    bootloader: 'UEFI GRUB / BIOS syslinux (UKI hooks present, not default-wired)',
+    initramfs: 'Archiso erofs/lzma + linux-hardened (dm-verity hooks un-wired)',
     installer: 'Live amnesic medium with optional LUKS2 persistence',
     status: 'rc',
     statusNote:
@@ -196,9 +196,9 @@ export const EDITIONS: EditionSpec[] = [
           'Optional selective storage protected by LUKS2 with Argon2id key derivation and header backup workflows.',
       },
       {
-        title: 'Verified boot chain & isolation',
+        title: 'Boot integrity & isolation (audit-transparent)',
         description:
-          'Unified Kernel Image (systemd-stub, hardened kernel, initramfs), dm-verity root verification (airootfs.erofs), Bubblewrap sandboxes, and AppArmor.',
+          'Bubblewrap unprivileged sandboxes and AppArmor profiles isolate desktop apps. UKI and dm-verity hook/generators exist in the repository but are not wired into default boot yet per AUDIT-2026-12-26.',
       },
     ],
     capabilities: [
@@ -938,3 +938,362 @@ export const OFFICIAL_CONTACTS = {
   maintainer: 'Eshan Roy',
   domain: 'https://snigdhaos.org',
 }
+
+export interface BootTarget {
+  id: 'eclipse' | 'decentralize' | 'wsl'
+  menuLabel: string
+  subtitle: string
+  status: MaturityStatus
+  statusLabel: string
+  accent: string
+  image: string
+  imageAlt: string
+  metaLine: string
+  ctaLabel: string
+  ctaTo: string
+  sourceUrl: string
+  summary: string
+}
+
+export const BOOT_TARGETS: BootTarget[] = [
+  {
+    id: 'eclipse',
+    menuLabel: 'Snigdha OS Eclipse',
+    subtitle: 'KDE Plasma 6.8.4 · Wayland desktop',
+    status: 'in-development',
+    statusLabel: 'Active dev · gated',
+    accent: '#72dad0',
+    image: '/screenshots/eclipse/desktop-dark.webp',
+    imageAlt: 'Snigdha OS Eclipse Dark Obsidian KDE Plasma 6.8.4 Wayland desktop capture',
+    metaLine: 'Linux 7.3.11-arch1-2 · x86_64 · 967 pacman pkgs · single-SquashFS Archiso',
+    ctaLabel: 'Inspect Eclipse',
+    ctaTo: '/editions/eclipse',
+    sourceUrl: 'https://gitlab.com/SnigdhaOS/distributions/eclipse/iso',
+    summary:
+      'Primary general-purpose Arch Linux desktop pairing the native KDecoration3 glass plugin, 7 custom QML plasmoids, Dracut on installed targets, and Calamares 3.4.3.',
+  },
+  {
+    id: 'decentralize',
+    menuLabel: 'Snigdha OS Decentralize',
+    subtitle: 'Amnesic live OS · NetGuard Tor',
+    status: 'rc',
+    statusLabel: 'v2026.11.29-rc2',
+    accent: '#e0b06e',
+    image: '/screenshots/decentralize/dashboard.webp',
+    imageAlt: 'Snigdha Security Center dashboard refusing to hide an active invariant violation',
+    metaLine: 'RAM-only tmpfs OverlayFS · nftables kill switch · LUKS2 Argon2id persistence',
+    ctaLabel: 'Read Decentralize brief',
+    ctaTo: '/editions/decentralize',
+    sourceUrl: 'https://gitlab.com/SnigdhaOS/distributions/decentralize/iso',
+    summary:
+      'Fail-closed privacy live environment where the Security Center surfaces every violated invariant explicitly. Stable release remains blocked pending external security audit.',
+  },
+  {
+    id: 'wsl',
+    menuLabel: 'Snigdha OS WSL',
+    subtitle: 'Arch Linux WSL 2 · developer rootfs',
+    status: 'in-development',
+    statusLabel: 'Production builder',
+    accent: '#b6a4ff',
+    image: '/screenshots/eclipse/fastfetch.webp',
+    imageAlt: 'Snigdha OS shell and fastfetch readout inside Konsole',
+    metaLine: 'snigdhaos-wsl-x86_64.wsl · native OOBE · Zsh-first · WSLg ready',
+    ctaLabel: 'Explore downloads & builds',
+    ctaTo: '/downloads',
+    sourceUrl: 'https://gitlab.com/SnigdhaOS/build-scripts/wsl-rootfs',
+    summary:
+      'Minimal Arch-based WSL 2 distribution driven by packages/profiles (wsl edition), UID 1000 OOBE provisioning, password-authenticated sudo, and the snigdhaos-wsl CLI.',
+  },
+]
+
+export interface ProofLedgerRow {
+  id: string
+  target: string
+  version: string
+  status: MaturityStatus
+  statusLabel: string
+  evidence: string
+  blocker: string
+  sourceUrl: string
+  sourceLabel: string
+  copySnippet?: string
+  copyLabel?: string
+}
+
+export const PROOF_LEDGER: ProofLedgerRow[] = [
+  {
+    id: 'eclipse',
+    target: 'Eclipse Desktop',
+    version: '2026.12.30 capture',
+    status: 'in-development',
+    statusLabel: 'Dev / gated',
+    evidence: '40 live VM captures (1280×800): Linux 7.3.11-arch1-2, Plasma 6.8.4, 967 packages. Calamares README marks UQ-03 signed 2026-12-30.',
+    blocker: 'Keyring publication in [snigdhaos-core] pending; live ISO capture still shows UQ-01/03/04 experimental warning.',
+    sourceUrl: 'https://gitlab.com/SnigdhaOS/distributions/eclipse/iso',
+    sourceLabel: 'eclipse/iso',
+  },
+  {
+    id: 'decentralize',
+    target: 'Decentralize Live',
+    version: 'v2026.11.29-rc2',
+    status: 'rc',
+    statusLabel: 'RC2 · blocked',
+    evidence: '1,535,967,232 B (~1.5 GiB) OCI image eshanized/snigdhaos-decentralize:2026.11.29; SHA-256 published in README.',
+    blocker: 'Stable release blocked pending external accredited audit. UKI/dm-verity hooks not wired into default boot yet.',
+    sourceUrl: 'https://gitlab.com/SnigdhaOS/distributions/decentralize/iso',
+    sourceLabel: 'decentralize/iso',
+    copySnippet: '563ef7c53454d47eb511c1adc0645bf3336dce50f04bf318e503aa9beabad3be',
+    copyLabel: 'Copy SHA-256',
+  },
+  {
+    id: 'wsl',
+    target: 'Snigdha OS WSL',
+    version: 'x86_64 rootfs',
+    status: 'in-development',
+    statusLabel: 'Builder ready',
+    evidence: 'Clean pacstrap builder with OpenPGP checks, native OOBE verification of 10 live invariants, and packages/profiles consumer.',
+    blocker: 'Public signed release bundle not yet staged on Downloads.',
+    sourceUrl: 'https://gitlab.com/SnigdhaOS/build-scripts/wsl-rootfs',
+    sourceLabel: 'wsl-rootfs',
+  },
+  {
+    id: 'distrolab',
+    target: 'DistroLab',
+    version: 'v1.0.0',
+    status: 'stable',
+    statusLabel: 'Stable',
+    evidence: 'GitLab Release v1.0.0 verified. Rust + Tauri 2 QEMU/KVM harness running BIOS/UEFI boot assertions & QMP captures.',
+    blocker: 'Not yet wired as the default CI gate inside Eclipse and Decentralize pipelines.',
+    sourceUrl: 'https://gitlab.com/SnigdhaOS/tools/distrolab',
+    sourceLabel: 'tools/distrolab',
+  },
+  {
+    id: 'crystal',
+    target: 'Crystal Installer',
+    version: '0.1.0',
+    status: 'in-development',
+    statusLabel: 'Experimental',
+    evidence: 'GTK 4 frontend with unprivileged-to-root Rust D-Bus + Polkit engine (secrets via fd passing only).',
+    blocker: 'Packaged daemon fails closed until canonical ISO, keyring ceremony, and package publication close.',
+    sourceUrl: 'https://gitlab.com/SnigdhaOS/installer/crystal',
+    sourceLabel: 'installer/crystal',
+  },
+  {
+    id: 'reptilewm',
+    target: 'ReptileWM',
+    version: 'Phase 1',
+    status: 'architecture',
+    statusLabel: 'Prototype',
+    evidence: 'Nested Wayland compositor built on Qt 6 WaylandCompositor validated in isolated runtime directory.',
+    blocker: 'Proof of feasibility only — not a production desktop environment.',
+    sourceUrl: 'https://gitlab.com/SnigdhaOS/reptilewm/ReptileDM',
+    sourceLabel: 'ReptileDM',
+  },
+  {
+    id: 'panda',
+    target: 'Panda Browser',
+    version: 'Experimental',
+    status: 'in-development',
+    statusLabel: 'Active dev',
+    evidence: 'Downstream Mozilla Firefox (Gecko + SpiderMonkey) build with Panda Home and non-locking privacy defaults.',
+    blocker: 'Experimental repository under experimental/panda; coexists with stock Firefox.',
+    sourceUrl: 'https://gitlab.com/SnigdhaOS/apps/browser/panda',
+    sourceLabel: 'apps/browser/panda',
+  },
+]
+
+export interface AppBoundary {
+  pair: string
+  leftName: string
+  leftOwns: string
+  rightName: string
+  rightOwns: string
+}
+
+export const APP_BOUNDARIES: AppBoundary[] = [
+  {
+    pair: 'welcome-setup',
+    leftName: 'Welcome',
+    leftOwns: 'Ongoing guidance, software discovery, system overview, diagnostics launch (snigdhaos-sysrep), and 6-item learning checklist.',
+    rightName: 'Setup Assistant',
+    rightOwns: 'One-time first-boot orchestration (11 steps): readiness gating, mirrors, updates, drivers, personalization, and Safe Mode detection.',
+  },
+  {
+    pair: 'backup-rescue',
+    leftName: 'Backup',
+    leftOwns: 'Routine encrypted personal-data protection on a running system via Restic, oo7 credentials, retention pruning, and systemd timers.',
+    rightName: 'Rescue',
+    rightOwns: 'Emergency offline recovery when the installed OS cannot boot: read-only quarantine mounts, boot repair, and SHA-256 file rescue.',
+  },
+  {
+    pair: 'calamares-crystal',
+    leftName: 'Calamares 3.4.3',
+    leftOwns: 'Current Eclipse deployment path using unmodified upstream tarballs, SquashFS unpackfs, and fail-closed snigdhaosverify.',
+    rightName: 'Crystal 0.1.0',
+    rightOwns: 'Next-generation native GTK 4 + Rust D-Bus/Polkit installer under active development; fails closed until release gates pass.',
+  },
+]
+
+export interface CraftArtwork {
+  id: string
+  title: string
+  collection: 'Brandmark' | 'Abstract'
+  polarity: 'dark' | 'light'
+  src: string
+  method: string
+  concept: string
+  repoUrl: string
+  span: 'wide' | 'tall' | 'standard'
+}
+
+export const CRAFT_VAULT: CraftArtwork[] = [
+  {
+    id: 'negative-space',
+    title: '03 Negative Space',
+    collection: 'Brandmark',
+    polarity: 'light',
+    src: '/artwork/brandmark-negative-space.webp',
+    method: 'Native 8K C++17/OpenMP stepped plane & shadow-cavity raycaster',
+    concept: 'Arctic-platinum architectural planes revealing the official #6495ED silhouette as a recessed cutout.',
+    repoUrl: 'https://gitlab.com/SnigdhaOS/desktop/assets/branding/brandmark',
+    span: 'wide',
+  },
+  {
+    id: 'spectral-refraction',
+    title: '14 Spectral Refraction',
+    collection: 'Abstract',
+    polarity: 'dark',
+    src: '/artwork/abstract-spectral-refraction.webp',
+    method: 'Native 8K C++17/OpenMP 11-wavelength Cauchy dispersion raytracer',
+    concept: 'Smoked borosilicate prism splitting a slender beam across a dark satin surface.',
+    repoUrl: 'https://gitlab.com/SnigdhaOS/desktop/assets/wallpapers/abstract',
+    span: 'standard',
+  },
+  {
+    id: 'blueprint-identity',
+    title: '18 Blueprint Identity',
+    collection: 'Brandmark',
+    polarity: 'dark',
+    src: '/artwork/brandmark-blueprint.webp',
+    method: 'Native 8K C++17/OpenMP precision CAD grid & hatched blueprint renderer',
+    concept: 'Prussian navy drafting geometry, tangent construction arcs, and vector stroke.',
+    repoUrl: 'https://gitlab.com/SnigdhaOS/desktop/assets/branding/brandmark',
+    span: 'standard',
+  },
+  {
+    id: 'abstract-architecture',
+    title: '02 Abstract Architecture',
+    collection: 'Abstract',
+    polarity: 'dark',
+    src: '/artwork/abstract-architecture.webp',
+    method: '16-bit HDRI Lanczos 8K master',
+    concept: 'Cantilevered matte basalt slabs grazed by cyber coral and pistachio bounce light.',
+    repoUrl: 'https://gitlab.com/SnigdhaOS/desktop/assets/wallpapers/abstract',
+    span: 'standard',
+  },
+  {
+    id: 'ceramic-blue',
+    title: '10 Ceramic Blue',
+    collection: 'Brandmark',
+    polarity: 'light',
+    src: '/artwork/brandmark-ceramic-blue.webp',
+    method: 'Native 8K C++17/OpenMP subsurface ceramic & penumbra renderer',
+    concept: 'Matte-glazed Cornflower porcelain relief sculpted inside a cool alabaster studio.',
+    repoUrl: 'https://gitlab.com/SnigdhaOS/desktop/assets/branding/brandmark',
+    span: 'standard',
+  },
+  {
+    id: 'topographic-signature',
+    title: '17 Topographic Signature',
+    collection: 'Brandmark',
+    polarity: 'dark',
+    src: '/artwork/brandmark-topographic.webp',
+    method: 'Native 8K C++17/OpenMP heightfield hillshade & contour renderer',
+    concept: 'Basalt terrain inlaid with anti-aliased #6495ED isolines elevating into the logo plateau.',
+    repoUrl: 'https://gitlab.com/SnigdhaOS/desktop/assets/branding/brandmark',
+    span: 'wide',
+  },
+  {
+    id: 'frozen-motion',
+    title: '10 Frozen Motion',
+    collection: 'Abstract',
+    polarity: 'light',
+    src: '/artwork/abstract-frozen-motion.webp',
+    method: 'Native 8K C++17/OpenMP SDF raymarcher (2×2 SSAA)',
+    concept: 'Frosted alabaster twisted ceramic ribbon with delicate rim transmission.',
+    repoUrl: 'https://gitlab.com/SnigdhaOS/desktop/assets/wallpapers/abstract',
+    span: 'standard',
+  },
+  {
+    id: 'topographic-dreams',
+    title: '16 Topographic Dreams',
+    collection: 'Abstract',
+    polarity: 'dark',
+    src: '/artwork/abstract-topographic-dreams.webp',
+    method: 'Native 8K C++17/OpenMP terrain heightfield raymarcher',
+    concept: 'Terraced dark basalt ridges veined with metallic cyan-teal and pistachio contours.',
+    repoUrl: 'https://gitlab.com/SnigdhaOS/desktop/assets/wallpapers/abstract',
+    span: 'standard',
+  },
+]
+
+export interface EcosystemLayer {
+  id: string
+  label: string
+  role: string
+  nodes: Array<{ name: string; detail: string; url: string }>
+}
+
+export const ECOSYSTEM_LAYERS: EcosystemLayer[] = [
+  {
+    id: 'standards',
+    label: 'Standards & foundation',
+    role: 'Shared governance, CI contracts, and memory-safe primitives.',
+    nodes: [
+      { name: 'SES v1.1.0', detail: 'SES-01 to SES-08 standards & GitLab CI templates', url: 'https://gitlab.com/SnigdhaOS/docs/developer/standards' },
+      { name: 'librust', detail: 'Process, os-release, XDG, and atomic file primitives', url: 'https://gitlab.com/SnigdhaOS/libraries/librust' },
+      { name: 'system/keyring', detail: 'OpenPGP signing & WKD trust infrastructure', url: 'https://gitlab.com/SnigdhaOS/system/keyring' },
+      { name: 'system/dracut', detail: 'Vendor configs & ALPM initramfs hooks', url: 'https://gitlab.com/SnigdhaOS/system/dracut' },
+    ],
+  },
+  {
+    id: 'packages',
+    label: 'Package & build authority',
+    role: 'Deterministic package manifests and signed repository ingestion.',
+    nodes: [
+      { name: 'packages/profiles', detail: '208 packages · 34 apps · 12 profiles · 2 editions', url: 'https://gitlab.com/SnigdhaOS/packages/profiles' },
+      { name: 'repositories/core', detail: '[snigdhaos-core] signed Pages publisher', url: 'https://gitlab.com/SnigdhaOS/packages/repositories/core' },
+      { name: 'snigdhaos-build', detail: 'Delegation-only CLI & edition registry', url: 'https://gitlab.com/SnigdhaOS/build-scripts/image-build' },
+      { name: 'themes/plasma', detail: '7 modular Plasma 6 packages + Órbita Libre 4.5', url: 'https://gitlab.com/SnigdhaOS/desktop/themes/plasma' },
+    ],
+  },
+  {
+    id: 'qa',
+    label: 'Automated verification',
+    role: 'Untrusted-ISO testing across firmware generations.',
+    nodes: [
+      { name: 'DistroLab v1.0.0', detail: 'Rust + Tauri 2 QEMU/KVM BIOS & UEFI runner', url: 'https://gitlab.com/SnigdhaOS/tools/distrolab' },
+      { name: 'Serial assertions', detail: 'Regex boot assertions, QMP screendumps & reports', url: 'https://gitlab.com/SnigdhaOS/tools/distrolab' },
+    ],
+  },
+  {
+    id: 'targets',
+    label: 'Runtime targets',
+    role: 'Three distinct Arch-based delivery environments.',
+    nodes: [
+      { name: 'Eclipse Desktop', detail: 'Plasma 6.8.4 Wayland + Calamares 3.4.3', url: '/editions/eclipse' },
+      { name: 'Decentralize Live', detail: 'Amnesic RAM-only + NetGuard Tor (RC2)', url: '/editions/decentralize' },
+      { name: 'Snigdha OS WSL', detail: 'Arch WSL 2 developer rootfs + OOBE', url: 'https://gitlab.com/SnigdhaOS/build-scripts/wsl-rootfs' },
+    ],
+  },
+  {
+    id: 'lab',
+    label: 'Experimental frontier',
+    role: 'Long-horizon native desktop, installer, and browser work.',
+    nodes: [
+      { name: 'Crystal 0.1.0', detail: 'Native GTK 4 + Rust D-Bus/Polkit installer', url: 'https://gitlab.com/SnigdhaOS/installer/crystal' },
+      { name: 'ReptileWM', detail: 'Phase 1 Qt 6 WaylandCompositor prototype', url: 'https://gitlab.com/SnigdhaOS/reptilewm/ReptileDM' },
+      { name: 'Panda Browser', detail: 'Gecko/Firefox downstream with Panda Home', url: 'https://gitlab.com/SnigdhaOS/apps/browser/panda' },
+    ],
+  },
+]
