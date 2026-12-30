@@ -13,7 +13,7 @@ import {
   LIGHT_TONE_HEX,
 } from '~/data/birthday'
 
-const { isLive, isEnded, prefersReducedMotion } = useBirthdaySession()
+const { isLive, isEnded, prefersReducedMotion, syncClock } = useBirthdaySession()
 
 const dismissed = ref(false)
 const showLetter = ref(false)
@@ -459,6 +459,21 @@ function startCanvas() {
   rafId = requestAnimationFrame(tick)
 }
 
+function handlePageShow(event: PageTransitionEvent) {
+  syncClock()
+  if (event.persisted && isLive.value && !isEnded.value) {
+    const wasVisible = isVisible.value
+    dismissed.value = false
+    showLetter.value = false
+    activeWishIdx.value = null
+    replayKey.value += 1
+    if (wasVisible) {
+      stopCanvas()
+      nextTick(() => startCanvas())
+    }
+  }
+}
+
 watch(
   isVisible,
   async (open) => {
@@ -477,10 +492,15 @@ watch(
   { immediate: true },
 )
 
+onMounted(() => {
+  window.addEventListener('pageshow', handlePageShow)
+})
+
 onBeforeUnmount(() => {
   if (typeof document !== 'undefined') {
     document.documentElement.style.overflow = ''
     window.removeEventListener('keydown', onKeydown)
+    window.removeEventListener('pageshow', handlePageShow)
   }
   stopCanvas()
 })
