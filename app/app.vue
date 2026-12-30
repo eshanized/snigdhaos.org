@@ -26,6 +26,7 @@ useHead({
 <template>
   <MotionConfig reduced-motion="user">
     <UApp>
+      <BirthdayIntro />
       <a href="#main-content" class="skip-link">Skip to main content</a>
       <div class="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
         <LayoutSiteHeader />

@@ -3,6 +3,7 @@ export interface SiteSeoOptions {
   description: string
   path: string
   type?: 'website' | 'article'
+  image?: string
   publishedTime?: string
   modifiedTime?: string
   breadcrumbs?: Array<{ name: string; path: string }>
@@ -11,6 +12,9 @@ export interface SiteSeoOptions {
 export function useSiteSeo(options: SiteSeoOptions) {
   const siteUrl = String(useRuntimeConfig().public.siteUrl || 'https://snigdhaos.org').replace(/\/+$/, '')
   const canonical = `${siteUrl}${options.path === '/' ? '/' : options.path.replace(/\/$/, '')}`
+  const socialImage = options.image
+    ? (options.image.startsWith('http') ? options.image : `${siteUrl}${options.image.startsWith('/') ? '' : '/'}${options.image}`)
+    : `${siteUrl}/brand/snigdhaos.svg`
 
   useSeoMeta({
     title: options.title,
@@ -19,10 +23,10 @@ export function useSiteSeo(options: SiteSeoOptions) {
     ogDescription: options.description,
     ogType: options.type || 'website',
     ogUrl: canonical,
-    ogImage: `${siteUrl}/brand/snigdhaos.svg`,
+    ogImage: socialImage,
     twitterTitle: options.path === '/' ? 'Snigdha OS — Linux, with intention.' : `${options.title} — Snigdha OS`,
     twitterDescription: options.description,
-    twitterImage: `${siteUrl}/brand/snigdhaos.svg`,
+    twitterImage: socialImage,
     ...(options.publishedTime ? { articlePublishedTime: options.publishedTime } : {}),
     ...(options.modifiedTime ? { articleModifiedTime: options.modifiedTime } : {}),
   })
