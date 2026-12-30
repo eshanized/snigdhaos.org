@@ -134,5 +134,6 @@ export function useBirthdaySession(options: UseBirthdaySessionOptions = {}) {
     isEnded,
     countdown,
     litCount,
+    syncClock,
   }
 }
