@@ -50,7 +50,7 @@ import { PLASMA_ECOSYSTEM } from '~/data/catalog'
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[var(--border-subtle)]">
               <figure class="rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
                 <img
-                  src="/screenshots/eclipse/dolphin-dark.webp"
+                  :src="useAssetUrl('/screenshots/eclipse/dolphin-dark.webp')"
                   alt="Dolphin file manager styled with SnigdhaOS Dark Obsidian theme"
                   width="1280"
                   height="800"
@@ -62,7 +62,7 @@ import { PLASMA_ECOSYSTEM } from '~/data/catalog'
               </figure>
               <figure class="rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
                 <img
-                  src="/screenshots/eclipse/kdecoration.webp"
+                  :src="useAssetUrl('/screenshots/eclipse/kdecoration.webp')"
                   alt="Plasma System Settings showing custom SnigdhaOS KDecoration3 window decoration selected"
                   width="1280"
                   height="800"

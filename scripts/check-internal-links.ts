@@ -3,6 +3,14 @@ import { existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
 const PUBLIC_DIR = resolve('.output/public')
+const BASE_PREFIX = (process.env.NUXT_APP_BASE_URL || '/').replace(/\/+$/, '')
+
+function stripBase(href: string): string {
+  if (!BASE_PREFIX) return href
+  if (href === BASE_PREFIX) return '/'
+  if (href.startsWith(`${BASE_PREFIX}/`)) return href.slice(BASE_PREFIX.length)
+  return href
+}
 
 async function walkHtml(dir: string): Promise<string[]> {
   const entries = await readdir(dir, { withFileTypes: true })
@@ -18,8 +26,8 @@ async function walkHtml(dir: string): Promise<string[]> {
   return files
 }
 
-function targetExists(href: string): boolean {
-  const clean = href.split('#')[0]!.split('?')[0]!
+function targetExists(rawHref: string): boolean {
+  const clean = stripBase(rawHref.split('#')[0]!.split('?')[0]!)
   if (!clean || clean === '/') return existsSync(join(PUBLIC_DIR, 'index.html'))
   if (clean.startsWith('/_nuxt/') || clean.startsWith('/brand/') || clean.endsWith('.svg') || clean.endsWith('.xml') || clean.endsWith('.txt')) {
     return existsSync(join(PUBLIC_DIR, clean.slice(1)))
@@ -47,7 +55,7 @@ async function main() {
     for (const match of content.matchAll(hrefRe)) {
       const href = match[1]!
       if (href.startsWith('//')) continue
-      if (href.startsWith('/_payload.json')) continue
+      if (stripBase(href).startsWith('/_payload.json')) continue
       if (!targetExists(href)) {
         broken.push({ file: file.replace(PUBLIC_DIR, ''), href })
       }

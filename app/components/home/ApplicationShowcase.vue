@@ -48,7 +48,7 @@ const activeApp = computed(() => featuredApps.find(a => a.slug === activeSlug.va
               <div class="flex items-center gap-3 min-w-0">
                 <img
                   v-if="app.icon"
-                  :src="app.icon"
+                  :src="useAssetUrl(app.icon)"
                   :alt="`${app.name} icon`"
                   width="32"
                   height="32"
@@ -70,7 +70,7 @@ const activeApp = computed(() => featuredApps.find(a => a.slug === activeSlug.va
             <div class="h-full rounded-2xl surface-card overflow-hidden flex flex-col justify-between" role="tabpanel">
               <div v-if="activeApp.screenshot" class="border-b border-[var(--border-subtle)] bg-[#0a0f18]">
                 <img
-                  :src="activeApp.screenshot.src"
+                  :src="useAssetUrl(activeApp.screenshot.src)"
                   :alt="activeApp.screenshot.alt"
                   width="1280"
                   height="800"
@@ -90,7 +90,7 @@ const activeApp = computed(() => featuredApps.find(a => a.slug === activeSlug.va
                   <div class="flex items-center gap-3.5">
                     <img
                       v-if="activeApp.icon"
-                      :src="activeApp.icon"
+                      :src="useAssetUrl(activeApp.icon)"
                       :alt="`${activeApp.name} icon`"
                       width="44"
                       height="44"

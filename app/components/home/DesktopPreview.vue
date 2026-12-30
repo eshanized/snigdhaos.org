@@ -80,7 +80,7 @@ const current = computed(() => SLIDES.find(s => s.id === activeId.value) || SLID
           class="absolute inset-0"
         >
           <img
-            :src="current.src"
+            :src="useAssetUrl(current.src)"
             :alt="current.alt"
             width="1280"
             height="800"

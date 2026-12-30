@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { MotionConfig } from 'motion-v'
 
-const siteUrl = 'https://snigdhaos.org'
+const siteUrl = String(useRuntimeConfig().public.siteUrl || 'https://snigdhaos.org').replace(/\/+$/, '')
 
 useHead({
   script: [

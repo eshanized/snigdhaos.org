@@ -8,10 +8,9 @@ export interface SiteSeoOptions {
   breadcrumbs?: Array<{ name: string; path: string }>
 }
 
-const SITE_URL = 'https://snigdhaos.org'
-
 export function useSiteSeo(options: SiteSeoOptions) {
-  const canonical = `${SITE_URL}${options.path === '/' ? '/' : options.path.replace(/\/$/, '')}`
+  const siteUrl = String(useRuntimeConfig().public.siteUrl || 'https://snigdhaos.org').replace(/\/+$/, '')
+  const canonical = `${siteUrl}${options.path === '/' ? '/' : options.path.replace(/\/$/, '')}`
 
   useSeoMeta({
     title: options.title,
@@ -20,10 +19,10 @@ export function useSiteSeo(options: SiteSeoOptions) {
     ogDescription: options.description,
     ogType: options.type || 'website',
     ogUrl: canonical,
-    ogImage: `${SITE_URL}/brand/snigdhaos.svg`,
+    ogImage: `${siteUrl}/brand/snigdhaos.svg`,
     twitterTitle: options.path === '/' ? 'Snigdha OS — A more thoughtful way to experience Linux' : `${options.title} — Snigdha OS`,
     twitterDescription: options.description,
-    twitterImage: `${SITE_URL}/brand/snigdhaos.svg`,
+    twitterImage: `${siteUrl}/brand/snigdhaos.svg`,
     ...(options.publishedTime ? { articlePublishedTime: options.publishedTime } : {}),
     ...(options.modifiedTime ? { articleModifiedTime: options.modifiedTime } : {}),
   })
@@ -39,7 +38,7 @@ export function useSiteSeo(options: SiteSeoOptions) {
           '@type': 'ListItem',
           position: index + 1,
           name: crumb.name,
-          item: `${SITE_URL}${crumb.path === '/' ? '/' : crumb.path}`,
+          item: `${siteUrl}${crumb.path === '/' ? '/' : crumb.path}`,
         })),
       }),
     })

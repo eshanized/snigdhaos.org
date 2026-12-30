@@ -149,7 +149,7 @@ const wallpaperRepos = [
           >
             <div class="aspect-[16/10] w-full bg-[#0a0f18] overflow-hidden border-b border-[var(--border-subtle)]">
               <img
-                :src="item.src"
+                :src="useAssetUrl(item.src)"
                 :alt="item.alt"
                 width="1280"
                 height="800"
@@ -227,7 +227,7 @@ const wallpaperRepos = [
                 </div>
                 <div class="bg-[#080b10]">
                   <img
-                    :src="activeItem.src"
+                    :src="useAssetUrl(activeItem.src)"
                     :alt="activeItem.alt"
                     width="1280"
                     height="800"

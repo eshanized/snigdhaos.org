@@ -21,7 +21,7 @@ const { recentlyActive, releases, syncedAt } = useGitLabData()
             <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
               <figure class="rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[#0a0f18]">
                 <img
-                  src="/screenshots/eclipse/fastfetch.webp"
+                  :src="useAssetUrl('/screenshots/eclipse/fastfetch.webp')"
                   alt="Konsole running fastfetch inside Snigdha OS Eclipse"
                   width="1280"
                   height="800"
@@ -35,7 +35,7 @@ const { recentlyActive, releases, syncedAt } = useGitLabData()
               </figure>
               <figure class="rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[#0a0f18]">
                 <img
-                  src="/screenshots/eclipse/btop.webp"
+                  :src="useAssetUrl('/screenshots/eclipse/btop.webp')"
                   alt="Kitty terminal running btop++ inside Snigdha OS Eclipse"
                   width="1280"
                   height="800"

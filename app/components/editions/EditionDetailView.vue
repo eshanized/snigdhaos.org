@@ -122,7 +122,7 @@ const relatedProjects = computed(() =>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           <figure class="rounded-2xl surface-card overflow-hidden">
             <img
-              src="/screenshots/eclipse/grub-menu.webp"
+              :src="useAssetUrl('/screenshots/eclipse/grub-menu.webp')"
               alt="Snigdha OS Eclipse UEFI GRUB bootloader menu"
               width="1280"
               height="800"
@@ -134,7 +134,7 @@ const relatedProjects = computed(() =>
           </figure>
           <figure class="rounded-2xl surface-card overflow-hidden">
             <img
-              src="/screenshots/eclipse/desktop-dark.webp"
+              :src="useAssetUrl('/screenshots/eclipse/desktop-dark.webp')"
               alt="Snigdha OS Eclipse Dark Obsidian KDE Plasma 6.8.4 desktop"
               width="1280"
               height="800"
@@ -146,7 +146,7 @@ const relatedProjects = computed(() =>
           </figure>
           <figure class="rounded-2xl surface-card overflow-hidden">
             <img
-              src="/screenshots/eclipse/fastfetch.webp"
+              :src="useAssetUrl('/screenshots/eclipse/fastfetch.webp')"
               alt="Konsole fastfetch output inside Snigdha OS Eclipse"
               width="1280"
               height="800"

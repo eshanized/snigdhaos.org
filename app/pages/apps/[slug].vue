@@ -64,7 +64,7 @@ useHead({
         <div class="flex items-center gap-4">
           <img
             v-if="app.icon"
-            :src="app.icon"
+            :src="useAssetUrl(app.icon)"
             :alt="`${app.name} icon`"
             width="56"
             height="56"
@@ -114,7 +114,7 @@ useHead({
         style="box-shadow: var(--shadow-window);"
       >
         <img
-          :src="app.screenshot.src"
+          :src="useAssetUrl(app.screenshot.src)"
           :alt="app.screenshot.alt"
           width="1280"
           height="800"

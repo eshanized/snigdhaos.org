@@ -102,7 +102,7 @@ function resetFilters() {
               class="block aspect-[16/10] w-full bg-[#0a0f18] overflow-hidden border-b border-[var(--border-subtle)]"
             >
               <img
-                :src="app.screenshot.src"
+                :src="useAssetUrl(app.screenshot.src)"
                 :alt="app.screenshot.alt"
                 width="1280"
                 height="800"
@@ -119,7 +119,7 @@ function resetFilters() {
               <div class="flex items-center gap-3">
                 <img
                   v-if="app.icon"
-                  :src="app.icon"
+                  :src="useAssetUrl(app.icon)"
                   :alt="`${app.name} icon`"
                   width="36"
                   height="36"

@@ -1,4 +1,16 @@
-const siteUrl = 'https://snigdhaos.org'
+const runtimeEnv = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {}
+const siteUrl = (runtimeEnv.SITE_URL || 'https://snigdhaos.org').replace(/\/+$/, '')
+const siteOrigin = (() => {
+  try {
+    return new URL(siteUrl).origin
+  } catch {
+    return siteUrl
+  }
+})()
+const rawBaseUrl = runtimeEnv.NUXT_APP_BASE_URL || '/'
+const appBaseUrl = rawBaseUrl.endsWith('/') ? rawBaseUrl : `${rawBaseUrl}/`
+const isRootBase = appBaseUrl === '/'
+const withBase = (path: string) => `${appBaseUrl.replace(/\/+$/, '')}${path}`
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -36,7 +48,7 @@ export default defineNuxtConfig({
   },
 
   site: {
-    url: siteUrl,
+    url: siteOrigin,
     name: 'Snigdha OS',
     description: 'An independently engineered Arch Linux operating system with a refined KDE Plasma 6 desktop, focused system tools, and an open-source ecosystem.',
     defaultLocale: 'en',
@@ -48,6 +60,7 @@ export default defineNuxtConfig({
   },
 
   robots: {
+    robotsTxt: isRootBase,
     groups: [
       {
         userAgent: ['*'],
@@ -58,6 +71,7 @@ export default defineNuxtConfig({
   },
 
   app: {
+    baseURL: appBaseUrl,
     head: {
       htmlAttrs: { lang: 'en' },
       titleTemplate: '%s — Snigdha OS',
@@ -75,11 +89,17 @@ export default defineNuxtConfig({
         { name: 'robots', content: 'index, follow, max-image-preview:large' },
       ],
       link: [
-        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
-        { rel: 'apple-touch-icon', href: '/brand/snigdhaos.svg' },
+        { rel: 'icon', type: 'image/svg+xml', href: withBase('/favicon.svg') },
+        { rel: 'apple-touch-icon', href: withBase('/brand/snigdhaos.svg') },
       ],
     },
     pageTransition: { name: 'page', mode: 'out-in' },
+  },
+
+  runtimeConfig: {
+    public: {
+      siteUrl,
+    },
   },
 
   nitro: {
@@ -102,7 +122,7 @@ export default defineNuxtConfig({
         '/about',
         '/contact',
         '/sitemap.xml',
-        '/robots.txt',
+        ...(isRootBase ? ['/robots.txt'] : []),
       ],
       failOnError: false,
     },
