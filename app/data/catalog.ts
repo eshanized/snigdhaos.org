@@ -277,6 +277,16 @@ export interface AppCatalogEntry {
   highlights: string[]
   icon?: string
   screenshot?: AppScreenshot
+  version?: string
+  license?: string
+  releaseNote?: string
+  overview?: string[]
+  safetyGuarantees?: Array<{ title: string; description: string }>
+  architecture?: Array<{ layer: string; component: string; detail: string }>
+  workflows?: Array<{ title: string; description: string }>
+  gallery?: AppScreenshot[]
+  integrationNotes?: Array<{ label: string; value: string; description: string }>
+  buildCommands?: Array<{ label: string; command: string }>
 }
 
 export const APPS_CATALOG: AppCatalogEntry[] = [
@@ -374,21 +384,193 @@ export const APPS_CATALOG: AppCatalogEntry[] = [
     name: 'Updater',
     category: 'Maintenance',
     summary:
-      'Graphical rolling-release system update utility built on Arch Linux / libalpm with isolated transaction checks and Arch news advisories.',
-    stack: ['Rust', 'Tauri'],
+      'Graphical rolling-release full-system upgrade utility for Snigdha OS and Arch Linux. Built with Rust (libupdater), C++20 Qt 6 / QML, libalpm, and a narrowly scoped PolicyKit helper.',
+    stack: ['Rust', 'Qt 6 / QML', 'C++20', 'libalpm', 'Polkit'],
     status: 'in-development',
+    version: '1.0.0',
+    license: 'MIT',
+    releaseNote: 'Source v1.0.0 on master (not yet tagged as a GitLab Release)',
     repoPath: 'SnigdhaOS/apps/system-tools/updater',
     repoUrl: 'https://gitlab.com/SnigdhaOS/apps/system-tools/updater',
     highlights: [
-      'Checks updates against an isolated temporary pacman database to prevent partial upgrades',
-      'Surfaces manual intervention advisories directly from Arch Linux news notices',
-      'Tracks package count (945 packages in the captured live ISO), download size, and disk delta',
+      'Enforces full system upgrades only (pacman -Syu semantics) — no per-package checkboxes that could cause partial upgrades',
+      'Checks repositories inside an isolated temporary database while preserving source .db/.db.sig mtimes for accurate HTTP conditional syncs',
+      'Computes a SHA-256 transaction fingerprint during preview and independently re-validates it inside the privileged helper before commit',
+      'Separates the unprivileged Qt 6 / QML GUI from package installation via PolicyKit (org.snigdhaos.updater.apply-updates)',
+      'Compact header-tabbed utility window with Updates, History, Notices, and toggled Settings — including System, Light, and Dark appearance modes',
+      'Integrates Arch Linux RSS news advisories, .pacnew configuration alerts, reboot recommendations, and /var/log/pacman.log history parsing',
+    ],
+    overview: [
+      'Snigdha OS Updater (snigdhaos-updater) is the official graphical system upgrade tool for Snigdha OS and Arch Linux. Rolling-release distributions demand atomic, whole-system consistency: upgrading one package against outdated shared libraries is a common cause of broken desktops. Updater enforces full-system upgrade semantics (pacman -Syu) while making the proposed change set transparent before a single file on disk is modified.',
+      'The interface uses a compact, header-tabbed utility layout (780×640 default, 640×500 minimum) with the Snigdha OS brandmark, three top-level tabs (Updates, History, Notices), a context-aware refresh button, and a gear-toggled Settings sheet. When idle or up to date, the window stays quiet and centered. When updates arrive, it unfolds a searchable, sortable package list with dynamic repository filters alongside a Transaction view and a sticky full-system Upgrade bar.',
+      'Every network check runs unprivileged inside a temporary pacman database directory so /var/lib/pacman/sync is never touched until you explicitly authorize an upgrade. Only when you approve the reviewed SHA-256 transaction fingerprint does the GUI invoke the dedicated PolicyKit helper to perform the real transaction.',
+    ],
+    safetyGuarantees: [
+      {
+        title: 'Full system upgrades only',
+        description:
+          'Partial upgrades are strictly disallowed. There are no per-package selection checkboxes, preventing mismatched shared libraries across rolling-release updates.',
+      },
+      {
+        title: 'Isolated update checking',
+        description:
+          'Repository refreshes run in /tmp/snigdhaos-updater-check-* with a read-only symlink to the local installed database and mtime-preserved copies of .db/.db.sig files so HTTP If-Modified-Since checks stay accurate without mutating /var/lib/pacman/sync.',
+      },
+      {
+        title: 'SHA-256 transaction fingerprinting',
+        description:
+          'Planning produces a deterministic SHA-256 fingerprint covering installs, upgrades, removals, and replacements. The privileged helper independently recomputes and validates that fingerprint before committing; any repository or local-state drift aborts safely.',
+      },
+      {
+        title: 'Least-privilege PolicyKit boundary',
+        description:
+          'The GUI runs entirely unprivileged. Privileged libalpm commits are delegated to /usr/lib/snigdhaos-updater/snigdhaos-updater-helper under org.snigdhaos.updater.apply-updates with strict argument validation.',
+      },
+      {
+        title: 'Commit-safe cancellation & no lock deletion',
+        description:
+          'Cancellation is disabled automatically the moment libalpm enters the commit phase to avoid half-upgraded states. The updater never runs background daemons, never auto-installs updates, and never deletes /var/lib/pacman/db.lck.',
+      },
+    ],
+    architecture: [
+      {
+        layer: 'Domain Engine',
+        component: 'crates/libupdater (Rust)',
+        detail:
+          'Wraps libalpm (alpm 5.0) and pacmanconf to share one pacman.conf policy (SigLevel, GPGDir, CacheDir, HookDir, IgnorePkg/IgnoreGroup) across both planning and execution. Handles isolated DB sync, replacement detection via replaces(), SHA-256 fingerprinting, /var/log/pacman.log parsing, Arch RSS news, .pacnew scanning, reboot heuristics, and lock inspection.',
+      },
+      {
+        layer: 'FFI & Controllers',
+        component: 'CXX Bridge + C++20 / Qt 6',
+        detail:
+          'Type-safe CXX bridge connects Rust functions to Qt 6 QAbstractListModel subclasses (UpdateListModel, PreviewListModel, HistoryListModel, NewsListModel) and controllers (AppController, SettingsController, HelperClient, NotificationManager). Network checks and news fetches run off the GUI thread via QThreadPool.',
+      },
+      {
+        layer: 'Interface',
+        component: 'qml/ (Qt Quick / QML)',
+        detail:
+          'Compact header-tabbed utility adopting live OS palette colors, fonts, and accent via SystemPalette (with System/Light/Dark override). Unifies overview hero, phase-based progress indicator (Sync, Download, Verify, Apply), collapsible technical log drawer, package browser, and transaction preview in a single virtualized ListView.',
+      },
+      {
+        layer: 'Privileged Helper',
+        component: 'crates/helper (snigdhaos-updater-helper)',
+        detail:
+          'Dedicated PolicyKit-authorized binary that parses strict CLI arguments, plans through shared libupdater code, verifies the approved SHA-256 transaction fingerprint, streams structured progress/log events, and commits safely.',
+      },
+    ],
+    workflows: [
+      {
+        title: 'Updates & Package Browser',
+        description:
+          'Displays manual-intervention banners, total download size, net disk delta, and a humanized relative last-check timestamp. Filter updates by name or description, pick repositories dynamically discovered from the update set, sort by name or size, and click any card for version, size, IgnorePkg, and description details.',
+      },
+      {
+        title: 'Transaction Preview & Fingerprint',
+        description:
+          'Breaks the prepared libalpm transaction into Upgrades, New dependencies, Replacements (via replaces()), and Removals — tinting high-risk removals and showing the truncated SHA-256 transaction fingerprint. Middle-elided version strings keep long package versions cleanly aligned.',
+      },
+      {
+        title: 'Live Progress & Technical Log',
+        description:
+          'Replaces the overview hero in-place with a 4-stage indicator (Sync, Download, Verify, Apply), progress bar, current target, percentage, and commit-safe Cancel button. Raw transaction output lives inside a collapsible Technical log drawer that auto-expands on failure.',
+      },
+      {
+        title: 'Pacman History',
+        description:
+          'Parses authoritative records directly from /var/log/pacman.log with completion/interrupted/failed badges, humanized relative timestamps (Yesterday, 2 days ago), change counts, and expandable per-package diffs showing the exact timestamp.',
+      },
+      {
+        title: 'System Notices & Advisories',
+        description:
+          'Combines official Arch Linux RSS announcements (flagging manual-intervention items with a header alert badge and warning banner) with local .pacnew/.pacsave configuration merge alerts and direct advisory links.',
+      },
+      {
+        title: 'Preferences & Appearance',
+        description:
+          'Centered settings sheet covering Appearance (System / Light / Dark), check on launch, periodic checks while open (15–720 min interval), desktop notifications, Arch news visibility, maximum history entries (10–500), and reset to defaults. Changes apply live without restarting.',
+      },
     ],
     screenshot: {
       src: '/screenshots/eclipse/updater.webp',
-      alt: 'Snigdha OS Updater dashboard showing Arch Linux rolling-release safety checks',
-      caption: 'Captured in the Eclipse 2026.12.31 live ISO session (offline/no configured mirror servers).',
+      alt: 'Snigdha OS Updater showing 76 available Arch Linux and Chaotic-AUR updates with the Snigdha OS logo',
+      caption: 'Compact header-tabbed Option C interface displaying 76 live updates (660.4 MiB download), 3 manual-intervention advisories, and the Snigdha OS brandmark.',
     },
+    gallery: [
+      {
+        src: '/screenshots/apps/updater/updates.webp',
+        alt: 'Updates tab listing 76 available updates with search, dynamic repository filter, and sticky upgrade bar',
+        caption: 'Updates tab — unified hero status, collapsible Technical log, Packages/Transaction sub-toggle, dynamic repository filter, and sticky Upgrade System bar.',
+      },
+      {
+        src: '/screenshots/apps/updater/preview.webp',
+        alt: 'Transaction preview showing 76 upgrades, 0 removals, download and disk delta, and SHA-256 fingerprint',
+        caption: 'Transaction preview — counts for Upgrades, New, Replaced, and Removed packages alongside the computed SHA-256 transaction fingerprint.',
+      },
+      {
+        src: '/screenshots/apps/updater/progress.webp',
+        alt: 'Progress view with 4-phase Sync, Download, Verify, Apply indicator and expanded Technical log drawer',
+        caption: 'Progress & Technical log — in-place 4-stage phase tracker with an expandable monospace transaction log drawer.',
+      },
+      {
+        src: '/screenshots/apps/updater/history.webp',
+        alt: 'History tab displaying recent pacman transactions with relative timestamps and expandable Details',
+        caption: 'History tab — authoritative transaction log parsed from /var/log/pacman.log with humanized dates and expandable package diffs.',
+      },
+      {
+        src: '/screenshots/apps/updater/notices.webp',
+        alt: 'Notices tab displaying official Arch Linux RSS advisories and manual intervention warnings',
+        caption: 'Notices tab — official Arch Linux RSS announcements, manual-intervention highlighting, and direct advisory links.',
+      },
+      {
+        src: '/screenshots/apps/updater/settings.webp',
+        alt: 'Settings sheet showing System, Light, Dark theme switcher, update detection toggles, and notifications',
+        caption: 'Settings sheet — live System/Light/Dark appearance switching, launch & periodic checks, desktop notifications, and history cap.',
+      },
+    ],
+    integrationNotes: [
+      {
+        label: 'Deep-linking contract',
+        value: 'SNIGDHAOS_UPDATER_PAGE',
+        description:
+          'Used by snigdhaos-setup-assistant and snigdhaos-atlas. Accepts dashboard (0), updates (1), preview (2), progress (3), history (4), notices (5), or settings (6).',
+      },
+      {
+        label: 'PolicyKit action',
+        value: 'org.snigdhaos.updater.apply-updates',
+        description:
+          'External callers must launch /usr/bin/snigdhaos-updater unprivileged and never execute /usr/lib/snigdhaos-updater/snigdhaos-updater-helper directly.',
+      },
+      {
+        label: 'State & config storage',
+        value: 'snigdhaos-state (XDG)',
+        description:
+          'Stores settings and last check metadata under XDG directories using AtomicWriter (0600 mode, sibling tempfile + fsync) with corrupt-file quarantine.',
+      },
+      {
+        label: 'Packaging & runtime',
+        value: 'packaging/PKGBUILD',
+        description:
+          'Requires Rust >= 1.85, CMake >= 3.22, Ninja, Qt 6 (Core, Gui, Quick, QuickControls2), libalpm >= 13.0, and Polkit.',
+      },
+    ],
+    buildCommands: [
+      {
+        label: 'Configure and build (Release)',
+        command: 'cmake -B build -S . -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel',
+      },
+      {
+        label: 'Run Rust unit & integration tests',
+        command: 'cargo test --locked',
+      },
+      {
+        label: 'Run C++ / Qt controller & model tests',
+        command: 'ctest --test-dir build --output-on-failure',
+      },
+      {
+        label: 'Build Arch Linux package',
+        command: 'cd packaging && makepkg -si',
+      },
+    ],
   },
   {
     slug: 'backup',

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-vue-next'
+import { ArrowLeft, ArrowUpRight, CheckCircle2, Layers, ShieldCheck, Terminal } from 'lucide-vue-next'
 import { APPS_CATALOG } from '~/data/catalog'
 import { formatShortDate } from '~/utils/gitlab'
 
@@ -161,6 +161,14 @@ useHead({
               <dt class="text-xs text-[var(--ink-muted)]">Path</dt>
               <dd class="font-mono text-xs text-[var(--ink-primary)] mt-1 break-all">{{ app.repoPath }}</dd>
             </div>
+            <div v-if="app.version" class="py-2.5 flex justify-between gap-3">
+              <dt class="text-xs text-[var(--ink-muted)]">Source version</dt>
+              <dd class="font-mono text-xs text-[var(--ink-primary)]">{{ app.version }}</dd>
+            </div>
+            <div v-if="app.license" class="py-2.5 flex justify-between gap-3">
+              <dt class="text-xs text-[var(--ink-muted)]">License</dt>
+              <dd class="font-mono text-xs text-[var(--ink-primary)]">{{ app.license }}</dd>
+            </div>
             <div v-if="repoMeta" class="py-2.5 flex justify-between gap-3">
               <dt class="text-xs text-[var(--ink-muted)]">Last activity</dt>
               <dd class="font-mono text-xs text-[var(--ink-primary)]">{{ formatShortDate(repoMeta.lastActivityAt) }}</dd>
@@ -171,10 +179,135 @@ useHead({
             </div>
             <div class="py-2.5 flex justify-between gap-3">
               <dt class="text-xs text-[var(--ink-muted)]">Release status</dt>
-              <dd class="text-xs text-[var(--ink-primary)]">No published stable release yet</dd>
+              <dd class="text-xs text-[var(--ink-primary)] text-right">{{ app.releaseNote || 'No published stable release yet' }}</dd>
             </div>
           </dl>
         </aside>
+      </section>
+
+      <section v-if="app.overview?.length" class="py-10 border-t border-[var(--border-subtle)] space-y-4">
+        <h2 class="text-2xl font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">Overview</h2>
+        <p
+          v-for="para in app.overview"
+          :key="para"
+          class="text-[15px] sm:text-base leading-relaxed text-[var(--ink-secondary)] max-w-[72ch]"
+        >
+          {{ para }}
+        </p>
+      </section>
+
+      <section v-if="app.safetyGuarantees?.length" class="py-10 border-t border-[var(--border-subtle)] space-y-6">
+        <div class="flex items-center gap-2.5">
+          <ShieldCheck class="w-5 h-5 text-[var(--ink-brand)]" />
+          <h2 class="text-2xl font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">Safety guarantees</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article
+            v-for="item in app.safetyGuarantees"
+            :key="item.title"
+            class="rounded-2xl surface-card p-5 space-y-2"
+          >
+            <h3 class="text-base font-semibold text-[var(--ink-primary)]">{{ item.title }}</h3>
+            <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">{{ item.description }}</p>
+          </article>
+        </div>
+      </section>
+
+      <section v-if="app.workflows?.length" class="py-10 border-t border-[var(--border-subtle)] space-y-6">
+        <h2 class="text-2xl font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">Views &amp; workflows</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article
+            v-for="flow in app.workflows"
+            :key="flow.title"
+            class="rounded-2xl surface-card p-5 space-y-2"
+          >
+            <h3 class="text-base font-semibold text-[var(--ink-primary)]">{{ flow.title }}</h3>
+            <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">{{ flow.description }}</p>
+          </article>
+        </div>
+      </section>
+
+      <section v-if="app.gallery?.length" class="py-10 border-t border-[var(--border-subtle)] space-y-6">
+        <h2 class="text-2xl font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">Interface screenshots</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <figure
+            v-for="shot in app.gallery"
+            :key="shot.src"
+            class="rounded-2xl border border-[var(--border-subtle)] overflow-hidden bg-[var(--bg-surface)] flex flex-col"
+          >
+            <a
+              :href="useAssetUrl(shot.src)"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block bg-[#0b0f17] p-2 hover:opacity-95 transition-opacity"
+            >
+              <img
+                :src="useAssetUrl(shot.src)"
+                :alt="shot.alt"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-auto rounded-lg object-contain"
+              >
+            </a>
+            <figcaption class="px-4 py-3 text-xs leading-relaxed text-[var(--ink-muted)] border-t border-[var(--border-subtle)] flex-1">
+              {{ shot.caption }}
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section v-if="app.architecture?.length" class="py-10 border-t border-[var(--border-subtle)] space-y-6">
+        <div class="flex items-center gap-2.5">
+          <Layers class="w-5 h-5 text-[var(--ink-brand)]" />
+          <h2 class="text-2xl font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">Architecture</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article
+            v-for="layer in app.architecture"
+            :key="layer.layer"
+            class="rounded-2xl surface-card p-5 space-y-2"
+          >
+            <p class="text-[11px] font-mono uppercase tracking-wider text-[var(--ink-brand)]">{{ layer.layer }}</p>
+            <h3 class="text-base font-semibold text-[var(--ink-primary)] font-mono">{{ layer.component }}</h3>
+            <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">{{ layer.detail }}</p>
+          </article>
+        </div>
+      </section>
+
+      <section v-if="app.integrationNotes?.length" class="py-10 border-t border-[var(--border-subtle)] space-y-6">
+        <h2 class="text-2xl font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">Ecosystem integration &amp; contracts</h2>
+        <div class="rounded-2xl surface-card divide-y divide-[var(--border-subtle)]">
+          <div
+            v-for="note in app.integrationNotes"
+            :key="note.label"
+            class="p-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4"
+          >
+            <div class="sm:col-span-4 space-y-1">
+              <p class="text-sm font-semibold text-[var(--ink-primary)]">{{ note.label }}</p>
+              <p class="font-mono text-xs text-[var(--ink-brand)] break-all">{{ note.value }}</p>
+            </div>
+            <p class="sm:col-span-8 text-sm leading-relaxed text-[var(--ink-secondary)]">{{ note.description }}</p>
+          </div>
+        </div>
+      </section>
+
+      <section v-if="app.buildCommands?.length" class="py-10 border-t border-[var(--border-subtle)] space-y-6">
+        <div class="flex items-center gap-2.5">
+          <Terminal class="w-5 h-5 text-[var(--ink-brand)]" />
+          <h2 class="text-2xl font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">Building from source &amp; testing</h2>
+        </div>
+        <div class="space-y-4">
+          <div
+            v-for="item in app.buildCommands"
+            :key="item.label"
+            class="rounded-xl surface-card overflow-hidden"
+          >
+            <p class="px-4 py-2 text-xs font-medium text-[var(--ink-muted)] border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
+              {{ item.label }}
+            </p>
+            <pre class="px-4 py-3 text-xs sm:text-[13px] font-mono text-[var(--ink-primary)] overflow-x-auto"><code>{{ item.command }}</code></pre>
+          </div>
+        </div>
       </section>
     </div>
   </div>
