@@ -125,6 +125,6 @@ All product, architecture, branding, and release information on this site was au
 - `SnigdhaOS/tools/distrolab` (verified `v1.0.0` release via GitLab Releases API)
 - `SnigdhaOS/libraries/librust`
 - `SnigdhaOS/installer/crystal` and `SnigdhaOS/installer/calamares`
-- Verified `1280×800` live-VM screenshots from `eclipse-2026.12.30-clean` (converted to WebP in `public/screenshots/eclipse/`, `80%` size reduction: `6.49 MB` → `1.30 MB`)
+- Verified `1280×800` live-VM screenshots from `eclipse` `2026.12.31` (9 updated, 7 added) plus retained `2026.12.30` captures where newer equivalents are pending, stored as WebP in `public/screenshots/eclipse/`
 
 No fictional release numbers, placeholder ISO downloads, checksums, chat servers, or unverified maintainer profiles are published.

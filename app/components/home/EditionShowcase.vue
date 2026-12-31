@@ -24,7 +24,7 @@ const decentralize = EDITIONS.find(e => e.slug === 'decentralize')!
               >
             </div>
             <p class="mt-3 text-xs text-[var(--ink-muted)]">
-              Live QEMU/KVM capture from Eclipse 2026.12.30 (includes live-session notifications).
+              Live QEMU/KVM capture from Eclipse 2026.12.31 (zsh, Starship, fastfetch — 945 packages).
             </p>
           </AnimationReveal>
 

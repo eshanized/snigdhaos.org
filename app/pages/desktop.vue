@@ -6,7 +6,7 @@ import { ECLIPSE_GALLERY, PLASMA_ECOSYSTEM, type GalleryItem } from '~/data/cata
 useSiteSeo({
   title: 'Desktop Experience',
   description:
-    'Explore real screenshots of the Snigdha OS Eclipse 2026.12.30 KDE Plasma 6.8.4 desktop: Dark Obsidian and Light Pearl presets, custom launcher, Control Center, KDecoration3, GRUB, Dolphin, and system tools.',
+    'Explore real screenshots of the Snigdha OS Eclipse KDE Plasma 6.8.4 desktop: Dark Obsidian and Light Pearl presets, custom launcher, Control Center, KRunner, Calamares installer, GRUB, Plymouth, Dolphin, and system tools.',
   path: '/desktop',
   breadcrumbs: [
     { name: 'Home', path: '/' },
@@ -109,7 +109,7 @@ const wallpaperRepos = [
         <div class="rounded-2xl surface-card p-5 sm:p-8 mb-16">
           <HomeDesktopPreview initial-slide="dark" />
           <p class="mt-3 text-xs text-[var(--ink-muted)] leading-relaxed">
-            Real 1280×800 captures from the <code class="font-mono text-[var(--ink-primary)]">eclipse-2026.12.30-clean</code> live session running KDE Plasma 6.8.4 (Wayland) on Kernel 7.3.11-arch1-2.
+            Real 1280×800 captures from the Eclipse 2026.12.31 live session (with retained 2026.12.30 captures where newer equivalents are pending) running KDE Plasma 6.8.4 (Wayland) on Kernel 7.3.11-arch1-2.
           </p>
         </div>
       </AnimationReveal>
@@ -118,7 +118,7 @@ const wallpaperRepos = [
       <section class="py-12 border-t border-[var(--border-subtle)]">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <h2 class="font-display text-3xl text-[var(--ink-primary)]">Real Eclipse 2026.12.30 captures</h2>
+            <h2 class="font-display text-3xl text-[var(--ink-primary)]">Real Eclipse captures</h2>
             <p class="text-sm text-[var(--ink-secondary)] mt-1">Click any screenshot to inspect full-size. Use arrow keys or Escape to navigate.</p>
           </div>
           <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter desktop gallery">

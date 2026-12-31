@@ -168,10 +168,10 @@ const relatedProjects = computed(() =>
       <!-- Real Eclipse screenshots when viewing Eclipse -->
       <section v-if="edition.slug === 'eclipse'" class="py-10 border-b border-[var(--border-subtle)]">
         <h2 class="font-display text-3xl text-[var(--ink-primary)] mb-2">
-          Real captures from Eclipse 2026.12.30
+          Real captures from Eclipse 2026.12.31
         </h2>
         <p class="text-sm text-[var(--ink-secondary)] mb-6">
-          Direct screenshots from the booted QEMU/KVM live ISO session (1280×800, KDE Plasma 6.8.4 Wayland, Linux 7.3.11-arch1-2, 967 packages).
+          Direct screenshots from the booted QEMU/KVM live ISO session (1280×800, KDE Plasma 6.8.4 Wayland, Linux 7.3.11-arch1-2, 945 packages).
         </p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           <figure class="rounded-2xl surface-card overflow-hidden">

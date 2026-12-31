@@ -15,7 +15,7 @@ const VIEWS: HeroView[] = [
     label: 'Desktop',
     src: '/screenshots/eclipse/desktop-dark.webp',
     alt: 'Snigdha OS Eclipse Dark Obsidian KDE Plasma 6.8.4 desktop running on Wayland',
-    caption: 'Eclipse 2026.12.30 live build — KDE Plasma 6.8.4 on Wayland',
+    caption: 'Eclipse 2026.12.31 live build — KDE Plasma 6.8.4 on Wayland',
   },
   {
     id: 'launcher',

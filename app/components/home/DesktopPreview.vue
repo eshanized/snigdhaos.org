@@ -15,7 +15,7 @@ const SLIDES: PreviewSlide[] = [
     label: 'Dark Obsidian',
     src: '/screenshots/eclipse/desktop-dark.webp',
     alt: 'Real screenshot of Snigdha OS Eclipse Dark Obsidian KDE Plasma 6.8.4 desktop',
-    caption: 'Snigdha OS Eclipse 2026.12.30 — Dark Obsidian desktop (KDE Plasma 6.8.4, Wayland).',
+    caption: 'Snigdha OS Eclipse 2026.12.31 — Dark Obsidian desktop (KDE Plasma 6.8.4, Wayland).',
   },
   {
     id: 'light',

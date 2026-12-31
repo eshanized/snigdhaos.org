@@ -95,7 +95,7 @@ function onRangeInput(e: Event) {
               Light Pearl
             </button>
           </div>
-          <p>Drag to compare real Eclipse 2026.12.30 live captures (Light capture includes live-session gate notices).</p>
+          <p>Drag to compare Dark Obsidian (2026.12.31) and Light Pearl (2026.12.30, includes live-session gate notices).</p>
         </div>
       </AnimationReveal>
 

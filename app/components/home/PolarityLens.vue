@@ -51,7 +51,7 @@ const selectedLayout = computed(() =>
           <UiSectionHeader
             kicker="snigdhaos-theme-sync"
             title="Dark Obsidian and Light Pearl, synced across every layer."
-            description="Drag the divider to compare real 1280×800 live captures from eclipse-2026.12.30-clean. Both presets share native KDecoration3 window borders, 7 custom QML plasmoids, and Órbita Libre 4.5 icons (3,036 SVGs)."
+            description="Drag the divider to compare real 1280×800 live captures (Dark Obsidian 2026.12.31 vs Light Pearl 2026.12.30). Both presets share native KDecoration3 window borders, 7 custom QML plasmoids, and Órbita Libre 4.5 icons (3,036 SVGs)."
           />
         </div>
         <div class="lg:col-span-5 flex flex-wrap lg:justify-end gap-2">

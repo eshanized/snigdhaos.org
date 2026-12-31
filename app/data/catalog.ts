@@ -288,7 +288,7 @@ export const APPS_CATALOG: AppCatalogEntry[] = [
     screenshot: {
       src: '/screenshots/eclipse/atlas.webp',
       alt: 'Atlas Kernel and Boot Management Center running on Snigdha OS Eclipse',
-      caption: 'Captured in the Eclipse 2026.12.30 live ISO session (read-only mode active).',
+      caption: 'Captured in the Eclipse 2026.12.31 live ISO session (read-only mode active).',
     },
   },
   {
@@ -332,7 +332,7 @@ export const APPS_CATALOG: AppCatalogEntry[] = [
     screenshot: {
       src: '/screenshots/eclipse/setup-assistant.webp',
       alt: 'Snigdha OS Setup Assistant 11-step onboarding wizard',
-      caption: 'Captured in the Eclipse 2026.12.30 live ISO session (Live ISO Safe Mode active).',
+      caption: 'Captured in the Eclipse 2026.12.31 live ISO session (Live ISO Safe Mode active).',
     },
   },
   {
@@ -371,12 +371,12 @@ export const APPS_CATALOG: AppCatalogEntry[] = [
     highlights: [
       'Checks updates against an isolated temporary pacman database to prevent partial upgrades',
       'Surfaces manual intervention advisories directly from Arch Linux news notices',
-      'Tracks package count (967 packages in the captured live ISO), download size, and disk delta',
+      'Tracks package count (945 packages in the captured live ISO), download size, and disk delta',
     ],
     screenshot: {
       src: '/screenshots/eclipse/updater.webp',
       alt: 'Snigdha OS Updater dashboard showing Arch Linux rolling-release safety checks',
-      caption: 'Captured in the Eclipse 2026.12.30 live ISO session (offline/no configured mirror servers).',
+      caption: 'Captured in the Eclipse 2026.12.31 live ISO session (offline/no configured mirror servers).',
     },
   },
   {
@@ -442,7 +442,7 @@ export const APPS_CATALOG: AppCatalogEntry[] = [
     screenshot: {
       src: '/screenshots/eclipse/hardware-tool.webp',
       alt: 'Snigdha OS Hardware Tool dashboard inspecting Virtio GPU and graphics APIs',
-      caption: 'Captured in the Eclipse 2026.12.30 QEMU/KVM live session.',
+      caption: 'Captured in the Eclipse 2026.12.31 QEMU/KVM live session.',
     },
   },
   {
@@ -603,12 +603,60 @@ export const ECLIPSE_GALLERY: GalleryItem[] = [
     caption: 'Quick Dark/Light switching, Welcome App, Screenshot, Settings, Terminal, and session controls.',
   },
   {
+    id: 'krunner',
+    title: 'KRunner Quick Launch',
+    category: 'Desktop',
+    src: '/screenshots/eclipse/krunner.webp',
+    alt: 'KRunner search bar centered over the Snigdha OS Eclipse Dark Obsidian desktop',
+    caption: 'Centered KRunner overlay styled to match the Snigdha OS Dark Obsidian glass palette.',
+  },
+  {
+    id: 'appearance-sync',
+    title: 'Appearance & Theme Sync',
+    category: 'Desktop',
+    src: '/screenshots/eclipse/appearance-sync.webp',
+    alt: 'SnigdhaOS Welcome Appearance & Theme Sync window switching between Dark and Light modes',
+    caption: 'One-click Dark/Light switching across Plasma 6, Órbita Libre icons, GTK 3/4, Konsole, Kate, btop, micro, and VS Code, plus accent colors and schedule.',
+  },
+  {
     id: 'grub-menu',
     title: 'UEFI GRUB Boot Menu',
     category: 'Boot & System',
     src: '/screenshots/eclipse/grub-menu.webp',
     alt: 'Snigdha OS Eclipse UEFI GRUB bootloader menu',
     caption: 'Branded GRUB menu with standard, Safe Graphics (nomodeset), Speakup, Memtest86+, and UEFI firmware entries.',
+  },
+  {
+    id: 'plymouth-splash',
+    title: 'Plymouth Boot Splash',
+    category: 'Boot & System',
+    src: '/screenshots/eclipse/plymouth-splash.webp',
+    alt: 'Snigdha OS Eclipse Plymouth graphical boot splash screen',
+    caption: 'Branded Plymouth boot splash showing the SnigdhaOS mark and live service progress.',
+  },
+  {
+    id: 'calamares-welcome',
+    title: 'Calamares Installer Welcome',
+    category: 'Boot & System',
+    src: '/screenshots/eclipse/calamares-welcome.webp',
+    alt: 'Snigdha OS Eclipse Calamares installer welcome step',
+    caption: 'Branded 8-step Calamares installer welcome screen in the Eclipse 2026.12.31 live session.',
+  },
+  {
+    id: 'calamares-partitions',
+    title: 'Calamares Partitioning',
+    category: 'Boot & System',
+    src: '/screenshots/eclipse/calamares-partitions.webp',
+    alt: 'Snigdha OS Eclipse Calamares storage partitioning options',
+    caption: 'EFI disk selection offering Erase disk and Manual partitioning.',
+  },
+  {
+    id: 'calamares-summary',
+    title: 'Calamares Install Summary',
+    category: 'Boot & System',
+    src: '/screenshots/eclipse/calamares-summary.webp',
+    alt: 'Snigdha OS Eclipse Calamares summary showing GPT, 1 GiB FAT32 EFI, and 29 GiB Btrfs root',
+    caption: 'Pre-install summary reviewing locale, keyboard, GPT layout (1 GiB FAT32 /efi and Btrfs system partition).',
   },
   {
     id: 'kdecoration',
@@ -647,8 +695,8 @@ export const ECLIPSE_GALLERY: GalleryItem[] = [
     title: 'Live System Specs (fastfetch)',
     category: 'Terminal',
     src: '/screenshots/eclipse/fastfetch.webp',
-    alt: 'Konsole running fastfetch inside Snigdha OS Eclipse x86_64',
-    caption: 'Verified specs from the booted VM: Linux 7.3.11-arch1-2, 967 packages, KDE Plasma 6.8.4, KWin Wayland, 2.63 GiB archiso.',
+    alt: 'Konsole running zsh, Starship prompt, and fastfetch inside Snigdha OS Eclipse x86_64',
+    caption: 'Verified specs from the booted 2026.12.31 VM: Linux 7.3.11-arch1-2, 945 packages, zsh 5.9.3, KDE Plasma 6.8.4, KWin Wayland, 2.72 GiB archiso.',
   },
   {
     id: 'btop',
@@ -665,6 +713,14 @@ export const ECLIPSE_GALLERY: GalleryItem[] = [
     src: '/screenshots/eclipse/kate.webp',
     alt: 'Kate editor showing /usr/lib/snigdhaos/release identity metadata',
     caption: 'Kate developer configuration displaying canonical distribution identity metadata.',
+  },
+  {
+    id: 'neovim-os-release',
+    title: 'Neovim (/etc/os-release)',
+    category: 'Terminal',
+    src: '/screenshots/eclipse/neovim-os-release.webp',
+    alt: 'Konsole running Neovim displaying /etc/os-release with IMAGE_VERSION=2026.12.31',
+    caption: 'Neovim displaying canonical /etc/os-release metadata for IMAGE_VERSION=2026.12.31.',
   },
 ]
 
@@ -965,7 +1021,7 @@ export const BOOT_TARGETS: BootTarget[] = [
     accent: '#72dad0',
     image: '/screenshots/eclipse/desktop-dark.webp',
     imageAlt: 'Snigdha OS Eclipse Dark Obsidian KDE Plasma 6.8.4 Wayland desktop capture',
-    metaLine: 'Linux 7.3.11-arch1-2 · x86_64 · 967 pacman pkgs · single-SquashFS Archiso',
+    metaLine: 'Linux 7.3.11-arch1-2 · x86_64 · 945 pacman pkgs · single-SquashFS Archiso',
     ctaLabel: 'Inspect Eclipse',
     ctaTo: '/editions/eclipse',
     sourceUrl: 'https://gitlab.com/SnigdhaOS/distributions/eclipse/iso',
@@ -1024,10 +1080,10 @@ export const PROOF_LEDGER: ProofLedgerRow[] = [
   {
     id: 'eclipse',
     target: 'Eclipse Desktop',
-    version: '2026.12.30 capture',
+    version: '2026.12.31 capture',
     status: 'in-development',
     statusLabel: 'Dev / gated',
-    evidence: '40 live VM captures (1280×800): Linux 7.3.11-arch1-2, Plasma 6.8.4, 967 packages. Calamares README marks UQ-03 signed 2026-12-30.',
+    evidence: 'Live VM captures (1280×800): Linux 7.3.11-arch1-2, Plasma 6.8.4, 945 packages, 2.72 GiB archiso (IMAGE_VERSION=2026.12.31).',
     blocker: 'Keyring publication in [snigdhaos-core] pending; live ISO capture still shows UQ-01/03/04 experimental warning.',
     sourceUrl: 'https://gitlab.com/SnigdhaOS/distributions/eclipse/iso',
     sourceLabel: 'eclipse/iso',
