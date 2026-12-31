@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- SPDX-FileCopyrightText: 2026 Snigdha OS Contributors -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Snigdha Power">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Snigdha OS Power">
   <defs>
     <linearGradient id="snigdhaPlate" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#7AA9F7"/>

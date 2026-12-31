@@ -722,24 +722,237 @@ export const APPS_CATALOG: AppCatalogEntry[] = [
   {
     slug: 'adaptive-power',
     icon: '/icons/apps/adaptive-power.svg',
-    name: 'Snigdha Power',
+    name: 'Snigdha OS Power',
     category: 'System',
     summary:
-      'Adaptive power profile manager (adaptive-power) explaining every automatic profile decision across Battery Health, Hardware, and Automation.',
-    stack: ['Arch Linux'],
+      'Hardware-aware adaptive power management for Snigdha OS and Arch Linux. Watches power source, battery condition, thermals, and workload to pick and explain every configuration across a native Qt 6 Widgets interface, system tray, and CLI.',
+    stack: ['C++20', 'Qt 6 Widgets', 'KF6 StatusNotifierItem', 'D-Bus', 'Polkit', 'systemd'],
     status: 'in-development',
+    version: '0.1.0',
+    license: 'GPL-3.0-or-later',
+    releaseNote: 'Source v0.1.0 on master (not yet tagged as a GitLab Release)',
     repoPath: 'SnigdhaOS/apps/system-tools/adaptive-power',
     repoUrl: 'https://gitlab.com/SnigdhaOS/apps/system-tools/adaptive-power',
     highlights: [
-      'Explains the active constraint behind every automatic profile decision (e.g., adaptive baseline: balanced)',
-      'Tracks Power Profiles, Battery Health, Hardware, Automation, Applications, and History & Diagnostics',
-      'Monitors active performance requests from running applications',
+      'Pure C++20 deterministic policy engine with zero Qt, sysfs, or D-Bus dependencies — every automatic decision explains its deciding tier and active constraints',
+      'Discovers real CPU scaling driver, per-policy EPP, ACPI platform-profile choices, GPUs, batteries, and thermal sensors — unsupported controls are never faked',
+      'Redesigned top-bar pill-tabbed Bento interface (Overview, Battery & Hardware, Rules & Apps, Diagnostics) with the Snigdha OS brandmark and live QPalette light/dark theming',
+      'Temporary, expiring application performance leases over D-Bus (snigdha-powerctl run --qos boost|normal|background) with battery, thermal, and per-UID quotas',
+      'Coexists safely with power-profiles-daemon (Compatibility mode) and TLP, TuneD, or auto-cpufreq (read-only Observer mode) without silently stopping other services',
+      'Reversible, crash-safe sysfs writes behind a strict path allowlist, server-side PolicyKit authorization, and hardened systemd sandboxing',
+    ],
+    overview: [
+      'Snigdha OS Power (snigdhaos-adaptive-power) is the hardware-aware adaptive power management platform for Snigdha OS and compatible Arch Linux systems. Rather than asking you to pick a static profile and remember to switch it when unplugging or compiling, it monitors power source transitions (debounced), battery condition, thermal pressure, and /proc workload sampling, applies the right configuration automatically, and explains exactly why.',
+      'The Power Center UI (snigdha-power-center) uses a unified top-bar pill-tabbed Bento layout spanning four consolidated views: Overview, Battery & Hardware, Rules & Apps, and Diagnostics. The header displays the official Snigdha OS brandmark alongside a live status pill, while the entire application derives colors and icons dynamically from your active system QPalette and icon theme with live light/dark switching and zero hardcoded color hacks.',
+      'Three executables share one pure C++20 domain engine: the root daemon (snigdha-powerd) running under a hardened systemd sandbox, the unprivileged Qt 6 Widgets desktop client with a KStatusNotifierItem system tray, and the scriptable CLI (snigdha-powerctl). Missing hardware measurements stay explicitly unavailable instead of being fabricated as 0% or 0 W, and zero telemetry or network requests are ever made.',
+    ],
+    safetyGuarantees: [
+      {
+        title: 'Strict sysfs allowlist',
+        description:
+          'SysfsSettingBackend refuses relative paths, traversal segments, and neighbouring attributes. Only discovered cpufreq/policy<N>/energy_performance_preference, platform-profile/platform-profile-<N>/profile, and /sys/firmware/acpi/platform_profile paths may be written.',
+      },
+      {
+        title: 'Server-side PolicyKit enforcement',
+        description:
+          'The daemon checks org.freedesktop.PolicyKit1.Authority.CheckAuthorization for every privileged mutation and fails closed on denied, unavailable, or invalid results. System policy changes require administrator authorization (auth_admin_keep).',
+      },
+      {
+        title: 'Verified D-Bus caller identity',
+        description:
+          'Lease ownership comes strictly from bus connection credentials (serviceUid + unique bus name), never client-supplied strings. Invalid lookups are rejected rather than falling back to root, lease IDs are 128-bit random values, and NameOwnerChanged releases vanished clients’ leases.',
+      },
+      {
+        title: 'Reversible, crash-safe ownership tracking',
+        description:
+          'Every native write records the original value and last-applied value in StateStore (pending-claim → apply → verified read-back). Rollback restores the original only if the current sysfs value still matches what Snigdha wrote — administrator edits are never overwritten.',
+      },
+      {
+        title: 'Hardened systemd sandbox',
+        description:
+          'snigdha-powerd runs with ProtectSystem=strict, ProtectHome=yes, PrivateTmp=yes, NoNewPrivileges=yes, MemoryDenyWriteExecute=yes, restricted capabilities, and SystemCallArchitectures=native. ProtectKernelTunables=yes is intentionally omitted and documented because /sys must remain writable for the allowlisted controls.',
+      },
+      {
+        title: 'No shell invocation & zero telemetry',
+        description:
+          'snigdha-powerctl run executes commands directly via execvp without invoking a shell, preserves exit status, and releases the lease on exit. The platform makes no network connections and collects no telemetry.',
+      },
+    ],
+    workflows: [
+      {
+        title: 'Overview (Bento Control Center)',
+        description:
+          'Unifies Adaptive/Manual mode switching, a 5-tile interactive profile selector (Efficiency, Balanced, Performance, Sustained, Custom), Battery and Thermal telemetry tiles, a structured “Why this configuration” trace with deciding-tier and constraint chips, and inline lease revocation.',
+      },
+      {
+        title: 'Battery & Hardware',
+        description:
+          'Shows charge level, estimated health (explicitly marked as full-charge ÷ design capacity), cycle count, remaining time, discharge rate, and battery temperature — collapsing cleanly on AC desktops. Lists only real exposed processor topology, per-policy EPP values, scaling governor availability, firmware platform-profile choices, and DRM graphics devices.',
+      },
+      {
+        title: 'Rules & Apps',
+        description:
+          'Pairs grouped toggle-switch rows for administrator-controlled automation rules (application performance leases and automatic AC workload escalation) with the complete list of active temporary performance requests and one-click revocation.',
+      },
+      {
+        title: 'Diagnostics & History',
+        description:
+          'Reports active backend ownership mode (Native, Compatibility, or read-only Observer) alongside competing power managers (power-profiles-daemon, TLP, TuneD, auto-cpufreq). Features a filterable decision timeline (All, Power, Leases, System) with event-kind indicators and Copy log export.',
+      },
+      {
+        title: 'Offline Recovery State',
+        description:
+          'When snigdha-powerd is unreachable on the system bus, Overview replaces hollow dash cards with a focused status card displaying the exact reason, a one-click copyable systemctl start command, and a Retry connection button.',
+      },
+      {
+        title: 'System Tray & CLI Lease Wrapper',
+        description:
+          'KStatusNotifierItem provides quick profile/mode switching and battery tooltips while pausing periodic 6-call polling when hidden. snigdha-powerctl run wraps builds or renders in an expiring lease with optional systemd-run --user cgroup v2 CPU/IO weighting (--qos boost|normal|background).',
+      },
+    ],
+    architecture: [
+      {
+        layer: 'Domain Engine',
+        component: 'adaptive-power-core (Pure C++20)',
+        detail:
+          'Typed domain model, battery maths, pure deterministic policy engine, hysteresis (debounce, latches, minimum residence), lease lifecycle, and reversible StateStore — with zero Qt, sysfs, or D-Bus dependencies.',
+      },
+      {
+        layer: 'Hardware & Backends',
+        component: 'hardware · backends · workload · monitoring',
+        detail:
+          'Read-only discovery over an injected FileSystem interface, allowlisted SysfsSettingBackend, composite EPP and platform-profile controllers (plus delegated PPD holds), /proc CPU/PSI workload sampling, and a steady-clock tick loop.',
+      },
+      {
+        layer: 'Daemon & IPC',
+        component: 'snigdha-powerd + adaptive-power-dbus',
+        detail:
+          'Root daemon running the 5-second tick loop under systemd, serving the typed org.snigdhaos.AdaptivePower1 system D-Bus interface with PolicyKit enforcement and change-only signal emission.',
+      },
+      {
+        layer: 'Desktop UI & CLI',
+        component: 'snigdha-power-center + snigdha-powerctl',
+        detail:
+          'Unprivileged Qt 6 Widgets application with custom Card, Chip, ToggleSwitch, ActionRow, StatusPill, ChargeBar, and FlowLayout widgets, KStatusNotifierItem tray, embedded Snigdha OS brandmark SVG, and scriptable CLI.',
+      },
     ],
     screenshot: {
       src: '/screenshots/eclipse/adaptive-power.webp',
-      alt: 'Snigdha Power adaptive profile overview',
-      caption: 'Captured in the Eclipse 2026.12.30 live ISO session.',
+      alt: 'Snigdha OS Power Overview showing the Snigdha OS brandmark, top-bar pill tabs, interactive profile selector, battery and thermal Bento tiles, decision chips, and active leases',
+      caption: 'Native 1280×800 capture of Snigdha OS Power in dark theme displaying the official Snigdha OS brandmark, consolidated 4-tab header bar, live Battery/Thermal telemetry, decision trace chips, and active performance requests.',
     },
+    gallery: [
+      {
+        src: '/screenshots/apps/adaptive-power/overview-dark.webp',
+        alt: 'Snigdha OS Power Overview tab in dark theme',
+        caption: 'Overview (Dark) — Hero Adaptive/Manual switcher, 5-tile profile grid, Battery and Thermal Bento tiles, deciding-tier and constraint chips, and inline Revoke actions.',
+      },
+      {
+        src: '/screenshots/apps/adaptive-power/overview-light.webp',
+        alt: 'Snigdha OS Power Overview tab in light theme',
+        caption: 'Overview (Light) — Live QPalette theme adaptation rendering elevated white surfaces on a soft neutral canvas with full contrast verification.',
+      },
+      {
+        src: '/screenshots/apps/adaptive-power/battery-hardware-dark.webp',
+        alt: 'Snigdha OS Power Battery and Hardware tab in dark theme',
+        caption: 'Battery & Hardware (Dark) — Charge bar, estimated health, cycle count, discharge rate, battery temperature, and discovered CPU/EPP/platform-profile capabilities.',
+      },
+      {
+        src: '/screenshots/apps/adaptive-power/battery-hardware-light.webp',
+        alt: 'Snigdha OS Power Battery and Hardware tab in light theme',
+        caption: 'Battery & Hardware (Light) — Consolidated ActionRow capability breakdown displaying only interfaces actually exposed by the hardware and kernel.',
+      },
+      {
+        src: '/screenshots/apps/adaptive-power/rules-apps-dark.webp',
+        alt: 'Snigdha OS Power Rules and Apps tab in dark theme',
+        caption: 'Rules & Apps (Dark) — Custom pill toggle switches for policy rules paired directly with active temporary performance leases.',
+      },
+      {
+        src: '/screenshots/apps/adaptive-power/rules-apps-light.webp',
+        alt: 'Snigdha OS Power Rules and Apps tab in light theme',
+        caption: 'Rules & Apps (Light) — Profile-tinted lease chips, remaining durations, and instant revocation controls without sparse empty pages.',
+      },
+      {
+        src: '/screenshots/apps/adaptive-power/diagnostics-dark.webp',
+        alt: 'Snigdha OS Power Diagnostics tab in dark theme',
+        caption: 'Diagnostics (Dark) — Backend ownership pill, competing manager rows (power-profiles-daemon, TLP, TuneD, auto-cpufreq), filterable history timeline, and Copy log.',
+      },
+      {
+        src: '/screenshots/apps/adaptive-power/diagnostics-light.webp',
+        alt: 'Snigdha OS Power Diagnostics tab in light theme',
+        caption: 'Diagnostics (Light) — Event-kind indicators, monospace timestamps, and category filters (All, Power, Leases, System).',
+      },
+      {
+        src: '/screenshots/apps/adaptive-power/offline-dark.webp',
+        alt: 'Snigdha OS Power offline recovery state in dark theme',
+        caption: 'Offline Recovery (Dark) — Focused daemon-unavailable state with copyable systemctl start command and Retry connection action.',
+      },
+      {
+        src: '/screenshots/apps/adaptive-power/offline-light.webp',
+        alt: 'Snigdha OS Power offline recovery state in light theme',
+        caption: 'Offline Recovery (Light) — Replaces hollow dash cards with a clear, actionable recovery prompt when snigdha-powerd is stopped.',
+      },
+    ],
+    integrationNotes: [
+      {
+        label: 'System D-Bus API',
+        value: 'org.snigdhaos.AdaptivePower1',
+        description:
+          'Typed system-bus service hosted by snigdha-powerd. Mutations are limited to SetMode, SetManualProfile, UpdateUserPolicy, RequestPerformanceLease, and ReleasePerformanceLease — no arbitrary paths or shell strings.',
+      },
+      {
+        label: 'PolicyKit actions',
+        value: 'org.snigdhaos.adaptive-power.*',
+        description:
+          'Separates machine-wide mode/profile changes (set-mode, set-profile; active local session) from administrator-only policy updates (update-policy; auth_admin_keep).',
+      },
+      {
+        label: 'Layered config (schema v2)',
+        value: '/etc/snigdhaos/adaptive-power.conf',
+        description:
+          'Loads vendor defaults (/usr/share/snigdhaos/adaptive-power/adaptive-power.conf), admin overrides (/etc/snigdhaos/adaptive-power.conf), and persisted daemon policy (/var/lib/snigdhaos/adaptive-power/user-policy.conf).',
+      },
+      {
+        label: 'CLI & desktop flags',
+        value: '--tab <0..3|name> · --page <0..6> · --tray',
+        description:
+          'Opens directly to overview, battery/hardware, rules/apps, or diagnostics tabs while preserving legacy --page 0..6 aliases and graceful --tray fallback when no StatusNotifier host exists.',
+      },
+      {
+        label: 'Power manager coexistence',
+        value: 'Native · Compatibility · Observer',
+        description:
+          'Delegates via holds when power-profiles-daemon is active (Compatibility mode) or monitors read-only when TLP, TuneD, or auto-cpufreq owns hardware controls (Observer mode).',
+      },
+      {
+        label: 'Packaging & runtime',
+        value: 'packaging/PKGBUILD',
+        description:
+          'Requires CMake >= 3.21, Ninja, C++20 (GCC 13+ / Clang 16+), Qt 6 (Core, Gui, Widgets, DBus, Test), KF6 StatusNotifierItem, and Polkit.',
+      },
+    ],
+    buildCommands: [
+      {
+        label: 'Configure and build (dev preset with UI and tests)',
+        command: 'cmake --preset dev && cmake --build --preset dev -j $(nproc)',
+      },
+      {
+        label: 'Run all 16 unit, simulation, D-Bus, and UI smoke suites',
+        command: 'QT_QPA_PLATFORM=offscreen ctest --preset dev --output-on-failure',
+      },
+      {
+        label: 'Run a command inside a temporary performance lease',
+        command: 'snigdha-powerctl run --profile performance --qos boost -- cmake --build build',
+      },
+      {
+        label: 'Dump offscreen UI screenshots from unit_ui_smoke',
+        command: 'QT_QPA_PLATFORM=offscreen SNIGDHA_AP_UI_DUMP=/tmp/uishots ./build/dev/tests/unit_ui_smoke',
+      },
+      {
+        label: 'Build Arch Linux package',
+        command: 'cd packaging && makepkg -si',
+      },
+    ],
   },
 ]
 
