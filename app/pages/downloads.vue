@@ -105,6 +105,21 @@ onBeforeUnmount(() => {
         </article>
       </section>
 
+      <!-- Live session login & credentials note -->
+      <section class="mt-8 rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-3xl">
+          <p class="font-mono text-xs text-[var(--ink-brand)]">Eclipse v2026.12.31 · Live session login</p>
+          <h2 class="text-base sm:text-lg font-medium text-[var(--ink-primary)]">No password is set for the live user</h2>
+          <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+            The live ISO automatically logs into KDE Plasma 6 Wayland as <code class="font-mono text-[var(--ink-primary)]">live</code> (<code class="font-mono text-[var(--ink-primary)]">/bin/zsh</code>). The account is locked for TTY/SSH password login, while <code class="font-mono text-[var(--ink-primary)]">sudo</code> and 1-click Calamares launch are passwordless.
+          </p>
+        </div>
+        <div class="rounded-[12px] bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-4 py-3 font-mono text-xs text-[var(--ink-primary)] shrink-0">
+          <span class="text-[var(--ink-muted)]"># Set a live password if needed</span><br>
+          <code>sudo passwd live</code>
+        </div>
+      </section>
+
       <!-- Complete audited proof ledger -->
       <section class="mt-10 border border-[var(--border-subtle)] rounded-[24px] overflow-hidden bg-[var(--bg-surface)]">
         <div class="hidden lg:grid lg:grid-cols-12 gap-4 px-5 py-3 border-b border-[var(--border-strong)] bg-[var(--bg-elevated)] font-mono text-[11.5px] text-[var(--ink-muted)]">
@@ -245,15 +260,17 @@ sha256sum -c SHA256SUMS
 
       <!-- Verification instructions -->
       <section class="mt-14 pt-10 border-t border-[var(--border-subtle)] max-w-3xl space-y-4">
-        <h2 class="font-display text-2xl sm:text-3xl text-[var(--ink-primary)]">Verify future signed OS releases</h2>
+        <h2 class="font-display text-2xl sm:text-3xl text-[var(--ink-primary)]">Verify signed OS releases</h2>
         <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
-          Once official OS images ship with detached OpenPGP signatures and published keyring packages from <a href="https://gitlab.com/SnigdhaOS/system/keyring" target="_blank" rel="noopener noreferrer" class="text-[var(--ink-brand)] underline underline-offset-4">SnigdhaOS/system/keyring</a>:
+          Snigdha OS Eclipse <code class="font-mono text-[var(--ink-primary)]">v2026.12.31</code> ships with <code class="font-mono text-[var(--ink-primary)]">SHA256SUMS</code>, an <code class="font-mono text-[var(--ink-primary)]">SPDX-2.3</code> SBOM, provenance JSON, and detached OpenPGP <code class="font-mono text-[var(--ink-primary)]">.sig</code> signatures from key <code class="font-mono text-[var(--ink-primary)]">BA39D63A09B636C3A0F389EC7B3677223C9A37AB</code> (<a href="https://gitlab.com/SnigdhaOS/system/keyring" target="_blank" rel="noopener noreferrer" class="text-[var(--ink-brand)] underline underline-offset-4">SnigdhaOS/system/keyring</a>):
         </p>
         <pre class="rounded-[16px] bg-[var(--bg-elevated)] border border-[var(--border-subtle)] p-4 font-mono text-xs sm:text-[13px] overflow-x-auto leading-relaxed text-[var(--ink-primary)]"><code># 1. Verify SHA-256 checksum against the official manifest
-sha256sum -c &lt;release-image&gt;.sha256
+sha256sum -c SHA256SUMS
+# Expected: 1a4feb3649afbbf49e7a6a1d41b71a30f48f69e56db7b17f1863725ed1549623
 
-# 2. Verify detached OpenPGP signature
-gpg --verify &lt;release-image&gt;.sig &lt;release-image&gt;</code></pre>
+# 2. Verify detached OpenPGP signatures
+gpg --verify SHA256SUMS.sig SHA256SUMS
+gpg --verify snigdhaos-eclipse-2026.12.31-x86_64.iso.sig snigdhaos-eclipse-2026.12.31-x86_64.iso</code></pre>
       </section>
     </div>
   </div>

@@ -19,7 +19,7 @@ Accurate release communication matters more than publishing download buttons pre
 
 The canonical Archiso builder in [`SnigdhaOS/distributions/eclipse/iso`](https://gitlab.com/SnigdhaOS/distributions/eclipse/iso) builds a single-SquashFS live medium (`/snigdha/x86_64/airootfs.sfs`) running KDE Plasma 6 Wayland with Calamares 3.4.3 and Dracut on installed targets.
 
-No official stable Eclipse ISO has been published yet. Release-tag builds (`BUILD_MODE=release`) **fail closed** until `snigdhaos-keyring` is signed and published in `[snigdhaos-core]` following the maintainer key ceremony.
+**`v2026.12.31`** (x86_64, `2.72 GiB`, `945` packages) is now published on [GitLab Releases](https://gitlab.com/SnigdhaOS/distributions/eclipse/iso/-/releases/v2026.12.31), built in `--mode release` with `snigdhaos-keyring 20261230-1` in `[snigdhaos-core]`, and signed with detached OpenPGP `.sig` files (`BA39D63A09B636C3A0F389EC7B3677223C9A37AB`). Live QEMU/KVM checks verified GRUB, the graphical Plymouth boot splash, Plasma 6.8.4 Dark, 10pt Konsole with Starship (`zsh` & `bash`), and 1-click Calamares through `Summary`. The live session autologins as `live` with **no password set** (`sudo passwd live` to set one) and passwordless `sudo`. Full Calamares disk install → reboot and bare-metal GPU tests remain pending.
 
 ## Snigdha OS Decentralize
 

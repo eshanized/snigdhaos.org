@@ -1,6 +1,6 @@
 {
-  "question": "Is there a stable Snigdha OS Eclipse ISO available to download right now?",
-  "answer": "No. Release-tag builds in SnigdhaOS/distributions/eclipse/iso intentionally fail closed until snigdhaos-keyring is signed and published in [snigdhaos-core]. Official links will be listed on /downloads only once released.",
+  "question": "Is there a Snigdha OS Eclipse ISO available to download right now, and what is the live password?",
+  "answer": "Yes. Snigdha OS Eclipse v2026.12.31 (x86_64, 2.72 GiB) is published and signed on /downloads with SHA256SUMS, SPDX-2.3 SBOM, provenance JSON, and detached OpenPGP .sig files (key BA39D63A09B636C3A0F389EC7B3677223C9A37AB). The live session autologins as user live with no password set (locked for TTY/SSH login) and passwordless sudo and Calamares; run sudo passwd live in Konsole if you need a password.",
   "category": "Releases",
   "order": 1
 }
