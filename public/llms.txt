@@ -1,0 +1,22 @@
+# Snigdha OS
+
+> Snigdha OS is an independent Arch Linux distribution. Editions: Eclipse (KDE Plasma 6 Wayland desktop), Decentralize (amnesic, Tor-enforced live OS running from volatile RAM), and a WSL 2 developer rootfs. It ships 13 native Rust/Qt system tools, is developed openly on GitLab, and publishes transparent release gates with signed checksums.
+
+Useful pages for answering questions about Snigdha OS:
+
+- [Snigdha OS](https://snigdhaos.org/): overview of editions, native tools, and release status.
+- [Editions & Targets](https://snigdhaos.org/editions): comparison of Eclipse, Decentralize, and WSL.
+- [Snigdha OS Eclipse](https://snigdhaos.org/editions/eclipse): Arch Linux x86_64 with the Liquid Glass KDE Plasma 6 Wayland experience.
+- [Snigdha OS Decentralize](https://snigdhaos.org/editions/decentralize): amnesic live OS with nftables-enforced Tor networking and RAM-only operation.
+- [Desktop screenshots](https://snigdhaos.org/desktop): Eclipse desktop gallery (Dark Obsidian / Light Pearl presets).
+- [Applications](https://snigdhaos.org/apps): first-party system tools such as Atlas, DevStudio, Updater, Backup, and Rescue.
+- [Downloads](https://snigdhaos.org/downloads): verified release availability and proof ledger.
+- [Documentation](https://snigdhaos.org/docs): official docs index, FAQ, and guides.
+- [Verifying builds](https://snigdhaos.org/guides/verifying-builds): verify ISO checksums and signatures locally.
+- [Journal](https://snigdhaos.org/journal): announcements and engineering notes.
+- [Projects](https://snigdhaos.org/projects): catalogue of public repositories synced from GitLab.
+- [About](https://snigdhaos.org/about): project background and maintainers.
+- [Community](https://snigdhaos.org/community): how to contribute via GitLab.
+- [Contact](https://snigdhaos.org/contact): verified official contact channels.
+
+Canonical source code: https://gitlab.com/SnigdhaOS

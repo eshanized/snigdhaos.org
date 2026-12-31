@@ -20,6 +20,28 @@ const { data: guides } = await useAsyncData('guides-list', () =>
 const { data: faqs } = await useAsyncData('faq-list', () =>
   queryCollection('faq').order('order', 'ASC').all(),
 )
+
+if (faqs.value && faqs.value.length > 0) {
+  useHead({
+    script: [
+      {
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqs.value.map(faq => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        }),
+      },
+    ],
+  })
+}
 </script>
 
 <template>
@@ -86,11 +108,19 @@ const { data: faqs } = await useAsyncData('faq-list', () =>
               <span class="font-medium text-[var(--ink-brand)]">{{ guide.section }}</span>
               <span class="font-mono">Updated {{ guide.updatedAt }}</span>
             </div>
-            <h3 class="font-display text-3xl text-[var(--ink-primary)] mb-2">{{ guide.title }}</h3>
+            <h3 class="font-display text-3xl text-[var(--ink-primary)] mb-2">
+              <NuxtLink :to="guide.path" class="hover:text-[var(--ink-brand)] transition-colors">
+                {{ guide.title }}
+              </NuxtLink>
+            </h3>
             <p class="text-sm text-[var(--ink-secondary)] mb-6">{{ guide.description }}</p>
-            <div class="snigdha-prose">
-              <ContentRenderer :value="guide" />
-            </div>
+            <NuxtLink
+              :to="guide.path"
+              class="inline-flex items-center gap-1.5 text-sm text-[var(--ink-brand)] hover:underline underline-offset-4"
+            >
+              <span>Read the guide</span>
+              <ArrowUpRight class="w-3.5 h-3.5" aria-hidden="true" />
+            </NuxtLink>
           </article>
         </div>
       </section>

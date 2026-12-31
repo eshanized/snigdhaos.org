@@ -4,7 +4,9 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-vue-next'
 import { ECLIPSE_GALLERY, PLASMA_ECOSYSTEM, type GalleryItem } from '~/data/catalog'
 
 useSiteSeo({
-  title: 'Desktop Experience',
+  title: 'Eclipse Desktop Screenshots',
+  image: '/og/eclipse.jpg',
+  imageAlt: 'Snigdha OS Eclipse KDE Plasma 6 desktop screenshots',
   description:
     'Explore real screenshots of the Snigdha OS Eclipse KDE Plasma 6.8.4 desktop: Dark Obsidian and Light Pearl presets, custom launcher, Control Center, KRunner, Calamares installer, GRUB, Plymouth, Dolphin, and system tools.',
   path: '/desktop',

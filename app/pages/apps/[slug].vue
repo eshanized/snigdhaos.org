@@ -18,6 +18,14 @@ useSiteSeo({
   title: `${app.value.name} — Applications`,
   description: app.value.summary,
   path: `/apps/${app.value.slug}`,
+  ...(app.value.screenshot
+    ? {
+        image: app.value.screenshot.src,
+        imageAlt: app.value.screenshot.alt,
+        imageWidth: 1280,
+        imageHeight: 800,
+      }
+    : {}),
   breadcrumbs: [
     { name: 'Home', path: '/' },
     { name: 'Applications', path: '/apps' },
@@ -36,8 +44,14 @@ useHead({
         applicationCategory: 'SystemApplication',
         operatingSystem: 'Linux (Arch Linux)',
         description: app.value.summary,
+        inLanguage: 'en',
         url: `https://snigdhaos.org/apps/${app.value.slug}`,
         codeRepository: app.value.repoUrl,
+        author: { '@id': 'https://snigdhaos.org/#organization' },
+        publisher: { '@id': 'https://snigdhaos.org/#organization' },
+        ...(app.value.screenshot
+          ? { image: `https://snigdhaos.org${app.value.screenshot.src}` }
+          : {}),
       }),
     },
   ],

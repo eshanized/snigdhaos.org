@@ -71,6 +71,16 @@ export default defineNuxtConfig({
         userAgent: ['*'],
         allow: ['/'],
       },
+      {
+        // AI search/answer engines: welcome, so Snigdha OS can be cited.
+        userAgent: ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Google-Extended', 'PerplexityBot', 'Applebot-Extended'],
+        allow: ['/'],
+      },
+      {
+        // Common Crawl derivatives feed model training corpora; opt out.
+        userAgent: ['CCBot'],
+        disallow: ['/'],
+      },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,
   },
@@ -91,6 +101,7 @@ export default defineNuxtConfig({
         { property: 'og:type', content: 'website' },
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'format-detection', content: 'telephone=no' },
+        { name: 'referrer', content: 'strict-origin-when-cross-origin' },
         { name: 'robots', content: 'index, follow, max-image-preview:large' },
       ],
       link: [
@@ -124,6 +135,7 @@ export default defineNuxtConfig({
         '/docs',
         '/community',
         '/journal',
+        '/guides/verifying-builds',
         '/about',
         '/contact',
         '/sitemap.xml',

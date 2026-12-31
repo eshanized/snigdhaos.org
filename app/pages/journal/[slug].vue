@@ -36,14 +36,25 @@ useHead({
         headline: post.value.title,
         description: post.value.description,
         datePublished: post.value.date,
+        inLanguage: 'en',
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': `https://snigdhaos.org${path.value}`,
+        },
+        image: ['https://snigdhaos.org/og/snigdhaos.jpg'],
         author: {
           '@type': 'Person',
           name: post.value.author,
         },
         publisher: {
           '@type': 'Organization',
+          '@id': 'https://snigdhaos.org/#organization',
           name: 'Snigdha OS',
           url: 'https://snigdhaos.org',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://snigdhaos.org/og/snigdhaos.jpg',
+          },
         },
       }),
     },

@@ -7,6 +7,8 @@ useSiteSeo({
   title: 'Snigdha OS Decentralize',
   description: edition.summary,
   path: '/editions/decentralize',
+  image: '/og/decentralize.jpg',
+  imageAlt: 'Snigdha OS Decentralize live OS — Security Center dashboard',
   breadcrumbs: [
     { name: 'Home', path: '/' },
     { name: 'Editions', path: '/editions' },

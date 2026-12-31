@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-vue-next'
 import { ENGINEERING_PILLARS, OFFICIAL_CONTACTS } from '~/data/catalog'
 
 useSiteSeo({
-  title: 'Discover Snigdha OS',
+  title: 'Why Snigdha OS',
   description:
     'Learn why Snigdha OS exists, how its Arch Linux architecture is organized, how the Plasma 6 desktop and native apps fit together, and what the Snigdha OS Engineering Standards cover.',
   path: '/discover',

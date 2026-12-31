@@ -8,6 +8,14 @@ const props = defineProps<{
 
 const is404 = computed(() => props.error?.statusCode === 404)
 
+useSeoMeta({
+  title: is404.value ? 'Page not found' : 'Something went wrong',
+  description: is404.value
+    ? 'This route does not exist on snigdhaos.org. Check the URL or navigate back to the main site.'
+    : 'An unexpected error occurred while rendering this page on snigdhaos.org.',
+  robots: 'noindex, follow',
+})
+
 function handleClear() {
   clearError({ redirect: '/' })
 }
