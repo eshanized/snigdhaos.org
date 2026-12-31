@@ -1,11 +1,6 @@
 <script setup lang="ts">
 import { ArrowUpRight, Check, Copy, Download } from 'lucide-vue-next'
 import { EDITIONS, PROOF_LEDGER } from '~/data/catalog'
-import {
-  DOWNLOAD_BASELINES,
-  formatDownloadTotal,
-  type DownloadEditionKey,
-} from '~/utils/downloadClicks'
 import { formatShortDate } from '~/utils/gitlab'
 
 useSiteSeo({
@@ -19,12 +14,7 @@ useSiteSeo({
   ],
 })
 
-function isDownloadKey(value: string): value is DownloadEditionKey {
-  return value === 'eclipse' || value === 'decentralize'
-}
-
 const { releases, syncedAt } = useGitLabData()
-const { recordClick, getCount } = useDownloadClicks()
 const downloadableEditions = computed(() => EDITIONS.filter(e => Boolean(e.downloadUrl)))
 const copiedId = ref<string | null>(null)
 let resetTimer: ReturnType<typeof setTimeout> | null = null
@@ -79,28 +69,19 @@ onBeforeUnmount(() => {
               {{ edition.tagline }}
             </p>
           </div>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-3">
-              <a
-                :href="edition.downloadUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-primary"
-                @click="recordClick(edition.slug)"
-              >
-                <Download class="w-4 h-4" />
-                <span>{{ edition.downloadLabel }}</span>
-              </a>
-              <NuxtLink :to="`/editions/${edition.slug}`" class="btn-outline">
-                Details
-              </NuxtLink>
-            </div>
-            <span
-              class="font-mono text-[12px] text-[var(--ink-muted)] tabular-nums"
-              :title="`Historical baseline (${DOWNLOAD_BASELINES[edition.slug].toLocaleString('en-US')}) + ${getCount(edition.slug)} local click(s) stored in this browser — zero external tracking`"
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              :href="edition.downloadUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
             >
-              {{ formatDownloadTotal(edition.slug, getCount(edition.slug)) }}
-            </span>
+              <Download class="w-4 h-4" />
+              <span>{{ edition.downloadLabel }}</span>
+            </a>
+            <NuxtLink :to="`/editions/${edition.slug}`" class="btn-outline">
+              Details
+            </NuxtLink>
           </div>
         </article>
       </section>
@@ -151,18 +132,10 @@ onBeforeUnmount(() => {
                   target="_blank"
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--accent-btn)] text-[var(--accent-btn-ink)] hover:bg-[var(--accent-btn-hover)] text-[11.5px] font-medium transition-colors"
-                  @click="recordClick(row.id)"
                 >
                   <Download class="w-3 h-3" />
                   <span>{{ row.downloadLabel || 'Download ISO' }}</span>
                 </a>
-                <span
-                  v-if="row.downloadUrl && isDownloadKey(row.id)"
-                  class="font-mono text-[11px] text-[var(--ink-muted)] tabular-nums"
-                  :title="`Historical baseline (${DOWNLOAD_BASELINES[row.id].toLocaleString('en-US')}) + ${getCount(row.id)} local click(s) stored in this browser — zero external tracking`"
-                >
-                  {{ formatDownloadTotal(row.id, getCount(row.id)) }}
-                </span>
                 <button
                   v-if="row.copySnippet"
                   type="button"
