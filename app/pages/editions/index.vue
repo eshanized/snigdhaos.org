@@ -23,7 +23,7 @@ const comparisonRows = [
   { label: 'Initramfs / image', eclipse: 'mkinitcpio (live) / Dracut (target)', decentralize: 'Archiso erofs/lzma + linux-hardened', wsl: 'Clean pacstrap rootfs (.wsl)' },
   { label: 'Storage model', eclipse: 'Calamares 3.4.3 (Btrfs, ext4, LUKS2)', decentralize: 'RAM-only live + optional LUKS2 persistence', wsl: 'WSL 2 virtual disk (UID 1000)' },
   { label: 'Networking policy', eclipse: 'Standard desktop networking', decentralize: 'NetGuard fail-closed Tor (nftables)', wsl: 'Windows host interop' },
-  { label: 'Current status', eclipse: 'Active dev / gated (Calamares UQ-03 signed 2026-12-30; live ISO capture experimental)', decentralize: 'v2026.11.29-rc2 (stable blocked pending audit)', wsl: 'Production builder (bundle pending)' },
+  { label: 'Current status', eclipse: 'v2026.12.31 (signed; live QEMU/KVM verified)', decentralize: 'v2026.11.29-rc2 (stable blocked pending audit)', wsl: 'v1.0.0 (signed; wsl-base & wsl-developer; Windows test pending)' },
 ]
 </script>
 
@@ -149,15 +149,24 @@ const comparisonRows = [
           </div>
         </div>
         <div class="lg:col-span-5 space-y-4">
-          <UiStatusBadge status="in-development" label="Production builder" />
+          <UiStatusBadge status="stable" label="v1.0.0 · signed" />
           <h2 class="font-display text-3xl sm:text-4xl tracking-[-0.025em] leading-[1.06] text-[var(--ink-primary)]">
             Snigdha OS WSL
           </h2>
           <p class="text-[14.5px] font-medium text-[var(--ink-highlight)]">Developer-first Arch Linux rootfs for WSL 2.</p>
           <p class="text-sm sm:text-[15px] leading-relaxed text-[var(--ink-secondary)]">
-            Clean <code class="font-mono text-xs text-[var(--ink-primary)]">pacstrap</code> build featuring native Microsoft WSL OOBE, Zsh-first developer tooling, Windows Terminal Eshanized Dark branding, and WSLg readiness.
+            Clean <code class="font-mono text-xs text-[var(--ink-primary)]">pacstrap</code> builds (<code class="font-mono text-xs text-[var(--ink-primary)]">wsl-base</code> 241 MiB and <code class="font-mono text-xs text-[var(--ink-primary)]">wsl-developer</code> 626 MiB) featuring native Microsoft WSL OOBE, Zsh-first developer tooling, Windows Terminal Eshanized Dark branding, and WSLg readiness.
           </p>
-          <div class="pt-2">
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a
+              href="https://gitlab.com/SnigdhaOS/build-scripts/wsl-rootfs/-/releases/v1.0.0"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              <Download class="w-4 h-4" />
+              <span>Download WSL v1.0.0</span>
+            </a>
             <a
               href="https://gitlab.com/SnigdhaOS/build-scripts/wsl-rootfs"
               target="_blank"

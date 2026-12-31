@@ -86,6 +86,37 @@ onBeforeUnmount(() => {
         </article>
       </section>
 
+      <!-- Snigdha OS WSL v1.0.0 direct downloads -->
+      <section class="mt-6 rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-3xl">
+          <p class="font-mono text-xs text-[var(--ink-brand)]">Snigdha OS WSL v1.0.0 · x86_64 · WSL 2.4.4+</p>
+          <h2 class="text-base sm:text-lg font-medium text-[var(--ink-primary)]">Signed base &amp; developer rootfs archives</h2>
+          <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+            Both <code class="font-mono text-[var(--ink-primary)]">wsl-base</code> (241 MiB, 140 packages) and <code class="font-mono text-[var(--ink-primary)]">wsl-developer</code> (626 MiB, 197 packages with Zsh, GCC/Clang, CMake/Ninja, Python, Node.js) ship with <code class="font-mono text-[var(--ink-primary)]">SHA256SUMS</code>, SPDX 2.3 SBOM, SLSA v1.0 provenance, and detached <code class="font-mono text-[var(--ink-primary)]">.asc</code> signatures. Windows WSL 2 runtime smoke testing has not yet been run.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <a
+            href="https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+          >
+            <Download class="w-4 h-4" />
+            <span>wsl-base (241 MiB)</span>
+          </a>
+          <a
+            href="https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline"
+          >
+            <Download class="w-4 h-4" />
+            <span>wsl-developer (626 MiB)</span>
+          </a>
+        </div>
+      </section>
+
       <!-- Live session login & credentials note -->
       <section class="mt-8 rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="space-y-1.5 max-w-3xl">

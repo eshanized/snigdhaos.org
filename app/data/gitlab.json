@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-31T03:40:18.929Z",
+  "syncedAt": "2026-12-31T12:06:01.991Z",
   "source": "https://gitlab.com/api/v4/groups/146917592",
   "group": {
     "id": 146917592,
@@ -35,13 +35,281 @@
       "starCount": 0,
       "forksCount": 0,
       "openIssuesCount": 0,
-      "lastActivityAt": "2026-12-31T02:56:26.331Z",
+      "lastActivityAt": "2026-12-31T12:05:44.967Z",
       "createdAt": "2026-12-31T02:56:26.386Z",
       "archived": false,
       "technologies": [
         "Qt 6 / QML",
         "Arch Linux",
         "Wayland"
+      ],
+      "latestRelease": null
+    },
+    {
+      "id": 89634539,
+      "name": "Snigdha OS WSL RootFS",
+      "path": "wsl-rootfs",
+      "pathWithNamespace": "SnigdhaOS/build-scripts/wsl-rootfs",
+      "namespace": "SnigdhaOS/build-scripts",
+      "category": "Build Infrastructure",
+      "description": "Independent Arch Linux-based Windows Subsystem for Linux (WSL 2) root filesystem builder, native OOBE provisioning, Windows integration layer, and reproducible CI/CD release pipeline for Snigdha OS.",
+      "webUrl": "https://gitlab.com/SnigdhaOS/build-scripts/wsl-rootfs",
+      "defaultBranch": "master",
+      "topics": [
+        "SBOM",
+        "WSL2",
+        "archlinux",
+        "gitlab-ci",
+        "oobe",
+        "reproducible-builds",
+        "rootfs",
+        "slsa",
+        "snigdhaos",
+        "wsl"
+      ],
+      "starCount": 0,
+      "forksCount": 0,
+      "openIssuesCount": 0,
+      "lastActivityAt": "2026-12-31T11:40:44.071Z",
+      "createdAt": "2026-11-29T18:40:01.130Z",
+      "archived": false,
+      "technologies": [
+        "Arch Linux"
+      ],
+      "latestRelease": {
+        "tagName": "v1.0.0",
+        "name": "Snigdha OS WSL v1.0.0 (x86_64)",
+        "releasedAt": "2026-12-31T12:05:07.514Z",
+        "upcoming": false,
+        "description": "# Snigdha OS WSL v1.0.0 (x86_64)\n\nFirst signed release of **Snigdha OS WSL**, built cleanly inside an isolated Arch Linux container from the pinned `2026/12/29` Arch Linux Archive snapshot and the verified `[snigdhaos-core]` repository (`snigdhaos-keyring 20261230-1`, `snigdhaos-mirrorlist 1.0.0-3`, `snigdhaos-settings 1.0.0-3`).\n\n## Profiles Published\n\n| Profile | Archive Size | Packages | Snigdha OS Packages | SHA-256 |\n| --- | --- | --- | --- | --- |\n| **`wsl-base`** (`snigdhaos-wsl`) | 241 MiB (`252,064,155` B) | 140 | `snigdhaos-keyring`, `snigdhaos-mirrorlist`, `snigdhaos-settings` | `1282e6d3c8ad3aede178b85638faa35b9428eca35942fc3103006e33008ae37a` |\n| **`wsl-developer`** (`snigdhaos-wsl-developer`) | 626 MiB (`655,459,170` B) | 197 | `snigdhaos-bash-config-git`, `snigdhaos-keyring`, `snigdhaos-mirrorlist`, `snigdhaos-settings` | `d42e5dcd08376a457e216561dca219d321bf7dd1a0580855bbd3aa2d1ce75d9a` |\n\n- **Minimum WSL version:** `2.4.4` (Windows 10 build 19045+ / Windows 11, `x86_64` only)\n- **Signing key:** `BA39D63A09B636C3A0F389EC7B3677223C9A37AB` (`Eshan Roy <eshan@snigdhaos.org>`)\n- **Validation:** 125/125 rootfs checks, 55/55 archive checks (including Microsoft `validate-modern.py` rules), SPDX 2.3 SBOM, SLSA v1.0 provenance, and archive secret/hygiene checks passed on both bundles.\n- **Package config note:** `config/pacman-snigdha.conf` defaults to `ParallelDownloads = 1` as a workaround for a reproducible `snigdhaos-core/pacman 7.1.0.r9.g54d9411-4.4` scriptlet `SIGSEGV`/deadlock under `ParallelDownloads > 1`.\n\n## Install (Windows PowerShell, WSL 2.4.4+)\n\n```powershell\nwsl --update\nwsl --install --from-file .\\snigdhaos-wsl-1.0.0-x86_64.wsl --name SnigdhaOS\n```\n\n## Verify Downloads\n\n```bash\nsha256sum -c SHA256SUMS\ngpg --import release-signing-key.asc\ngpg --verify SHA256SUMS.asc SHA256SUMS\ngpg --verify snigdhaos-wsl-1.0.0-x86_64.wsl.asc snigdhaos-wsl-1.0.0-x86_64.wsl\n```\n\n## Known Verification Limits\n\n- Built and validated on Linux; **Windows WSL 2 runtime smoke test (`tests/test-wsl.ps1`) has not yet been executed on a Windows host**.\n- Trivy CVE scan (`UNAVAILABLE`), Syft secondary SBOM cross-check, Cosign OIDC keyless signing, and independent rebuild B (`INCONCLUSIVE`) were not available on the local Linux build host.\n- `release-manifest.json` records `source_commit: \"unknown\"` due to container Git `safe.directory` UID mismatch on `/workspace/.git`.\n- Not yet listed in Microsoft's built-in `wsl --list --online` catalogue.\n",
+        "commitShortId": "5ae0aadc",
+        "links": [
+          {
+            "id": 15686146,
+            "name": "[wsl-developer] release-signing-key.asc",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/release-signing-key.asc",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/release-signing-key.asc",
+            "linkType": "other"
+          },
+          {
+            "id": 15686145,
+            "name": "[wsl-developer] build-provenance.json.asc",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/build-provenance.json.asc",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/build-provenance.json.asc",
+            "linkType": "other"
+          },
+          {
+            "id": 15686144,
+            "name": "[wsl-developer] build-provenance.json",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/build-provenance.json",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/build-provenance.json",
+            "linkType": "other"
+          },
+          {
+            "id": 15686143,
+            "name": "[wsl-developer] sbom.spdx.json.asc",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/sbom.spdx.json.asc",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/sbom.spdx.json.asc",
+            "linkType": "other"
+          },
+          {
+            "id": 15686142,
+            "name": "[wsl-developer] sbom.spdx.json",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/sbom.spdx.json",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/sbom.spdx.json",
+            "linkType": "other"
+          },
+          {
+            "id": 15686141,
+            "name": "[wsl-developer] build-manifest.json",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/build-manifest.json",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/build-manifest.json",
+            "linkType": "other"
+          },
+          {
+            "id": 15686140,
+            "name": "[wsl-developer] package-manifest.json",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/package-manifest.json",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/package-manifest.json",
+            "linkType": "other"
+          },
+          {
+            "id": 15686139,
+            "name": "[wsl-developer] release-manifest.json.asc",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/release-manifest.json.asc",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/release-manifest.json.asc",
+            "linkType": "other"
+          },
+          {
+            "id": 15686138,
+            "name": "[wsl-developer] release-manifest.json",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/release-manifest.json",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/release-manifest.json",
+            "linkType": "other"
+          },
+          {
+            "id": 15686137,
+            "name": "[wsl-developer] SHA256SUMS.asc",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/SHA256SUMS.asc",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/SHA256SUMS.asc",
+            "linkType": "other"
+          },
+          {
+            "id": 15686136,
+            "name": "[wsl-developer] SHA256SUMS",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/SHA256SUMS",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/SHA256SUMS",
+            "linkType": "other"
+          },
+          {
+            "id": 15686135,
+            "name": "[wsl-developer] snigdhaos-wsl-1.0.0-x86_64.wsl.sha256",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl.sha256",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl.sha256",
+            "linkType": "other"
+          },
+          {
+            "id": 15686134,
+            "name": "[wsl-developer] snigdhaos-wsl-1.0.0-x86_64.wsl.asc",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl.asc",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl.asc",
+            "linkType": "other"
+          },
+          {
+            "id": 15686133,
+            "name": "[wsl-developer] snigdhaos-wsl-1.0.0-x86_64.wsl",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl",
+            "linkType": "package"
+          },
+          {
+            "id": 15686132,
+            "name": "[wsl-base] release-signing-key.asc",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/release-signing-key.asc",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/release-signing-key.asc",
+            "linkType": "other"
+          },
+          {
+            "id": 15686131,
+            "name": "[wsl-base] build-provenance.json.asc",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/build-provenance.json.asc",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/build-provenance.json.asc",
+            "linkType": "other"
+          },
+          {
+            "id": 15686130,
+            "name": "[wsl-base] build-provenance.json",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/build-provenance.json",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/build-provenance.json",
+            "linkType": "other"
+          },
+          {
+            "id": 15686129,
+            "name": "[wsl-base] sbom.spdx.json.asc",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/sbom.spdx.json.asc",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/sbom.spdx.json.asc",
+            "linkType": "other"
+          },
+          {
+            "id": 15686128,
+            "name": "[wsl-base] sbom.spdx.json",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/sbom.spdx.json",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/sbom.spdx.json",
+            "linkType": "other"
+          },
+          {
+            "id": 15686127,
+            "name": "[wsl-base] build-manifest.json",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/build-manifest.json",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/build-manifest.json",
+            "linkType": "other"
+          },
+          {
+            "id": 15686126,
+            "name": "[wsl-base] package-manifest.json",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/package-manifest.json",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/package-manifest.json",
+            "linkType": "other"
+          },
+          {
+            "id": 15686125,
+            "name": "[wsl-base] release-manifest.json.asc",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/release-manifest.json.asc",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/release-manifest.json.asc",
+            "linkType": "other"
+          },
+          {
+            "id": 15686124,
+            "name": "[wsl-base] release-manifest.json",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/release-manifest.json",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/release-manifest.json",
+            "linkType": "other"
+          },
+          {
+            "id": 15686123,
+            "name": "[wsl-base] SHA256SUMS.asc",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/SHA256SUMS.asc",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/SHA256SUMS.asc",
+            "linkType": "other"
+          },
+          {
+            "id": 15686122,
+            "name": "[wsl-base] SHA256SUMS",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/SHA256SUMS",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/SHA256SUMS",
+            "linkType": "other"
+          },
+          {
+            "id": 15686121,
+            "name": "[wsl-base] snigdhaos-wsl-1.0.0-x86_64.wsl.sha256",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl.sha256",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl.sha256",
+            "linkType": "other"
+          },
+          {
+            "id": 15686120,
+            "name": "[wsl-base] snigdhaos-wsl-1.0.0-x86_64.wsl.asc",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl.asc",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl.asc",
+            "linkType": "other"
+          },
+          {
+            "id": 15686119,
+            "name": "[wsl-base] snigdhaos-wsl-1.0.0-x86_64.wsl",
+            "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl",
+            "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl",
+            "linkType": "package"
+          }
+        ],
+        "projectPath": "SnigdhaOS/build-scripts/wsl-rootfs",
+        "projectUrl": "https://gitlab.com/SnigdhaOS/build-scripts/wsl-rootfs"
+      }
+    },
+    {
+      "id": 89802032,
+      "name": "profiles",
+      "path": "profiles",
+      "pathWithNamespace": "SnigdhaOS/packages/profiles",
+      "namespace": "SnigdhaOS/packages",
+      "category": "Packages",
+      "description": "Authoritative machine-readable package catalogue, application catalogue, reusable profiles, edition composition, and deterministic resolver CLI for Snigdha OS.",
+      "webUrl": "https://gitlab.com/SnigdhaOS/packages/profiles",
+      "defaultBranch": "master",
+      "topics": [
+        "arch-linux",
+        "packages",
+        "profiles",
+        "python",
+        "snigdhaos"
+      ],
+      "starCount": 0,
+      "forksCount": 0,
+      "openIssuesCount": 0,
+      "lastActivityAt": "2026-12-31T03:54:51.074Z",
+      "createdAt": "2026-12-03T02:47:03.324Z",
+      "archived": false,
+      "technologies": [
+        "Python"
       ],
       "latestRelease": null
     },
@@ -158,34 +426,6 @@
         "projectPath": "SnigdhaOS/distributions/eclipse/iso",
         "projectUrl": "https://gitlab.com/SnigdhaOS/distributions/eclipse/iso"
       }
-    },
-    {
-      "id": 89802032,
-      "name": "profiles",
-      "path": "profiles",
-      "pathWithNamespace": "SnigdhaOS/packages/profiles",
-      "namespace": "SnigdhaOS/packages",
-      "category": "Packages",
-      "description": "Authoritative machine-readable package catalogue, application catalogue, reusable profiles, edition composition, and deterministic resolver CLI for Snigdha OS.",
-      "webUrl": "https://gitlab.com/SnigdhaOS/packages/profiles",
-      "defaultBranch": "master",
-      "topics": [
-        "arch-linux",
-        "packages",
-        "profiles",
-        "python",
-        "snigdhaos"
-      ],
-      "starCount": 0,
-      "forksCount": 0,
-      "openIssuesCount": 0,
-      "lastActivityAt": "2026-12-31T01:49:55.126Z",
-      "createdAt": "2026-12-03T02:47:03.324Z",
-      "archived": false,
-      "technologies": [
-        "Python"
-      ],
-      "latestRelease": null
     },
     {
       "id": 90874816,
@@ -826,39 +1066,6 @@
       "createdAt": "2026-12-24T11:39:09.637Z",
       "archived": false,
       "technologies": [],
-      "latestRelease": null
-    },
-    {
-      "id": 89634539,
-      "name": "Snigdha OS WSL RootFS",
-      "path": "wsl-rootfs",
-      "pathWithNamespace": "SnigdhaOS/build-scripts/wsl-rootfs",
-      "namespace": "SnigdhaOS/build-scripts",
-      "category": "Build Infrastructure",
-      "description": "Independent Arch Linux-based Windows Subsystem for Linux (WSL 2) root filesystem builder, native OOBE provisioning, Windows integration layer, and reproducible CI/CD release pipeline for Snigdha OS.",
-      "webUrl": "https://gitlab.com/SnigdhaOS/build-scripts/wsl-rootfs",
-      "defaultBranch": "master",
-      "topics": [
-        "SBOM",
-        "WSL2",
-        "archlinux",
-        "gitlab-ci",
-        "oobe",
-        "reproducible-builds",
-        "rootfs",
-        "slsa",
-        "snigdhaos",
-        "wsl"
-      ],
-      "starCount": 0,
-      "forksCount": 0,
-      "openIssuesCount": 0,
-      "lastActivityAt": "2026-12-30T12:14:00.099Z",
-      "createdAt": "2026-11-29T18:40:01.130Z",
-      "archived": false,
-      "technologies": [
-        "Arch Linux"
-      ],
       "latestRelease": null
     },
     {
@@ -2029,6 +2236,214 @@
       "links": [],
       "projectPath": "SnigdhaOS/tools/distrolab",
       "projectUrl": "https://gitlab.com/SnigdhaOS/tools/distrolab"
+    },
+    {
+      "tagName": "v1.0.0",
+      "name": "Snigdha OS WSL v1.0.0 (x86_64)",
+      "releasedAt": "2026-12-31T12:05:07.514Z",
+      "upcoming": false,
+      "description": "# Snigdha OS WSL v1.0.0 (x86_64)\n\nFirst signed release of **Snigdha OS WSL**, built cleanly inside an isolated Arch Linux container from the pinned `2026/12/29` Arch Linux Archive snapshot and the verified `[snigdhaos-core]` repository (`snigdhaos-keyring 20261230-1`, `snigdhaos-mirrorlist 1.0.0-3`, `snigdhaos-settings 1.0.0-3`).\n\n## Profiles Published\n\n| Profile | Archive Size | Packages | Snigdha OS Packages | SHA-256 |\n| --- | --- | --- | --- | --- |\n| **`wsl-base`** (`snigdhaos-wsl`) | 241 MiB (`252,064,155` B) | 140 | `snigdhaos-keyring`, `snigdhaos-mirrorlist`, `snigdhaos-settings` | `1282e6d3c8ad3aede178b85638faa35b9428eca35942fc3103006e33008ae37a` |\n| **`wsl-developer`** (`snigdhaos-wsl-developer`) | 626 MiB (`655,459,170` B) | 197 | `snigdhaos-bash-config-git`, `snigdhaos-keyring`, `snigdhaos-mirrorlist`, `snigdhaos-settings` | `d42e5dcd08376a457e216561dca219d321bf7dd1a0580855bbd3aa2d1ce75d9a` |\n\n- **Minimum WSL version:** `2.4.4` (Windows 10 build 19045+ / Windows 11, `x86_64` only)\n- **Signing key:** `BA39D63A09B636C3A0F389EC7B3677223C9A37AB` (`Eshan Roy <eshan@snigdhaos.org>`)\n- **Validation:** 125/125 rootfs checks, 55/55 archive checks (including Microsoft `validate-modern.py` rules), SPDX 2.3 SBOM, SLSA v1.0 provenance, and archive secret/hygiene checks passed on both bundles.\n- **Package config note:** `config/pacman-snigdha.conf` defaults to `ParallelDownloads = 1` as a workaround for a reproducible `snigdhaos-core/pacman 7.1.0.r9.g54d9411-4.4` scriptlet `SIGSEGV`/deadlock under `ParallelDownloads > 1`.\n\n## Install (Windows PowerShell, WSL 2.4.4+)\n\n```powershell\nwsl --update\nwsl --install --from-file .\\snigdhaos-wsl-1.0.0-x86_64.wsl --name SnigdhaOS\n```\n\n## Verify Downloads\n\n```bash\nsha256sum -c SHA256SUMS\ngpg --import release-signing-key.asc\ngpg --verify SHA256SUMS.asc SHA256SUMS\ngpg --verify snigdhaos-wsl-1.0.0-x86_64.wsl.asc snigdhaos-wsl-1.0.0-x86_64.wsl\n```\n\n## Known Verification Limits\n\n- Built and validated on Linux; **Windows WSL 2 runtime smoke test (`tests/test-wsl.ps1`) has not yet been executed on a Windows host**.\n- Trivy CVE scan (`UNAVAILABLE`), Syft secondary SBOM cross-check, Cosign OIDC keyless signing, and independent rebuild B (`INCONCLUSIVE`) were not available on the local Linux build host.\n- `release-manifest.json` records `source_commit: \"unknown\"` due to container Git `safe.directory` UID mismatch on `/workspace/.git`.\n- Not yet listed in Microsoft's built-in `wsl --list --online` catalogue.\n",
+      "commitShortId": "5ae0aadc",
+      "links": [
+        {
+          "id": 15686146,
+          "name": "[wsl-developer] release-signing-key.asc",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/release-signing-key.asc",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/release-signing-key.asc",
+          "linkType": "other"
+        },
+        {
+          "id": 15686145,
+          "name": "[wsl-developer] build-provenance.json.asc",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/build-provenance.json.asc",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/build-provenance.json.asc",
+          "linkType": "other"
+        },
+        {
+          "id": 15686144,
+          "name": "[wsl-developer] build-provenance.json",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/build-provenance.json",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/build-provenance.json",
+          "linkType": "other"
+        },
+        {
+          "id": 15686143,
+          "name": "[wsl-developer] sbom.spdx.json.asc",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/sbom.spdx.json.asc",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/sbom.spdx.json.asc",
+          "linkType": "other"
+        },
+        {
+          "id": 15686142,
+          "name": "[wsl-developer] sbom.spdx.json",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/sbom.spdx.json",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/sbom.spdx.json",
+          "linkType": "other"
+        },
+        {
+          "id": 15686141,
+          "name": "[wsl-developer] build-manifest.json",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/build-manifest.json",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/build-manifest.json",
+          "linkType": "other"
+        },
+        {
+          "id": 15686140,
+          "name": "[wsl-developer] package-manifest.json",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/package-manifest.json",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/package-manifest.json",
+          "linkType": "other"
+        },
+        {
+          "id": 15686139,
+          "name": "[wsl-developer] release-manifest.json.asc",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/release-manifest.json.asc",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/release-manifest.json.asc",
+          "linkType": "other"
+        },
+        {
+          "id": 15686138,
+          "name": "[wsl-developer] release-manifest.json",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/release-manifest.json",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/release-manifest.json",
+          "linkType": "other"
+        },
+        {
+          "id": 15686137,
+          "name": "[wsl-developer] SHA256SUMS.asc",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/SHA256SUMS.asc",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/SHA256SUMS.asc",
+          "linkType": "other"
+        },
+        {
+          "id": 15686136,
+          "name": "[wsl-developer] SHA256SUMS",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/SHA256SUMS",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/SHA256SUMS",
+          "linkType": "other"
+        },
+        {
+          "id": 15686135,
+          "name": "[wsl-developer] snigdhaos-wsl-1.0.0-x86_64.wsl.sha256",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl.sha256",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl.sha256",
+          "linkType": "other"
+        },
+        {
+          "id": 15686134,
+          "name": "[wsl-developer] snigdhaos-wsl-1.0.0-x86_64.wsl.asc",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl.asc",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl.asc",
+          "linkType": "other"
+        },
+        {
+          "id": 15686133,
+          "name": "[wsl-developer] snigdhaos-wsl-1.0.0-x86_64.wsl",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl-developer/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl",
+          "linkType": "package"
+        },
+        {
+          "id": 15686132,
+          "name": "[wsl-base] release-signing-key.asc",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/release-signing-key.asc",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/release-signing-key.asc",
+          "linkType": "other"
+        },
+        {
+          "id": 15686131,
+          "name": "[wsl-base] build-provenance.json.asc",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/build-provenance.json.asc",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/build-provenance.json.asc",
+          "linkType": "other"
+        },
+        {
+          "id": 15686130,
+          "name": "[wsl-base] build-provenance.json",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/build-provenance.json",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/build-provenance.json",
+          "linkType": "other"
+        },
+        {
+          "id": 15686129,
+          "name": "[wsl-base] sbom.spdx.json.asc",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/sbom.spdx.json.asc",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/sbom.spdx.json.asc",
+          "linkType": "other"
+        },
+        {
+          "id": 15686128,
+          "name": "[wsl-base] sbom.spdx.json",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/sbom.spdx.json",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/sbom.spdx.json",
+          "linkType": "other"
+        },
+        {
+          "id": 15686127,
+          "name": "[wsl-base] build-manifest.json",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/build-manifest.json",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/build-manifest.json",
+          "linkType": "other"
+        },
+        {
+          "id": 15686126,
+          "name": "[wsl-base] package-manifest.json",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/package-manifest.json",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/package-manifest.json",
+          "linkType": "other"
+        },
+        {
+          "id": 15686125,
+          "name": "[wsl-base] release-manifest.json.asc",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/release-manifest.json.asc",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/release-manifest.json.asc",
+          "linkType": "other"
+        },
+        {
+          "id": 15686124,
+          "name": "[wsl-base] release-manifest.json",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/release-manifest.json",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/release-manifest.json",
+          "linkType": "other"
+        },
+        {
+          "id": 15686123,
+          "name": "[wsl-base] SHA256SUMS.asc",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/SHA256SUMS.asc",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/SHA256SUMS.asc",
+          "linkType": "other"
+        },
+        {
+          "id": 15686122,
+          "name": "[wsl-base] SHA256SUMS",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/SHA256SUMS",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/SHA256SUMS",
+          "linkType": "other"
+        },
+        {
+          "id": 15686121,
+          "name": "[wsl-base] snigdhaos-wsl-1.0.0-x86_64.wsl.sha256",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl.sha256",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl.sha256",
+          "linkType": "other"
+        },
+        {
+          "id": 15686120,
+          "name": "[wsl-base] snigdhaos-wsl-1.0.0-x86_64.wsl.asc",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl.asc",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl.asc",
+          "linkType": "other"
+        },
+        {
+          "id": 15686119,
+          "name": "[wsl-base] snigdhaos-wsl-1.0.0-x86_64.wsl",
+          "url": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl",
+          "directAssetUrl": "https://gitlab.com/api/v4/projects/89634539/packages/generic/snigdhaos-wsl/1.0.0/snigdhaos-wsl-1.0.0-x86_64.wsl",
+          "linkType": "package"
+        }
+      ],
+      "projectPath": "SnigdhaOS/build-scripts/wsl-rootfs",
+      "projectUrl": "https://gitlab.com/SnigdhaOS/build-scripts/wsl-rootfs"
     }
   ]
 }
