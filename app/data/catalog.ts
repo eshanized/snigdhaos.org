@@ -57,6 +57,9 @@ export interface EditionSpec {
   installer: string
   status: MaturityStatus
   statusNote: string
+  downloadUrl?: string
+  downloadLabel?: string
+  downloadSize?: string
   repoPath: string
   repoUrl: string
   docsUrl: string
@@ -84,6 +87,9 @@ export const EDITIONS: EditionSpec[] = [
     status: 'in-development',
     statusNote:
       'No official stable ISO is published yet. installer/calamares/README.md records the Eclipse Calamares profile as production (UQ-03 solo-maintainer bootstrap attestation signed 2026-12-30), while the eclipse-2026.12.30-clean live capture notification still displays experimental (UQ-01, UQ-03, UQ-04). Release-tag builds fail closed until snigdhaos-keyring is published in [snigdhaos-core].',
+    downloadUrl: 'https://gitlab.com/SnigdhaOS/distributions/eclipse/iso/-/releases/v2026.12.31/downloads/snigdhaos-eclipse-2026.12.31-x86_64.iso',
+    downloadLabel: 'Download Eclipse ISO (2.72 GiB)',
+    downloadSize: '2.72 GiB',
     repoPath: 'SnigdhaOS/distributions/eclipse/iso',
     repoUrl: 'https://gitlab.com/SnigdhaOS/distributions/eclipse/iso',
     docsUrl: 'https://gitlab.com/SnigdhaOS/docs/developer/standards',
@@ -170,6 +176,9 @@ export const EDITIONS: EditionSpec[] = [
     statusNote:
       'Release Candidate (2026.11.29-rc2 referenced in repository documentation). Undergoing system acceptance and verification — do not treat as a final stable release for high-risk operational use.',
     versionLabel: '2026.11.29-rc2 (RC)',
+    downloadUrl: 'https://gitlab.com/SnigdhaOS/distributions/decentralize/iso/-/releases/v2026.11.29-rc2/downloads/snigdhaos-decentralize-2026.11.29-x86_64.iso',
+    downloadLabel: 'Download Decentralize RC2 ISO (1.43 GiB)',
+    downloadSize: '1.43 GiB',
     repoPath: 'SnigdhaOS/distributions/decentralize/iso',
     repoUrl: 'https://gitlab.com/SnigdhaOS/distributions/decentralize/iso',
     docsUrl: 'https://gitlab.com/SnigdhaOS/distributions/decentralize/docs',
@@ -977,14 +986,11 @@ export const DOC_GROUPS = [
 ]
 
 export const NAV_LINKS = [
-  { label: 'Home', to: '/' },
   { label: 'Editions', to: '/editions' },
   { label: 'Desktop', to: '/desktop' },
-  { label: 'Applications', to: '/apps' },
-  { label: 'Projects', to: '/projects' },
-  { label: 'Downloads', to: '/downloads' },
-  { label: 'Documentation', to: '/docs' },
-  { label: 'Community', to: '/community' },
+  { label: 'Apps', to: '/apps' },
+  { label: 'Docs', to: '/docs' },
+  { label: 'Journal', to: '/journal' },
 ]
 
 export const OFFICIAL_CONTACTS = {
@@ -1072,6 +1078,8 @@ export interface ProofLedgerRow {
   blocker: string
   sourceUrl: string
   sourceLabel: string
+  downloadUrl?: string
+  downloadLabel?: string
   copySnippet?: string
   copyLabel?: string
 }
@@ -1080,13 +1088,15 @@ export const PROOF_LEDGER: ProofLedgerRow[] = [
   {
     id: 'eclipse',
     target: 'Eclipse Desktop',
-    version: '2026.12.31 capture',
+    version: 'v2026.12.31',
     status: 'in-development',
     statusLabel: 'Dev / gated',
-    evidence: 'Live VM captures (1280×800): Linux 7.3.11-arch1-2, Plasma 6.8.4, 945 packages, 2.72 GiB archiso (IMAGE_VERSION=2026.12.31).',
+    evidence: 'Live VM captures (1280×800): Linux 7.3.11-arch1-2, Plasma 6.8.4, 945 packages, 2,917,738,496 B (2.72 GiB) ISO.',
     blocker: 'Keyring publication in [snigdhaos-core] pending; live ISO capture still shows UQ-01/03/04 experimental warning.',
     sourceUrl: 'https://gitlab.com/SnigdhaOS/distributions/eclipse/iso',
     sourceLabel: 'eclipse/iso',
+    downloadUrl: 'https://gitlab.com/SnigdhaOS/distributions/eclipse/iso/-/releases/v2026.12.31/downloads/snigdhaos-eclipse-2026.12.31-x86_64.iso',
+    downloadLabel: 'Download ISO (2.72 GiB)',
   },
   {
     id: 'decentralize',
@@ -1094,10 +1104,12 @@ export const PROOF_LEDGER: ProofLedgerRow[] = [
     version: 'v2026.11.29-rc2',
     status: 'rc',
     statusLabel: 'RC2 · blocked',
-    evidence: '1,535,967,232 B (~1.5 GiB) OCI image eshanized/snigdhaos-decentralize:2026.11.29; SHA-256 published in README.',
+    evidence: '1,535,967,232 B (1.43 GiB) ISO & OCI image eshanized/snigdhaos-decentralize:2026.11.29; SHA-256 published in README.',
     blocker: 'Stable release blocked pending external accredited audit. UKI/dm-verity hooks not wired into default boot yet.',
     sourceUrl: 'https://gitlab.com/SnigdhaOS/distributions/decentralize/iso',
     sourceLabel: 'decentralize/iso',
+    downloadUrl: 'https://gitlab.com/SnigdhaOS/distributions/decentralize/iso/-/releases/v2026.11.29-rc2/downloads/snigdhaos-decentralize-2026.11.29-x86_64.iso',
+    downloadLabel: 'Download ISO (1.43 GiB)',
     copySnippet: '563ef7c53454d47eb511c1adc0645bf3336dce50f04bf318e503aa9beabad3be',
     copyLabel: 'Copy SHA-256',
   },

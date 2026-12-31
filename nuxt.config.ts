@@ -30,6 +30,9 @@ export default defineNuxtConfig({
   ],
 
   css: [
+    '@fontsource/dm-sans/400.css',
+    '@fontsource/dm-sans/500.css',
+    '@fontsource/dm-sans/600.css',
     '@fontsource/anton/400.css',
     '@fontsource/ibm-plex-mono/400.css',
     '@fontsource/ibm-plex-mono/500.css',
@@ -43,8 +46,8 @@ export default defineNuxtConfig({
   },
 
   colorMode: {
-    preference: 'dark',
-    fallback: 'dark',
+    preference: 'light',
+    fallback: 'light',
     classSuffix: '',
     storageKey: 'snigdhaos-theme',
   },
@@ -52,7 +55,7 @@ export default defineNuxtConfig({
   site: {
     url: siteOrigin,
     name: 'Snigdha OS',
-    description: 'Arch Linux engineered to prove its own state. Eclipse Plasma 6 desktop, Decentralize amnesic live OS, WSL developer rootfs, and verified Rust/Qt tooling.',
+    description: 'Snigdha OS is an independent Arch Linux distribution featuring Eclipse (KDE Plasma 6 Wayland), Decentralize (amnesic live OS), WSL developer rootfs, and native Rust/Qt tooling.',
     defaultLocale: 'en',
   },
 
@@ -81,8 +84,8 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#0D1119', media: '(prefers-color-scheme: dark)' },
-        { name: 'theme-color', content: '#F3F5FA', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#FFFFFF', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#09090B', media: '(prefers-color-scheme: dark)' },
         { name: 'author', content: 'Snigdha OS Project' },
         { property: 'og:site_name', content: 'Snigdha OS' },
         { property: 'og:type', content: 'website' },

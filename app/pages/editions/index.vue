@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowUpRight } from 'lucide-vue-next'
+import { ArrowUpRight, Download } from 'lucide-vue-next'
 import { EDITIONS } from '~/data/catalog'
 
 useSiteSeo({
@@ -45,7 +45,7 @@ const comparisonRows = [
     <section class="py-14 sm:py-20 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
       <div class="site-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-7">
-          <div class="aspect-[16/10] rounded-[8px] overflow-hidden kdec-frame bg-[#080b10]">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden kdec-frame bg-[#0b0d11]">
             <img
               :src="useAssetUrl('/screenshots/eclipse/desktop-dark.webp')"
               alt="Snigdha OS Eclipse Dark Obsidian KDE Plasma 6.8.4 desktop"
@@ -63,8 +63,18 @@ const comparisonRows = [
           <p class="text-[14.5px] font-medium text-[var(--ink-focus)]">{{ eclipse.tagline }}</p>
           <p class="text-sm sm:text-[15px] leading-relaxed text-[var(--ink-secondary)]">{{ eclipse.summary }}</p>
           <p class="text-xs leading-relaxed text-[var(--ink-muted)] pt-3 border-t border-[var(--border-subtle)]">{{ eclipse.statusNote }}</p>
-          <div class="pt-2">
-            <NuxtLink to="/editions/eclipse" class="btn-primary">Inspect Eclipse</NuxtLink>
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a
+              v-if="eclipse.downloadUrl"
+              :href="eclipse.downloadUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              <Download class="w-4 h-4" />
+              <span>Download ISO ({{ eclipse.downloadSize }})</span>
+            </a>
+            <NuxtLink to="/editions/eclipse" class="btn-outline">Inspect Eclipse</NuxtLink>
           </div>
         </div>
       </div>
@@ -88,17 +98,27 @@ const comparisonRows = [
           <p class="text-[14.5px] font-medium text-[#72dad0]">{{ decentralize.tagline }}</p>
           <p class="text-sm sm:text-[15px] leading-relaxed text-[#a4b2c8]">{{ decentralize.summary }}</p>
           <p class="text-xs leading-relaxed text-[#8896ae] pt-3 border-t border-white/10">{{ decentralize.statusNote }}</p>
-          <div class="pt-2">
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a
+              v-if="decentralize.downloadUrl"
+              :href="decentralize.downloadUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-[#edf1f9] hover:bg-white text-[#0d1119] text-sm font-medium transition-colors"
+            >
+              <Download class="w-4 h-4" />
+              <span>Download ISO ({{ decentralize.downloadSize }})</span>
+            </a>
             <NuxtLink
               to="/editions/decentralize"
-              class="inline-flex items-center justify-center h-10 px-5 rounded-[6px] border border-white/25 text-sm font-medium text-[#edf1f9] hover:border-[#72dad0] hover:bg-white/5 transition-colors"
+              class="inline-flex items-center justify-center h-11 px-5 rounded-full border border-white/25 text-sm font-medium text-[#edf1f9] hover:border-white hover:bg-white/10 transition-colors"
             >
               Read Decentralize brief
             </NuxtLink>
           </div>
         </div>
         <div class="lg:col-span-7 order-1 lg:order-2">
-          <div class="aspect-[16/10] rounded-[8px] overflow-hidden border border-white/15 bg-[#080b10]">
+          <div class="aspect-[16/10] rounded-[20px] overflow-hidden border border-white/15 bg-[#0b0d11]">
             <img
               :src="useAssetUrl('/screenshots/decentralize/dashboard.webp')"
               alt="Snigdha Security Center inside Decentralize surfacing active invariant checks"
@@ -116,7 +136,7 @@ const comparisonRows = [
     <section class="py-14 sm:py-20 border-b border-[var(--border-subtle)] bg-[var(--bg-band)]">
       <div class="site-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-7">
-          <div class="border border-[var(--border-strong)] rounded-[8px] bg-[#0d1119] text-[#edf1f9] overflow-hidden">
+          <div class="border border-[var(--border-strong)] rounded-[24px] bg-[#121317] text-[#f4f6fb] overflow-hidden">
             <div class="px-4 py-2 border-b border-white/10 bg-[#161b26] font-mono text-[11px] text-[#72dad0]">
               snigdhaos-wsl-x86_64.wsl — OOBE &amp; invariants
             </div>
@@ -156,7 +176,7 @@ const comparisonRows = [
     <section class="py-14 sm:py-20">
       <div class="site-container">
         <h2 class="font-display text-2xl sm:text-3xl tracking-[-0.02em] text-[var(--ink-primary)] mb-6">Side-by-side specification</h2>
-        <div class="overflow-x-auto border border-[var(--border-strong)] rounded-[8px] bg-[var(--bg-surface)]">
+        <div class="overflow-x-auto border border-[var(--border-subtle)] rounded-[24px] bg-[var(--bg-surface)]">
           <table class="w-full min-w-[780px] text-sm">
             <thead>
               <tr class="border-b border-[var(--border-strong)] bg-[var(--bg-elevated)] font-mono text-xs text-[var(--ink-muted)]">

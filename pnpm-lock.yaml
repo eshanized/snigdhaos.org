@@ -11,6 +11,9 @@ importers:
       '@fontsource/anton':
         specifier: ^6.0.1
         version: 6.0.1
+      '@fontsource/dm-sans':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource/ibm-plex-mono':
         specifier: ^6.0.1
         version: 6.0.1
@@ -499,6 +502,9 @@ packages:
 
   '@fontsource/anton@6.0.1':
     resolution: {integrity: sha512-Q4ARCWar+8SAZU9pR9jDArUT/jvcDAvuZdZc9BcHxGLscmwXAFpMdpivMuQ9eA/sFTdXKPLs6mbZA3HGMhDrcA==}
+
+  '@fontsource/dm-sans@6.0.1':
+    resolution: {integrity: sha512-OBFc/BHrlh1SaGgEliQilYCUuVUmqfG7YVGDm0DL7HJcj/4QldvYta0kMwc8xYf3Ok6AQyULg9jtJN1713SNuA==}
 
   '@fontsource/ibm-plex-mono@6.0.1':
     resolution: {integrity: sha512-toZqdB27XPNgxVFgI9Tb+plJW+bYpppIKFObbFZCG31Vf5RC3e5xvRK1n7vxTTVGf3Z7qfHvFmTZ/GaawWpY5w==}
@@ -6353,6 +6359,8 @@ snapshots:
       vue: 3.5.48(typescript@5.9.3)
 
   '@fontsource/anton@6.0.1': {}
+
+  '@fontsource/dm-sans@6.0.1': {}
 
   '@fontsource/ibm-plex-mono@6.0.1': {}
 

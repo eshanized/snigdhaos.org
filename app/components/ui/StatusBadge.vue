@@ -31,8 +31,8 @@ const toneStyle = computed(() => {
 
 <template>
   <span
-    class="inline-flex items-center gap-1.5 rounded-[4px] font-medium whitespace-nowrap border border-transparent"
-    :class="compact ? 'px-2 py-0.5 text-[11.5px]' : 'px-2.5 py-1 text-[12.5px]'"
+    class="inline-flex items-center gap-1.5 rounded-full font-medium whitespace-nowrap"
+    :class="compact ? 'px-2.5 py-0.5 text-[11.5px]' : 'px-3 py-1 text-[12.5px]'"
     :style="{ backgroundColor: toneStyle.bg, color: toneStyle.fg }"
     :title="meta.description"
   >

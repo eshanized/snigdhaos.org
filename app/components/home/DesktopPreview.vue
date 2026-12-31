@@ -67,8 +67,8 @@ const current = computed(() => SLIDES.find(s => s.id === activeId.value) || SLID
 <template>
   <div class="space-y-3">
     <div
-      class="relative aspect-[16/10] w-full rounded-2xl border border-[var(--border-strong)] overflow-hidden bg-[#0a0f18]"
-      style="box-shadow: var(--shadow-window);"
+      class="relative aspect-[16/10] w-full rounded-[20px] border border-[var(--border-strong)] overflow-hidden bg-[#0b0d11]"
+      style="box-shadow: var(--shadow-frame);"
     >
       <AnimatePresence mode="wait">
         <Motion

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowUpRight, AlertTriangle, CheckCircle2 } from 'lucide-vue-next'
+import { ArrowUpRight, AlertTriangle, CheckCircle2, Download } from 'lucide-vue-next'
 import type { EditionSpec } from '~/data/catalog'
 
 const props = defineProps<{
@@ -36,12 +36,22 @@ const relatedProjects = computed(() =>
           <p class="text-base leading-relaxed text-[var(--ink-secondary)] max-w-[60ch]">
             {{ edition.summary }}
           </p>
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-3 pt-2">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-3 pt-2">
+            <a
+              v-if="edition.downloadUrl"
+              :href="edition.downloadUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              <Download class="w-4 h-4" />
+              <span>{{ edition.downloadLabel || 'Download ISO' }}</span>
+            </a>
             <a
               :href="edition.repoUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-primary"
+              :class="edition.downloadUrl ? 'btn-outline' : 'btn-primary'"
             >
               <span>Source repository</span>
               <ArrowUpRight class="w-4 h-4" />

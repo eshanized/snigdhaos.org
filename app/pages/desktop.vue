@@ -87,7 +87,7 @@ const wallpaperRepos = [
             :href="PLASMA_ECOSYSTEM.repoUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 h-10 px-5 rounded-lg bg-[var(--accent-btn)] hover:bg-[var(--accent-btn-hover)] text-[var(--accent-btn-ink)] text-sm font-medium transition-colors"
+            class="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-[var(--accent-btn)] hover:bg-[var(--accent-btn-hover)] text-[var(--accent-btn-ink)] text-sm font-medium transition-colors"
           >
             <span>Plasma 6 repository</span>
             <ArrowUpRight class="w-4 h-4" />
@@ -96,7 +96,7 @@ const wallpaperRepos = [
             :href="PLASMA_ECOSYSTEM.glassPackageUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 h-10 px-5 rounded-lg border border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] text-sm font-medium text-[var(--ink-primary)] transition-colors"
+            class="inline-flex items-center gap-2 h-10 px-5 rounded-full border border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] text-sm font-medium text-[var(--ink-primary)] transition-colors"
           >
             <span>KWin Effects Glass recipe</span>
             <ArrowUpRight class="w-4 h-4" />
@@ -126,7 +126,7 @@ const wallpaperRepos = [
               v-for="cat in galleryCategories"
               :key="cat"
               type="button"
-              class="px-3 py-1 rounded-[4px] text-xs font-medium border transition-colors cursor-pointer"
+              class="px-4 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer"
               :class="
                 selectedCategory === cat
                   ? 'bg-[var(--accent-btn)] text-[var(--accent-btn-ink)] border-[var(--accent-btn)]'
@@ -144,7 +144,7 @@ const wallpaperRepos = [
             v-for="(item, idx) in filteredGallery"
             :key="item.id"
             type="button"
-            class="group text-left rounded-[6px] surface-card overflow-hidden hover:border-[var(--focus)] transition-colors flex flex-col cursor-pointer"
+            class="group text-left rounded-[20px] surface-card overflow-hidden hover:border-[var(--border-strong)] transition-colors flex flex-col cursor-pointer"
             @click="openLightbox(idx)"
           >
             <div class="aspect-[16/10] w-full bg-[#0a0f18] overflow-hidden border-b border-[var(--border-subtle)]">

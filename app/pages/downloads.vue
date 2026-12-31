@@ -1,6 +1,11 @@
 <script setup lang="ts">
-import { ArrowUpRight, Check, Copy } from 'lucide-vue-next'
-import { PROOF_LEDGER } from '~/data/catalog'
+import { ArrowUpRight, Check, Copy, Download } from 'lucide-vue-next'
+import { EDITIONS, PROOF_LEDGER } from '~/data/catalog'
+import {
+  DOWNLOAD_BASELINES,
+  formatDownloadTotal,
+  type DownloadEditionKey,
+} from '~/utils/downloadClicks'
 import { formatShortDate } from '~/utils/gitlab'
 
 useSiteSeo({
@@ -14,7 +19,13 @@ useSiteSeo({
   ],
 })
 
+function isDownloadKey(value: string): value is DownloadEditionKey {
+  return value === 'eclipse' || value === 'decentralize'
+}
+
 const { releases, syncedAt } = useGitLabData()
+const { recordClick, getCount } = useDownloadClicks()
+const downloadableEditions = computed(() => EDITIONS.filter(e => Boolean(e.downloadUrl)))
 const copiedId = ref<string | null>(null)
 let resetTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -44,12 +55,58 @@ onBeforeUnmount(() => {
       <UiSectionHeader
         as="h1"
         kicker="downloads & verification"
-        title="Verified release ledger."
-        :description="`No placeholder ISO links, fictional version numbers, or unverified checksums. GitLab snapshot synced ${formatShortDate(syncedAt)}.`"
+        title="Downloads & verified release ledger"
+        :description="`Direct GitLab release ISO downloads alongside audited maturity gates and checksums. GitLab snapshot synced ${formatShortDate(syncedAt)}.`"
       />
 
+      <!-- Direct ISO download cards -->
+      <section class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6" aria-label="Direct ISO downloads">
+        <article
+          v-for="edition in downloadableEditions"
+          :key="edition.slug"
+          class="rounded-[24px] bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 sm:p-8 flex flex-col justify-between gap-6"
+          style="box-shadow: var(--shadow-card);"
+        >
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <UiStatusBadge :status="edition.status" :label="edition.versionLabel" compact />
+              <span class="font-mono text-xs text-[var(--ink-muted)] tabular-nums">{{ edition.downloadSize }} · x86_64</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl text-[var(--ink-primary)] tracking-[-0.025em]">
+              {{ edition.name }}
+            </h2>
+            <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+              {{ edition.tagline }}
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                :href="edition.downloadUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary"
+                @click="recordClick(edition.slug)"
+              >
+                <Download class="w-4 h-4" />
+                <span>{{ edition.downloadLabel }}</span>
+              </a>
+              <NuxtLink :to="`/editions/${edition.slug}`" class="btn-outline">
+                Details
+              </NuxtLink>
+            </div>
+            <span
+              class="font-mono text-[12px] text-[var(--ink-muted)] tabular-nums"
+              :title="`Historical baseline (${DOWNLOAD_BASELINES[edition.slug].toLocaleString('en-US')}) + ${getCount(edition.slug)} local click(s) stored in this browser — zero external tracking`"
+            >
+              {{ formatDownloadTotal(edition.slug, getCount(edition.slug)) }}
+            </span>
+          </div>
+        </article>
+      </section>
+
       <!-- Complete audited proof ledger -->
-      <section class="mt-10 border border-[var(--border-strong)] rounded-[8px] overflow-hidden bg-[var(--bg-surface)]">
+      <section class="mt-10 border border-[var(--border-subtle)] rounded-[24px] overflow-hidden bg-[var(--bg-surface)]">
         <div class="hidden lg:grid lg:grid-cols-12 gap-4 px-5 py-3 border-b border-[var(--border-strong)] bg-[var(--bg-elevated)] font-mono text-[11.5px] text-[var(--ink-muted)]">
           <div class="col-span-2">target</div>
           <div class="col-span-2">status</div>
@@ -72,16 +129,36 @@ onBeforeUnmount(() => {
             </div>
             <div class="lg:col-span-3 space-y-2 min-w-0">
               <p class="text-[13.5px] leading-[1.55] text-[var(--ink-secondary)]">{{ row.evidence }}</p>
-              <button
-                v-if="row.copySnippet"
-                type="button"
-                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--focus)] font-mono text-[11px] text-[var(--ink-primary)] transition-colors cursor-pointer"
-                @click="copyText(row.id, row.copySnippet)"
-              >
-                <Check v-if="copiedId === row.id" class="w-3 h-3 text-[var(--status-ok)]" />
-                <Copy v-else class="w-3 h-3 text-[var(--ink-muted)]" />
-                <span>{{ copiedId === row.id ? 'SHA-256 copied' : row.copyLabel }}</span>
-              </button>
+              <div class="flex flex-wrap items-center gap-2">
+                <a
+                  v-if="row.downloadUrl"
+                  :href="row.downloadUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--accent-btn)] text-[var(--accent-btn-ink)] hover:bg-[var(--accent-btn-hover)] text-[11.5px] font-medium transition-colors"
+                  @click="recordClick(row.id)"
+                >
+                  <Download class="w-3 h-3" />
+                  <span>{{ row.downloadLabel || 'Download ISO' }}</span>
+                </a>
+                <span
+                  v-if="row.downloadUrl && isDownloadKey(row.id)"
+                  class="font-mono text-[11px] text-[var(--ink-muted)] tabular-nums"
+                  :title="`Historical baseline (${DOWNLOAD_BASELINES[row.id].toLocaleString('en-US')}) + ${getCount(row.id)} local click(s) stored in this browser — zero external tracking`"
+                >
+                  {{ formatDownloadTotal(row.id, getCount(row.id)) }}
+                </span>
+                <button
+                  v-if="row.copySnippet"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] font-mono text-[11px] text-[var(--ink-primary)] transition-colors cursor-pointer"
+                  @click="copyText(row.id, row.copySnippet)"
+                >
+                  <Check v-if="copiedId === row.id" class="w-3 h-3 text-[var(--status-ok)]" />
+                  <Copy v-else class="w-3 h-3 text-[var(--ink-muted)]" />
+                  <span>{{ copiedId === row.id ? 'SHA-256 copied' : row.copyLabel }}</span>
+                </button>
+              </div>
             </div>
             <div class="lg:col-span-3 min-w-0">
               <p class="text-[13px] leading-[1.55] text-[var(--ink-secondary)]">{{ row.blocker }}</p>
@@ -102,7 +179,7 @@ onBeforeUnmount(() => {
       </section>
 
       <!-- Decentralize RC2 OCI extraction block -->
-      <section class="mt-12 border border-[var(--border-strong)] rounded-[8px] bg-[#0d1119] text-[#edf1f9] p-6 space-y-4">
+      <section class="mt-12 border border-[var(--border-strong)] rounded-[24px] bg-[#121317] text-[#f4f6fb] p-6 sm:p-8 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <p class="font-mono text-xs text-[#e0b06e]">Decentralize v2026.11.29-rc2 (testing release candidate only)</p>
@@ -110,7 +187,7 @@ onBeforeUnmount(() => {
           </div>
           <button
             type="button"
-            class="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-[4px] border border-white/20 hover:border-[#72dad0] text-xs font-mono text-[#edf1f9] shrink-0 transition-colors cursor-pointer"
+            class="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full border border-white/20 hover:border-white text-xs font-mono text-[#f4f6fb] shrink-0 transition-colors cursor-pointer"
             @click="copyText('extract-rc2', 'docker pull eshanized/snigdhaos-decentralize:2026.11.29')"
           >
             <Check v-if="copiedId === 'extract-rc2'" class="w-3.5 h-3.5 text-[#72dad0]" />
@@ -118,7 +195,7 @@ onBeforeUnmount(() => {
             <span>{{ copiedId === 'extract-rc2' ? 'Copied' : 'Copy pull command' }}</span>
           </button>
         </div>
-        <pre class="rounded-[6px] bg-[#090c12] border border-white/10 p-4 font-mono text-xs sm:text-[12.5px] overflow-x-auto leading-relaxed text-[#edf1f9]"><code>docker pull eshanized/snigdhaos-decentralize:2026.11.29
+        <pre class="rounded-[16px] bg-[#0b0d11] border border-white/10 p-4 font-mono text-xs sm:text-[12.5px] overflow-x-auto leading-relaxed text-[#f4f6fb]"><code>docker pull eshanized/snigdhaos-decentralize:2026.11.29
 docker create --name snigdha-iso eshanized/snigdhaos-decentralize:2026.11.29
 docker cp snigdha-iso:/iso/snigdhaos-decentralize.iso ./snigdhaos-decentralize.iso
 docker cp snigdha-iso:/iso/SHA256SUMS ./SHA256SUMS
@@ -137,7 +214,7 @@ sha256sum -c SHA256SUMS
           Published releases returned directly by GitLab’s public Releases API at build time.
         </p>
 
-        <div v-if="releases.length > 0" class="border border-[var(--border-subtle)] rounded-[8px] divide-y divide-[var(--border-subtle)] bg-[var(--bg-surface)]">
+        <div v-if="releases.length > 0" class="border border-[var(--border-subtle)] rounded-[24px] divide-y divide-[var(--border-subtle)] bg-[var(--bg-surface)]">
           <article
             v-for="rel in releases"
             :key="`${rel.projectPath}-${rel.tagName}`"
@@ -172,7 +249,7 @@ sha256sum -c SHA256SUMS
         <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
           Once official OS images ship with detached OpenPGP signatures and published keyring packages from <a href="https://gitlab.com/SnigdhaOS/system/keyring" target="_blank" rel="noopener noreferrer" class="text-[var(--ink-brand)] underline underline-offset-4">SnigdhaOS/system/keyring</a>:
         </p>
-        <pre class="rounded-[6px] bg-[var(--bg-elevated)] border border-[var(--border-subtle)] p-4 font-mono text-xs sm:text-[13px] overflow-x-auto leading-relaxed text-[var(--ink-primary)]"><code># 1. Verify SHA-256 checksum against the official manifest
+        <pre class="rounded-[16px] bg-[var(--bg-elevated)] border border-[var(--border-subtle)] p-4 font-mono text-xs sm:text-[13px] overflow-x-auto leading-relaxed text-[var(--ink-primary)]"><code># 1. Verify SHA-256 checksum against the official manifest
 sha256sum -c &lt;release-image&gt;.sha256
 
 # 2. Verify detached OpenPGP signature
